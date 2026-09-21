@@ -16,19 +16,35 @@ module Alchemy
     # a working "javascript:" url. They have to go before the scheme is read.
     STRIPPED_CHARS = /[\u0000-\u0020]/
 
-    def validate_each(record, attribute, value)
-      return if value.blank?
+    class << self
+      # Whether the url carries a scheme that is safe to render into a href
+      #
+      # @param value [String]
+      # @return [Boolean]
+      def safe_scheme?(value)
+        return true if value.blank?
 
-      scheme = SCHEME_REGEX.match(value.to_s.gsub(STRIPPED_CHARS, ""))&.[](:scheme)&.downcase
-      return if scheme.nil? || allowed_schemes.include?(scheme)
+        scheme = scheme_of(value)
+        scheme.nil? || allowed_schemes.include?(scheme)
+      end
 
-      record.errors.add(attribute, :invalid_url_scheme, scheme: scheme)
+      # The downcased scheme of the url or nil if it carries none
+      #
+      # @param value [String]
+      # @return [String, nil]
+      def scheme_of(value)
+        SCHEME_REGEX.match(value.to_s.gsub(STRIPPED_CHARS, ""))&.[](:scheme)&.downcase
+      end
+
+      def allowed_schemes
+        Alchemy.config.allowed_url_schemes.map(&:downcase)
+      end
     end
 
-    private
+    def validate_each(record, attribute, value)
+      return if value.blank? || self.class.safe_scheme?(value)
 
-    def allowed_schemes
-      Alchemy.config.allowed_url_schemes.map(&:downcase)
+      record.errors.add(attribute, :invalid_url_scheme, scheme: self.class.scheme_of(value))
     end
   end
 end

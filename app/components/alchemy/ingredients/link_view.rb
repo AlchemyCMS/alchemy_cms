@@ -14,6 +14,8 @@ module Alchemy
       end
 
       def call
+        return h(link_text) unless Alchemy::SafeUrlValidator.safe_scheme?(value)
+
         target = ingredient.link_target.presence
         link_to(link_text, value, {
           target: link_target_value(target),

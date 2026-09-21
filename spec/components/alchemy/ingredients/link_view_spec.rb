@@ -71,4 +71,29 @@ RSpec.describe Alchemy::Ingredients::LinkView, type: :component do
       )
     end
   end
+
+  context "with a url that carries an allowed or no scheme" do
+    %w[
+      /an/absolute/path
+      #an-anchor
+      //protocol-relative.example
+      mailto:jane@example.com
+      tel:+4912345
+    ].each do |url|
+      it "renders a link to #{url}" do
+        render_inline described_class.new(Alchemy::Ingredients::Link.new(value: url))
+        expect(page).to have_selector(%(a[href="#{url}"]))
+      end
+    end
+  end
+
+  context "with a url that carries a disallowed scheme" do
+    let(:ingredient) { Alchemy::Ingredients::Link.new(value: "javascript:alert(1)") }
+
+    it "renders the link text without a link" do
+      render_inline described_class.new(ingredient, text: "Click me")
+      expect(page).to have_content("Click me")
+      expect(page).to_not have_selector("a")
+    end
+  end
 end

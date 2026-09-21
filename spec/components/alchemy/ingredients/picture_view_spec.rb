@@ -222,6 +222,30 @@ RSpec.describe Alchemy::Ingredients::PictureView, type: :component do
         expect(page).not_to have_selector("a img")
       end
     end
+
+    context "with a mailto link" do
+      subject(:render_view) do
+        ingredient.link = "mailto:jane@example.com"
+        render_inline described_class.new(ingredient, **options)
+      end
+
+      it "should enclose the image in a link tag" do
+        render_view
+        expect(page).to have_selector('a[href="mailto:jane@example.com"] img')
+      end
+    end
+
+    context "with a link that carries a disallowed url scheme" do
+      subject(:render_view) do
+        ingredient.link = "javascript:alert(1)"
+        render_inline described_class.new(ingredient, **options)
+      end
+
+      it "should not enclose the image in a link tag" do
+        render_view
+        expect(page).not_to have_selector("a img")
+      end
+    end
   end
 
   context "with srcset ingredient setting" do
