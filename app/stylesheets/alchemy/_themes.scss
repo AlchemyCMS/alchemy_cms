@@ -74,8 +74,8 @@
   --element-header-bg-color: transparent;
   --element-header-active-bg-color: var(--color-blue_medium);
   --element-header-active-color: var(--color-white);
-  --element-header-deprecated-bg-color: hsla(29deg, 95%, 20%, 0.25);
-  --element-deprecated-border-color: hsl(29deg, 95%, 30%);
+  --element-header-deprecated-bg-color: var(--notice-warning-background-color);
+  --element-deprecated-border-color: var(--notice-warning-border-color);
   --element-toolbar-background-color: var(--a-dark-grey);
   --element-toolbar-border-color: var(--a-darker-grey);
   --element-dirty-border-color: hsl(55deg, 67%, 45%);
@@ -391,8 +391,8 @@
   --element-header-bg-color: transparent;
   --element-header-active-bg-color: var(--color-blue_dark);
   --element-header-active-color: var(--color-white);
-  --element-header-deprecated-bg-color: hsla(29deg, 95%, 84%, 0.25);
-  --element-deprecated-border-color: hsl(29deg, 95%, 84%);
+  --element-header-deprecated-bg-color: var(--notice-warning-background-color);
+  --element-deprecated-border-color: var(--notice-warning-border-color);
   --element-toolbar-background-color: var(--color-grey_very_light);
   --element-toolbar-border-color: var(--color-grey_light);
   --element-dirty-border-color: hsl(56deg, 67%, 52%);
