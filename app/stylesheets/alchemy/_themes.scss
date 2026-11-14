@@ -91,6 +91,10 @@
   /* Accent */
   --accent-color: var(--color-blue_medium);
 
+  /* Highlight */
+  --highlight-color: hsl(48deg, 95%, 65%);
+  --highlight-text-color: hsl(215deg, 25%, 12%);
+
   /* Focus Status */
   --focus-color: hsl(28deg, 80%, 62%);
 
@@ -400,6 +404,10 @@
 
   /* Accent */
   --accent-color: var(--color-blue_medium);
+
+  /* Highlight */
+  --highlight-color: hsl(48deg, 100%, 80%);
+  --highlight-text-color: var(--text-color);
 
   /* Focus Status */
   --focus-color: hsl(28deg, 85%, 64%);
