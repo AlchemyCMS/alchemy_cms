@@ -1,18 +1,24 @@
-div#filter_bar,
-div#sorting_select {
-  margin-top: var(--spacing-2);
+div#filter_bar alchemy-auto-submit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-row-gap);
 }
 
 .filter-input {
   display: flex;
   flex-direction: column;
-  margin: var(--spacing-2) 0;
+  gap: var(--form-label-gap);
+
+  > alchemy-auto-submit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-label-gap);
+  }
 
   label:not(:has(input[type="checkbox"])) {
     display: block;
     font-weight: var(--font-weight_semibold);
     font-size: var(--font-size_medium);
-    margin-bottom: var(--spacing-1);
   }
 
   label:has(input[type="checkbox"]) {
@@ -22,8 +28,8 @@ div#sorting_select {
     cursor: pointer;
   }
 
-  &:has(select):not(:last-child) {
-    margin-bottom: var(--spacing-4);
+  &:has(input[type="checkbox"]) + &:has(input[type="checkbox"]) {
+    margin-top: calc(var(--form-check-gap) - var(--form-row-gap));
   }
 }
 
@@ -37,14 +43,20 @@ div#sorting_select {
 .applied-filter {
   display: inline-flex;
   justify-content: space-between;
+  align-items: center;
   gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-2);
-  border-radius: var(--border-radius_small);
-  border: 1px solid var(--border-color);
+  padding: var(--spacing-1) var(--spacing-2) var(--spacing-1) var(--spacing-3);
+  line-height: var(--spacing-4);
+  border-radius: var(--sl-border-radius-pill);
   background-color: var(--tag-active-background-color);
   color: var(--tag-active-text-color);
   white-space: nowrap;
   font-weight: var(--font-weight_normal);
+
+  // The font's ascent sits the capitals below the middle of the line box.
+  .applied-filter-text {
+    text-box: trim-both cap alphabetic;
+  }
 
   .applied-filter-label {
     font-weight: var(--font-weight_semibold);
@@ -55,6 +67,7 @@ div#sorting_select {
     align-items: center;
     justify-content: center;
     width: var(--spacing-4);
+    height: var(--spacing-4);
     color: var(--tag-active-text-color);
   }
 }

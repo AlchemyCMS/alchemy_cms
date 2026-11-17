@@ -207,6 +207,7 @@
 
   /* Tables */
   --table-border-color: var(--border-color);
+  --table-header-background-color: var(--surface-tint-color);
   --table-row-even-background-color: var(--a-darker-grey);
   --table-row-odd-background-color: var(--a-darkest-grey);
   --table-row-hover-color: var(--a-grey);
@@ -493,6 +494,7 @@
 
   /* Tables */
   --table-border-color: var(--color-grey_light);
+  --table-header-background-color: var(--surface-tint-color);
   --table-row-even-background-color: var(--color-white);
   --table-row-odd-background-color: hsla(0deg, 0%, 100%, 0.5);
   --table-row-hover-color: hsla(60deg, 81%, 92%, 0.5);
