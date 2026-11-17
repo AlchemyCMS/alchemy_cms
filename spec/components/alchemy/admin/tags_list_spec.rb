@@ -49,6 +49,11 @@ RSpec.describe Alchemy::Admin::TagsList, type: :component do
         expect(page).to have_selector("li[name='#{tag.name}']")
       end
 
+      it "renders the number of tagged items in its own element" do
+        expect(page).to have_selector("li[name='#{tag.name}'] a", text: tag.name)
+        expect(page).to have_selector("li[name='#{tag.name}'] a .tag-count", text: tag.count)
+      end
+
       it "tags are sorted alphabetically" do
         expect(page).to have_selector("li[name='#{tag2.name}'] + li[name='#{tag.name}']")
       end
