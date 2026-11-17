@@ -104,6 +104,9 @@
   --hint-text-color: hsl(55deg, 20%, 75%);
   --hint-text-link-color: hsla(0deg, 0%, 100%, 0.85);
 
+  /* Hover */
+  --hover-background-color: var(--a-grey);
+
   /* Icon Buttons */
   --icon-button-linked-color: hsla(42deg, 100%, 40%, 0.75);
   --icon-button-linked-hover-color: hsla(42deg, 100%, 50%, 0.75);
@@ -195,6 +198,9 @@
   --sitemap-page-hover-color: var(--a-grey);
   --sitemap-info-background-color: var(--a-darker-grey);
   --sitemap-highlight-color: var(--a-grey);
+
+  /* Surfaces */
+  --surface-tint-color: var(--a-darker-grey);
 
   /* Tables */
   --table-border-color: var(--border-color);
@@ -384,6 +390,9 @@
   --hint-text-color: hsl(49deg, 18%, 30%);
   --hint-text-link-color: var(--color-grey_very_dark);
 
+  /* Hover */
+  --hover-background-color: var(--color-grey_light);
+
   /* Icon Buttons */
   --icon-button-linked-color: hsla(42deg, 100%, 74%, 0.75);
   --icon-button-linked-hover-color: hsla(42deg, 100%, 64%, 0.75);
@@ -472,6 +481,9 @@
   --sitemap-page-hover-color: hsla(60deg, 81%, 92%, 0.5);
   --sitemap-info-background-color: hsla(0deg, 0%, 100%, 0.5);
   --sitemap-highlight-color: hsla(57deg, 100%, 82%, 0.5);
+
+  /* Surfaces */
+  --surface-tint-color: var(--color-grey_very_light);
 
   /* Tables */
   --table-border-color: var(--color-grey_light);
