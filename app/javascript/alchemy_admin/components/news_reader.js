@@ -60,10 +60,10 @@ class NewsReader extends HTMLElement {
 
   goTo(index) {
     this.currentIndex = index
-    this.slides[index].scrollIntoView({
-      behavior: "smooth",
-      inline: "start",
-      block: "nearest"
+    // Not scrollIntoView: it also scrolls the page vertically to the widget.
+    this.track.scrollTo({
+      left: index * this.track.clientWidth,
+      behavior: "smooth"
     })
     this.setActive(index)
   }
