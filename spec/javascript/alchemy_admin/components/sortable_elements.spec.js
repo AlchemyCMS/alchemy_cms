@@ -47,7 +47,7 @@ vi.mock("alchemy_admin/utils/ajax", () => {
 
 vi.mock("alchemy_admin/components/preview_window", () => {
   return {
-    reloadPreview: vi.fn()
+    reloadPreview: vi.fn(() => Promise.resolve())
   }
 })
 
@@ -196,7 +196,8 @@ describe("alchemy-sortable-elements", () => {
         const options = Sortable.mock.calls[0][1]
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockTo = sortableElements
         const mockEvent = {
@@ -238,7 +239,8 @@ describe("alchemy-sortable-elements", () => {
 
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockEvent = {
           item: mockItem,
@@ -260,7 +262,8 @@ describe("alchemy-sortable-elements", () => {
         const options = Sortable.mock.calls[0][1]
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockEvent = {
           item: mockItem,
@@ -279,7 +282,8 @@ describe("alchemy-sortable-elements", () => {
         const options = Sortable.mock.calls[0][1]
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockEvent = {
           item: mockItem,
@@ -294,11 +298,32 @@ describe("alchemy-sortable-elements", () => {
         })
       })
 
+      it("focuses the moved element once the preview reloaded", async () => {
+        const options = Sortable.mock.calls[0][1]
+        const mockItem = {
+          dataset: { elementId: "123" },
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
+        }
+        const mockEvent = {
+          item: mockItem,
+          to: sortableElements,
+          target: sortableElements,
+          newIndex: 0
+        }
+
+        options.onSort(mockEvent)
+        await vi.waitFor(() => {
+          expect(mockItem.focusElementPreview).toHaveBeenCalled()
+        })
+      })
+
       it("updates item title on success", async () => {
         const options = Sortable.mock.calls[0][1]
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockEvent = {
           item: mockItem,
@@ -321,7 +346,8 @@ describe("alchemy-sortable-elements", () => {
         const options = Sortable.mock.calls[0][1]
         const mockItem = {
           dataset: { elementId: "123" },
-          updateTitle: vi.fn()
+          updateTitle: vi.fn(),
+          focusElementPreview: vi.fn()
         }
         const mockOtherTarget = document.createElement("div")
         const mockEvent = {
