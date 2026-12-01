@@ -1,4 +1,4 @@
-import "alchemy_admin/components/preview_window"
+import { reloadPreview } from "alchemy_admin/components/preview_window"
 import * as growler from "alchemy_admin/growler"
 import { setupLanguage } from "./component.helper"
 
@@ -218,6 +218,18 @@ describe("alchemy-preview-window", () => {
     it("resolves the refresh promise on the iframe load event", async () => {
       let resolved = false
       previewWindow.refresh().then(() => {
+        resolved = true
+      })
+
+      previewWindow.dispatchEvent(new Event("load"))
+      await Promise.resolve()
+
+      expect(resolved).toBe(true)
+    })
+
+    it("returns the refresh promise from reloadPreview", async () => {
+      let resolved = false
+      reloadPreview().then(() => {
         resolved = true
       })
 
