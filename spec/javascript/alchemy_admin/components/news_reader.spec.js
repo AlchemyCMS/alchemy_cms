@@ -15,16 +15,15 @@ describe("alchemy-news-reader", () => {
     </alchemy-news-reader>
   `
 
-  const slides = () => component.querySelectorAll(".news-reader--item")
+  const track = () => component.querySelector(".news-reader--track")
   const dots = () => component.querySelectorAll(".news-reader--dot")
 
   beforeEach(() => {
     vi.useFakeTimers()
     component = renderComponent("alchemy-news-reader", html)
-    // jsdom does not lay out or scroll, so stub scrollIntoView on each slide.
-    slides().forEach((slide) => {
-      slide.scrollIntoView = vi.fn()
-    })
+    // jsdom does not lay out or scroll, so stub the track's width and scrollTo.
+    Object.defineProperty(track(), "clientWidth", { value: 300 })
+    track().scrollTo = vi.fn()
   })
 
   afterEach(() => {
@@ -41,7 +40,10 @@ describe("alchemy-news-reader", () => {
 
   it("scrolls to the next slide after the interval", () => {
     vi.advanceTimersByTime(1000)
-    expect(slides()[1].scrollIntoView).toHaveBeenCalled()
+    expect(track().scrollTo).toHaveBeenCalledWith({
+      left: 300,
+      behavior: "smooth"
+    })
     expect(dots()[1].classList.contains("is-active")).toBe(true)
   })
 
@@ -52,7 +54,10 @@ describe("alchemy-news-reader", () => {
 
   it("scrolls to a slide when its dot is clicked", () => {
     dots()[2].click()
-    expect(slides()[2].scrollIntoView).toHaveBeenCalled()
+    expect(track().scrollTo).toHaveBeenCalledWith({
+      left: 600,
+      behavior: "smooth"
+    })
     expect(dots()[2].classList.contains("is-active")).toBe(true)
   })
 
@@ -60,6 +65,6 @@ describe("alchemy-news-reader", () => {
     component.dispatchEvent(new Event("mouseenter"))
     vi.advanceTimersByTime(2000)
     expect(dots()[0].classList.contains("is-active")).toBe(true)
-    expect(slides()[1].scrollIntoView).not.toHaveBeenCalled()
+    expect(track().scrollTo).not.toHaveBeenCalled()
   })
 })
