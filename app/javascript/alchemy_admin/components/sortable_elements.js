@@ -43,7 +43,7 @@ function onSort(event) {
       if (data.pageHasUnpublishedChanges) {
         dispatchPageDirtyEvent(data)
       }
-      reloadPreview()
+      reloadPreview().then(() => item.focusElementPreview())
       item.updateTitle(data.preview_text)
     })
   }
