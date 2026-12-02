@@ -158,7 +158,10 @@ customElements.define("alchemy-preview-window", PreviewWindow, {
   extends: "iframe"
 })
 
+/**
+ * @returns {Promise} resolves once the reloaded preview has finished loading
+ */
 export function reloadPreview() {
   const previewWindow = document.getElementById("alchemy_preview_window")
-  previewWindow.refresh()
+  return previewWindow.refresh()
 }
