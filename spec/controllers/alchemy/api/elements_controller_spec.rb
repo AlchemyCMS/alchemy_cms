@@ -112,7 +112,7 @@ module Alchemy
 
     describe "#show" do
       let(:page) { create(:alchemy_page) }
-      let(:page_version) { create(:alchemy_page_version, page: page) }
+      let(:page_version) { create(:alchemy_page_version, :published, page: page) }
       let(:element) { create(:alchemy_element, page_version: page_version, position: 1) }
 
       it "returns element as json" do
@@ -139,6 +139,16 @@ module Alchemy
 
           expect(result).to have_key("error")
           expect(result["error"]).to eq("Not authorized")
+        end
+      end
+
+      context "requesting an element of an unpublished page version" do
+        let(:page_version) { create(:alchemy_page_version, page: page) }
+
+        it "responds with 403" do
+          get :show, params: {id: element.id, format: :json}
+
+          expect(response.status).to eq(403)
         end
       end
     end
