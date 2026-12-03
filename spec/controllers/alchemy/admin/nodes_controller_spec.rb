@@ -15,6 +15,28 @@ module Alchemy
     it_behaves_like "a controller with clipboard functionality", :node
 
     describe "#index" do
+      context "as guest user" do
+        let!(:root_node) { create(:alchemy_node) }
+
+        before { authorize_user(nil) }
+
+        it "redirects to the login page" do
+          get :index
+          expect(response).to redirect_to(Alchemy.config.login_path)
+        end
+      end
+
+      context "as member user" do
+        let!(:root_node) { create(:alchemy_node) }
+
+        before { authorize_user(:as_member) }
+
+        it "redirects to the unauthorized path" do
+          get :index
+          expect(response).to redirect_to(Alchemy.config.unauthorized_path)
+        end
+      end
+
       context "if no language is present" do
         it "redirects to the language admin" do
           get :index
