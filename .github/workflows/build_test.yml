@@ -322,6 +322,7 @@ jobs:
     name: Push build artifacts
     needs: [check_assets_changes, build_javascript, build-test-success]
     if: >
+      !cancelled() &&
       needs.check_assets_changes.outputs.assets_changed == 'true' &&
       needs.build_javascript.result == 'success' &&
       needs.build-test-success.result == 'success' &&
