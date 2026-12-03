@@ -53,21 +53,26 @@ module Alchemy
 
     attr_accessor :skip_ingredient_validations
 
-    FORBIDDEN_DEFINITION_ATTRIBUTES = [
-      "amount",
-      "autogenerate",
-      "compact",
-      "deprecated",
-      "hint",
-      "icon",
-      "ingredients",
-      "message",
-      "nestable_elements",
-      "page_cache",
-      "searchable",
-      "taggable",
-      "warning"
-    ].freeze
+    FORBIDDEN_DEFINITION_ATTRIBUTES = ActiveSupport::Deprecation::DeprecatedObjectProxy.new(
+      [
+        "amount",
+        "autogenerate",
+        "compact",
+        "deprecated",
+        "hint",
+        "icon",
+        "ingredients",
+        "message",
+        "nestable_elements",
+        "page_cache",
+        "searchable",
+        "taggable",
+        "warning"
+      ].freeze,
+      "Alchemy::Element::FORBIDDEN_DEFINITION_ATTRIBUTES is unused. " \
+      "Element.new only copies definition attributes the element has.",
+      Alchemy::Deprecation
+    )
 
     # All Elements that share the same page version and parent element and are fixed or not are considered a list.
     #
@@ -147,6 +152,10 @@ module Alchemy
 
       # Builds a new element as described in +/config/alchemy/elements.yml+
       #
+      # Only definition attributes that are also element attributes (like +name+,
+      # +unique+ or +fixed+) are copied, so apps can add their own attributes
+      # to +Alchemy::ElementDefinition+.
+      #
       # - Returns a new Alchemy::Element object if no name is given in attributes,
       #   because the definition can not be found w/o name
       # - Raises Alchemy::ElementDefinitionError if no definition for given attributes[:name]
@@ -161,7 +170,8 @@ module Alchemy
           raise(ElementDefinitionError, attributes)
         end
 
-        super(element_definition.attributes.merge(element_attributes).except(*FORBIDDEN_DEFINITION_ATTRIBUTES))
+        definition_attributes = element_definition.attributes.slice(*attribute_names)
+        super(definition_attributes.merge(element_attributes))
       end
 
       # This methods does a copy of source and all its ingredients.
