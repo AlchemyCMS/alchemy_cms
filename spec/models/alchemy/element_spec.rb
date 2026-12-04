@@ -60,6 +60,43 @@ module Alchemy
         el = Element.new(name: "article")
         expect(el.ingredients).to eq([])
       end
+
+      it "copies definition attributes the element has" do
+        el = Element.new(name: "header")
+        expect(el).to have_attributes(name: "header", unique: true, fixed: false)
+      end
+
+      context "when the definition has an attribute the element does not have" do
+        let(:definition_class) do
+          stub_const("CustomElementDefinition", Class.new(ElementDefinition) { attribute :custom_app_setting })
+        end
+
+        let(:definition) do
+          definition_class.new(ElementDefinition.get("article").attributes.merge("custom_app_setting" => "foo"))
+        end
+
+        before do
+          allow(Element).to receive(:definition_by_name).and_call_original
+          allow(Element).to receive(:definition_by_name).with("article").and_return(definition)
+        end
+
+        it "builds the element" do
+          el = Element.new(name: "article")
+          expect(el.name).to eq("article")
+        end
+
+        it "creates the element" do
+          el = Element.create!(name: "article", page_version: create(:alchemy_page_version))
+          expect(el).to be_persisted
+        end
+      end
+    end
+
+    describe "FORBIDDEN_DEFINITION_ATTRIBUTES" do
+      it "is deprecated" do
+        expect(Alchemy::Deprecation).to receive(:warn).with(/FORBIDDEN_DEFINITION_ATTRIBUTES/, anything)
+        expect(Element::FORBIDDEN_DEFINITION_ATTRIBUTES.include?("ingredients")).to be(true)
+      end
     end
 
     describe ".create" do
