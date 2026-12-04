@@ -146,4 +146,34 @@ RSpec.describe Alchemy::Ingredients::TextView, type: :component do
       expect(rendered_content).to_not include("<script>")
     end
   end
+
+  context "with a link to an anchor" do
+    let(:ingredient) do
+      Alchemy::Ingredients::Text.new(value: "Hello World", data: {link: "#an-anchor"})
+    end
+
+    it "renders the linked value" do
+      render_inline described_class.new(ingredient)
+      expect(page).to have_selector('a[href="#an-anchor"]', text: "Hello World")
+    end
+  end
+
+  context "with a link that carries a disallowed url scheme" do
+    let(:ingredient) do
+      Alchemy::Ingredients::Text.new(
+        value: "Hello World",
+        data: {
+          link: "javascript:alert(1)",
+          link_title: "Foo",
+          link_target: "_blank"
+        }
+      )
+    end
+
+    it "renders the value without a link" do
+      render_inline described_class.new(ingredient)
+      expect(page).to have_content("Hello World")
+      expect(page).to_not have_selector("a")
+    end
+  end
 end

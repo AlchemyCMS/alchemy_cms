@@ -94,7 +94,8 @@ module Alchemy
       end
 
       def is_linked?
-        !disable_link && ingredient.link.present?
+        !disable_link && ingredient.link.present? &&
+          Alchemy::SafeUrlValidator.safe_scheme?(ingredient.link)
       end
 
       def srcset_options
