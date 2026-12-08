@@ -20,8 +20,11 @@ describe Alchemy::Permissions do
   let(:roleless_restricted_page) do
     build(:alchemy_page, :public, restricted: true, permitted_roles: [])
   end
-  let(:published_element) { mock_model(Alchemy::Element, restricted?: false, public?: true) }
-  let(:restricted_element) { mock_model(Alchemy::Element, restricted?: true, public?: true) }
+  let(:public_version) { build(:alchemy_page_version, :published) }
+  let(:draft_version) { build(:alchemy_page_version) }
+  let(:published_element) { mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: public_version) }
+  let(:restricted_element) { mock_model(Alchemy::Element, restricted?: true, public?: true, page_version: public_version) }
+  let(:draft_element) { mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: draft_version) }
   let(:language) { build(:alchemy_language) }
   let(:public_node) { build(:alchemy_node, name: nil, page: public_page) }
   let(:external_node) { build(:alchemy_node, :with_url) }
@@ -54,6 +57,11 @@ describe Alchemy::Permissions do
       is_expected.not_to be_able_to(:show, restricted_element)
       is_expected.to be_able_to(:index, published_element)
       is_expected.not_to be_able_to(:index, restricted_element)
+    end
+
+    it "can not see elements of an unpublished page version" do
+      is_expected.not_to be_able_to(:show, draft_element)
+      is_expected.not_to be_able_to(:index, draft_element)
     end
 
     it "can only see nodes linking to public not restricted pages or external urls" do
@@ -89,6 +97,11 @@ describe Alchemy::Permissions do
       is_expected.to be_able_to(:show, restricted_element)
       is_expected.to be_able_to(:index, published_element)
       is_expected.to be_able_to(:index, restricted_element)
+    end
+
+    it "can not see elements of an unpublished page version" do
+      is_expected.not_to be_able_to(:show, draft_element)
+      is_expected.not_to be_able_to(:index, draft_element)
     end
 
     it "can see nodes linking to restricted pages readable with their role" do
