@@ -1,7 +1,7 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest"
 
-const HOVER_OUTLINE = "2px dashed #f0b437"
-const SELECTED_OUTLINE = "2px dashed #90b9d0"
+const HOVER_OUTLINE = "2px dashed rgb(240, 180, 55)"
+const SELECTED_OUTLINE = "2px dashed rgb(144, 185, 208)"
 
 // The preview bundle runs on import, so each example needs a fresh module
 // registry to re-run it against the DOM that example just set up.

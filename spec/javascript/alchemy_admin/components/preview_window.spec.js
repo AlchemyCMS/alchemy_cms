@@ -9,7 +9,7 @@ describe("alchemy-preview-window", () => {
   let previewWindow = undefined
   let reloadButton = undefined
 
-  beforeEach(() => {
+  beforeEach(async () => {
     document.body.innerHTML = `
       <div id="flash_notices"></div>
       <button id="reload_preview_button">
@@ -24,6 +24,9 @@ describe("alchemy-preview-window", () => {
     `
     previewWindow = document.querySelector('[is="alchemy-preview-window"]')
     reloadButton = document.getElementById("reload_preview_button")
+    await new Promise((resolve) =>
+      previewWindow.addEventListener("load", resolve, { once: true })
+    )
   })
 
   afterEach(() => {
@@ -40,6 +43,7 @@ describe("alchemy-preview-window", () => {
     })
 
     afterEach(() => {
+      vi.useRealTimers()
       vi.restoreAllMocks()
     })
 
