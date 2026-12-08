@@ -29,6 +29,8 @@ module Alchemy
         @attachment = Attachment.find(params[:id])
       end
 
+      before_action { authorize! :index, :alchemy_admin_attachments }
+
       def index
         @query = Attachment.ransack(search_filter_params[:q])
         @query.sorts = default_sort_order if @query.sorts.empty?
