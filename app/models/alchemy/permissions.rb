@@ -37,8 +37,9 @@ module Alchemy
       def alchemy_guest_user_rules
         can([:show, :download], Alchemy::Attachment) { |a| !a.restricted? }
 
-        can :read, Alchemy::Element, Alchemy::Element.published.not_restricted do |e|
-          e.public? && !e.restricted?
+        can :read, Alchemy::Element,
+          Alchemy::Element.published.not_restricted.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
+          e.public? && !e.restricted? && e.page_version.public?
         end
 
         can :read, Alchemy::Page, Alchemy::Page.published.not_restricted.from_current_site do |p|
@@ -65,8 +66,9 @@ module Alchemy
         # Resources
         can [:show, :download], Alchemy::Attachment
 
-        can :read, Alchemy::Element, Alchemy::Element.published do |e|
-          e.public?
+        can :read, Alchemy::Element,
+          Alchemy::Element.published.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
+          e.public? && e.page_version.public?
         end
 
         can :read, Alchemy::Page, Alchemy::Page.published.from_current_site do |p|
