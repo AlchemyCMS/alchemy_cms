@@ -185,6 +185,24 @@ module Alchemy
         expect(response).to render_template(:show)
       end
 
+      context "as guest user" do
+        before { authorize_user(nil) }
+
+        it "redirects to the login page" do
+          get :show, params: {id: attachment.id}
+          expect(response).to redirect_to(Alchemy.config.login_path)
+        end
+      end
+
+      context "as member user" do
+        before { authorize_user(:as_member) }
+
+        it "redirects to the unauthorized path" do
+          get :show, params: {id: attachment.id}
+          expect(response).to redirect_to(Alchemy.config.unauthorized_path)
+        end
+      end
+
       context "with assignments" do
         let!(:page) { create(:alchemy_page) }
         let!(:element) { create(:alchemy_element, page: page) }

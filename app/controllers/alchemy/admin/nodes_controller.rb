@@ -6,6 +6,8 @@ module Alchemy
       include Alchemy::Admin::CurrentLanguage
       include Alchemy::Admin::Clipboard
 
+      before_action { authorize! :index, :alchemy_admin_nodes }
+
       def index
         @root_nodes = Node.language_root_nodes
       end
