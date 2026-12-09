@@ -2,6 +2,9 @@
   <sl-tab slot="nav" panel="page_properties">
     <%= Alchemy.t('Properties') %>
   </sl-tab>
+  <sl-tab slot="nav" panel="meta_data">
+    <%= Alchemy.t(:meta_data) %>
+  </sl-tab>
   <sl-tab slot="nav" panel="nodes">
     <%= render 'alchemy/admin/nodes/label', count: @page.nodes.size %>
   </sl-tab>
@@ -10,6 +13,9 @@
   </sl-tab>
   <sl-tab-panel name="page_properties">
     <%= render 'form', page: @page %>
+  </sl-tab-panel>
+  <sl-tab-panel name="meta_data">
+    <%= render 'meta_data_fields', page: @page %>
   </sl-tab-panel>
   <sl-tab-panel name="nodes">
     <%= render 'alchemy/admin/nodes/page_nodes', page: @page %>

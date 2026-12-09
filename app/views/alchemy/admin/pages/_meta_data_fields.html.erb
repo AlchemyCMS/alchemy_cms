@@ -1,0 +1,42 @@
+<% form_id = dom_id(page, :edit) %>
+<%# These fields live in their own tab, outside the page form, and join it through the form attribute. %>
+<div class="form-fields">
+  <%= simple_fields_for :page, page, builder: Alchemy::Forms::Builder do |f| %>
+    <%= f.fields_for :draft_version, page.draft_version, include_id: false do |v| %>
+      <%= v.hidden_field :id, form: form_id %>
+      <alchemy-char-counter max-chars="60">
+        <%= v.input :title, input_html: {
+          form: form_id,
+          disabled: page.attribute_fixed?(:title)
+        } %>
+      </alchemy-char-counter>
+
+      <alchemy-char-counter max-chars="160">
+        <%= v.input :meta_description, as: 'text', input_html: {
+          form: form_id,
+          disabled: page.attribute_fixed?(:meta_description)
+        } %>
+      </alchemy-char-counter>
+
+      <%= v.input :meta_keywords,
+        as: 'text',
+        hint: Alchemy.t('pages.update.comma_seperated'),
+        input_html: {
+          form: form_id,
+          disabled: page.attribute_fixed?(:meta_keywords)
+        } %>
+    <% end %>
+
+    <div class="input check_boxes">
+      <label class="control-label"><%= Alchemy.t(:search_engines) %></label>
+      <div class="control_group">
+        <%= page_status_checkbox(page, :robot_index, form: form_id) %>
+        <%= page_status_checkbox(page, :robot_follow, form: form_id) %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="submit">
+    <button type="submit" form="<%= form_id %>"><%= Alchemy.t(:save) %></button>
+  </div>
+</div>

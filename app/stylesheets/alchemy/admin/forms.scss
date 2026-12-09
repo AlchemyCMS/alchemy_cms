@@ -1,7 +1,8 @@
 @use "../extends";
 @use "../mixins";
 
-form {
+form,
+.form-fields {
   #main_content > &.alchemy {
     max-width: 600px;
     padding: var(--spacing-2);

@@ -1,5 +1,5 @@
 <%= turbo_frame_tag page do %>
-  <%= alchemy_form_for [:admin, page], class: 'edit_page' do |f| %>
+  <%= alchemy_form_for [:admin, page], id: dom_id(page, :edit), class: 'edit_page' do |f| %>
     <% unless page.language_root? || page.layoutpage %>
       <%= render Alchemy::Admin::PageSelect.new(page.parent) do %>
         <%= f.input :parent_id, required: true %>
@@ -24,14 +24,6 @@
       disabled: page.has_wildcard_url?
     }, label: Alchemy::Page.human_attribute_name(:slug) %>
 
-    <%= f.fields_for :draft_version, page.draft_version do |v| %>
-      <alchemy-char-counter max-chars="60">
-        <%= v.input :title, input_html: {
-          disabled: page.attribute_fixed?(:title)
-        } %>
-      </alchemy-char-counter>
-    <% end %>
-
     <% if Alchemy.config.show_page_searchable_checkbox %>
       <div class="input check_boxes">
         <label class="control-label"><%= Alchemy.t(:fulltext_search) %></label>
@@ -39,29 +31,6 @@
           <%= page_status_checkbox(page, :searchable) %>
         </div>
       </div>
-    <% end %>
-
-    <div class="input check_boxes">
-      <label class="control-label"><%= Alchemy.t(:search_engines) %></label>
-      <div class="control_group">
-        <%= page_status_checkbox(page, :robot_index) %>
-        <%= page_status_checkbox(page, :robot_follow) %>
-      </div>
-    </div>
-
-    <%= f.fields_for :draft_version, page.draft_version do |v| %>
-      <alchemy-char-counter max-chars="160">
-        <%= v.input :meta_description, as: 'text', input_html: {
-          disabled: page.attribute_fixed?(:meta_description)
-        } %>
-      </alchemy-char-counter>
-
-      <%= v.input :meta_keywords,
-        as: 'text',
-        hint: Alchemy.t('pages.update.comma_seperated'),
-        input_html: {
-          disabled: page.attribute_fixed?(:meta_keywords)
-        } %>
     <% end %>
 
     <div class="input tags">

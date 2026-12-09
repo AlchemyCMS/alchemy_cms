@@ -114,7 +114,7 @@ RSpec.describe "Page editing feature", type: :system do
       find("alchemy-page-publication-fields > label").click
       expect(page).to have_field("Visible from")
       fill_in("Visible from", with: date)
-      click_button "Save"
+      within("sl-tab-panel[name='page_properties']") { click_button "Save" }
       expect(page).to have_content Alchemy.t("Page saved", name: a_page.name)
       expect(page).to have_field("Visible from", with: date.strftime("%Y-%m-%dT%H:%M"))
     end
@@ -426,7 +426,7 @@ RSpec.describe "Page editing feature", type: :system do
       it "should show the error messages" do
         within(".alchemy-dialog.modal") do
           fill_in "page_name", with: ""
-          click_button "Save"
+          within("sl-tab-panel[name='page_properties']") { click_button "Save" }
         end
         expect(page).to have_content("can't be blank")
       end
@@ -440,6 +440,49 @@ RSpec.describe "Page editing feature", type: :system do
         end
         expect(page).to_not have_selector(".alchemy-dialog-container.open")
         expect(page).to have_selector("#sitemap a.sitemap_pagename_link", text: "name with some %!x^)'([@!{}]|/?:# characters")
+      end
+    end
+
+    describe "meta data tab" do
+      it "saves the meta description from the meta data tab" do
+        within(".alchemy-dialog.modal") do
+          find("sl-tab", text: "Meta-Data").click
+          fill_in "page_draft_version_attributes_meta_description", with: "A fine page"
+          within("sl-tab-panel[name='meta_data']") { click_button "Save" }
+        end
+        expect(page).to_not have_selector(".alchemy-dialog-container.open")
+        expect(a_page.draft_version.reload.meta_description).to eq("A fine page")
+      end
+
+      it "saves an unchecked search engine checkbox from the meta data tab" do
+        within(".alchemy-dialog.modal") do
+          find("sl-tab", text: "Meta-Data").click
+          uncheck "page_robot_index"
+          within("sl-tab-panel[name='meta_data']") { click_button "Save" }
+        end
+        expect(page).to_not have_selector(".alchemy-dialog-container.open")
+        expect(a_page.reload.robot_index).to be(false)
+      end
+
+      context "when saving from the properties tab" do
+        let!(:a_page) do
+          create(:alchemy_page).tap do |page|
+            page.draft_version.update!(meta_description: "Keep me")
+          end
+        end
+
+        it "keeps the meta data and the draft version" do
+          draft_version_id = a_page.draft_version.id
+          within(".alchemy-dialog.modal") do
+            fill_in "page_name", with: "Renamed page"
+            within("sl-tab-panel[name='page_properties']") { click_button "Save" }
+          end
+          expect(page).to_not have_selector(".alchemy-dialog-container.open")
+          a_page.reload
+          expect(a_page.name).to eq("Renamed page")
+          expect(a_page.draft_version.id).to eq(draft_version_id)
+          expect(a_page.draft_version.meta_description).to eq("Keep me")
+        end
       end
     end
 
