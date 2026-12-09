@@ -47,6 +47,7 @@ body {
   background-color: var(--body-background-color);
   height: 100%;
   cursor: default;
+  @include mixins.antialiased-font-smoothing;
 
   // Fix for strange element window offset
   &.pages.edit {
