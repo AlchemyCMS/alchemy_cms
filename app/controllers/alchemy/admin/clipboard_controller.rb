@@ -23,6 +23,7 @@ module Alchemy
 
       def insert
         @item = model_class.find(remarkable_params[:remarkable_id])
+        authorize! :edit_content, @item.page if @item.is_a?(Alchemy::Element)
         unless clipboard.detect { |item| item["id"] == remarkable_params[:remarkable_id] }
           clipboard << {
             "id" => remarkable_params[:remarkable_id],
