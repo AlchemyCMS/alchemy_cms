@@ -1,2 +1,4 @@
 allowBuilds:
   '@parcel/watcher': true
+overrides:
+  'svg-sprite>glob': ^14.0.6
