@@ -1,4 +1,5 @@
 import { RemoteSelect } from "alchemy_admin/components/remote_select"
+import { escape_html } from "tom-select/utils"
 
 export class AttachmentSelect extends RemoteSelect {
   _entry(attachment, term) {
@@ -11,7 +12,7 @@ export class AttachmentSelect extends RemoteSelect {
   _selectedEntry(attachment) {
     return {
       icon: attachment.icon_css_class,
-      primary: attachment.name
+      primary: escape_html(attachment.name)
     }
   }
 }

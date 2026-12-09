@@ -32,4 +32,12 @@ describe("alchemy-attachment-select", () => {
       primary: "manual.pdf"
     })
   })
+
+  it("escapes the name of the selected item", () => {
+    const entry = component._selectedEntry({
+      name: "<img src=x onerror=alert(1)>",
+      icon_css_class: "file-pdf"
+    })
+    expect(entry.primary).toEqual("&lt;img src=x onerror=alert(1)&gt;")
+  })
 })

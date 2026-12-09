@@ -1,4 +1,5 @@
 import { RemoteSelect } from "alchemy_admin/components/remote_select"
+import { escape_html } from "tom-select/utils"
 
 export class PageSelect extends RemoteSelect {
   get pageId() {
@@ -36,7 +37,7 @@ export class PageSelect extends RemoteSelect {
   _selectedEntry(page) {
     return {
       icon: "file-3",
-      primary: page.text || page.name,
+      primary: escape_html(page.text || page.name),
       secondary: { text: page.url_path, truncate: "head" }
     }
   }
