@@ -475,5 +475,107 @@ module Alchemy
         end
       end
     end
+
+    context "as author on a page the author may not edit" do
+      let(:locked_page_version) { create(:alchemy_page_version) }
+      let!(:locked_element) { create(:alchemy_element, page_version: locked_page_version, folded: false) }
+
+      before do
+        authorize_user(:as_author)
+        allow_any_instance_of(Page).to receive(:editable_by?) do |page, _user|
+          page.id != locked_page_version.page_id
+        end
+      end
+
+      describe "#new" do
+        it "is not authorized" do
+          get :new, params: {page_version_id: locked_page_version.id}
+          expect(response).to redirect_to(admin_dashboard_path)
+        end
+      end
+
+      describe "#create" do
+        it "does not create an element" do
+          expect {
+            post :create, params: {element: {name: "news", page_version_id: locked_page_version.id}}, xhr: true
+          }.not_to change(Element, :count)
+        end
+
+        context "pasting an element of that page from the clipboard" do
+          before do
+            clipboard["elements"] = [{"id" => locked_element.id.to_s, "action" => "copy"}]
+          end
+
+          it "does not copy the element" do
+            expect {
+              post :create, params: {paste_from_clipboard: locked_element.id, element: {page_version_id: page_version.id}}, xhr: true
+            }.not_to change(Element, :count)
+          end
+        end
+      end
+
+      describe "#update" do
+        it "does not update the element" do
+          expect {
+            put :update, params: {id: locked_element.id, element: {tag_list: "Tag 1"}}, xhr: true
+          }.not_to change { locked_element.reload.tag_list }
+        end
+      end
+
+      describe "#destroy" do
+        it "does not delete the element" do
+          expect {
+            delete :destroy, params: {id: locked_element.id}, xhr: true
+          }.not_to change(Element, :count)
+        end
+      end
+
+      describe "#publish" do
+        it "does not change the public state of the element" do
+          expect {
+            post :publish, params: {id: locked_element.id}
+          }.not_to change { locked_element.reload.public }
+        end
+      end
+
+      describe "#order" do
+        let!(:other_element) { create(:alchemy_element, page_version: locked_page_version) }
+
+        it "does not change the position of the element" do
+          expect {
+            post :order, params: {element_id: other_element.id, position: 1}
+          }.not_to change { other_element.reload.position }
+        end
+
+        context "moving an element into a parent element of that page" do
+          let!(:locked_parent) { create(:alchemy_element, :with_nestable_elements, page_version: locked_page_version) }
+          let!(:own_element) { create(:alchemy_element, name: "slide", page_version: page_version) }
+
+          it "does not move the element" do
+            expect {
+              post :order, params: {element_id: own_element.id, parent_element_id: locked_parent.id, position: 1}
+            }.not_to change { own_element.reload.parent_element_id }
+          end
+        end
+      end
+
+      describe "#collapse" do
+        it "does not fold the element" do
+          expect {
+            post :collapse, params: {id: locked_element.id}
+          }.not_to change { locked_element.reload.folded }
+        end
+      end
+
+      describe "#expand" do
+        before { locked_element.update_columns(folded: true) }
+
+        it "does not unfold the element" do
+          expect {
+            post :expand, params: {id: locked_element.id}
+          }.not_to change { locked_element.reload.folded }
+        end
+      end
+    end
   end
 end
