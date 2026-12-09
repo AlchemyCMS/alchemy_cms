@@ -189,6 +189,14 @@ describe("alchemy-page-select", () => {
         secondary: { text: "/index", truncate: "head" }
       })
     })
+
+    it("escapes the name of the selected item", () => {
+      const entry = component._selectedEntry({
+        name: "<img src=x onerror=alert(1)>",
+        url_path: "/index"
+      })
+      expect(entry.primary).toEqual("&lt;img src=x onerror=alert(1)&gt;")
+    })
   })
 
   describe("query params", () => {
