@@ -472,6 +472,22 @@ module Alchemy
         end
       end
 
+      context "into a page the user may not edit" do
+        before do
+          authorize_user(:as_editor)
+          allow_any_instance_of(Alchemy::Page).to receive(:editable_by?) do |p, _user|
+            p.id != page.id
+          end
+        end
+
+        it "returns an error message and does not move the page" do
+          patch :move, params: {id: page_3, target_parent_id: page.id, new_position: 0, format: :json}
+          expect(response.status).to eq(422)
+          expect(JSON.parse(response.body)["message"]).to eq("You are not authorized to access this page.")
+          expect(page_3.reload.parent_id).to eq(root_page.id)
+        end
+      end
+
       context "with unauthorized access" do
         before do
           authorize_user

@@ -59,6 +59,7 @@ module Alchemy
       authorize! :update, @page
       begin
         target_parent_page = Page.find(params[:target_parent_id])
+        authorize! :update, target_parent_page
         @page.move_to_child_with_index(target_parent_page, params[:new_position])
         render json: @page, serializer: PageNodeSerializer
       rescue => err
