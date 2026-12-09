@@ -114,7 +114,7 @@ module Alchemy
 
         # All pages for xml sitemap
         #
-        scope :sitemap, -> { from_current_site.published.contentpages.where(sitemap: true) }
+        scope :sitemap, -> { from_current_site.published.not_restricted.contentpages.where(sitemap: true) }
       end
 
       module ClassMethods
