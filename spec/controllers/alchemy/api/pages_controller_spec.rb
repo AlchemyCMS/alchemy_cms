@@ -390,6 +390,7 @@ module Alchemy
 
             expect(result).to have_key("error")
             expect(result["error"]).to eq("Not authorized")
+            expect(result["message"]).to eq("You are not authorized")
           end
         end
       end
@@ -405,6 +406,7 @@ module Alchemy
 
           expect(result).to have_key("error")
           expect(result["error"]).to eq("Record not found")
+          expect(result["message"]).to eq("Record not found")
         end
 
         context "because of requesting not existing language" do
