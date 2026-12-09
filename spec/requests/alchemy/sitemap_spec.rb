@@ -26,6 +26,17 @@ RSpec.describe "Requests for SitemapController#show" do
     end
   end
 
+  context "with a restricted page" do
+    let!(:restricted_page) { create(:alchemy_page, :public, :restricted, sitemap: true) }
+
+    it "does not list the restricted page" do
+      get "/sitemap.xml"
+      locs = Nokogiri::XML(response.body).css("urlset url loc").map(&:text)
+      expect(locs).to include(a_string_ending_with("/#{page.urlname}"))
+      expect(locs).not_to include(a_string_ending_with("/#{restricted_page.urlname}"))
+    end
+  end
+
   context "in multi language mode" do
     let!(:klingon) { create(:alchemy_language, :klingon) }
     let!(:klingon_page) { create(:alchemy_page, :public, sitemap: true, language: klingon) }
