@@ -1,5 +1,21 @@
 # Changelog
 
+## 8.3.13 (2026-12-09)
+
+<!-- Release notes generated using configuration in .github/release.yml at 7a6417d2c4301e254ec72abba013f5d3e2bd8802 -->
+
+## What's Changed
+### Security
+* [8.3] fix(admin): authorize the nodes and attachment pages by admin module in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-5p8g-6282-pjfh
+* [8.3] fix(permissions): require a published page version to read elements in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-fhr6-243c-qcg8
+* [8.3] fix(admin): authorize the page of elements and ingredients in the admin in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-5x5v-f88x-ccfr
+* [8.3] fix(api): authorize the target parent when moving a page in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-86p5-w6wf-4h35
+### Other Changes
+* [8.3-stable] test(elements): assert reordered positions order-independently by @tvdeyen in https://github.com/AlchemyCMS/alchemy_cms/pull/4572
+
+
+**Full Changelog**: https://github.com/AlchemyCMS/alchemy_cms/compare/v8.3.12...v8.3.13
+
 ## 8.3.12 (2026-11-27)
 
 <!-- Release notes generated using configuration in .github/release.yml at 8.3-stable -->

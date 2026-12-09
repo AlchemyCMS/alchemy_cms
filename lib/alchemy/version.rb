@@ -3,7 +3,7 @@
 module Alchemy
   extend self
 
-  VERSION = "8.3.12"
+  VERSION = "8.3.13"
 
   def version
     VERSION
