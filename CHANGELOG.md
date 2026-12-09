@@ -1,5 +1,26 @@
 # Changelog
 
+## 8.4.8 (2026-12-09)
+
+<!-- Release notes generated using configuration in .github/release.yml at 6e3eb446228794811118ad0f9081379e8de276cf -->
+
+## What's Changed
+### Security
+* [8.4] fix(admin): authorize the nodes and attachment pages by admin module in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-5p8g-6282-pjfh
+* [8.4] fix(permissions): require a published page version to read elements in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-fhr6-243c-qcg8
+* [8.4] fix(remote-select): escape selected attachment and page names in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-7m4x-9j76-7pcp
+* [8.4] fix(admin): authorize the page of elements and ingredients in the admin in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-5x5v-f88x-ccfr
+* [8.4] fix(api): authorize the target parent when moving a page in https://github.com/AlchemyCMS/alchemy_cms/security/advisories/GHSA-86p5-w6wf-4h35
+### Bug Fixes
+* [8.4-stable] fix: Focus sorted element in preview by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4553
+* [8.4-stable] fix(admin): Keep news reader rotation from scrolling the page by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4554
+* [8.4-stable] Only copy element definition attributes the element has by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4564
+* [8.4-stable] fix(sitemap): leave restricted pages out of the xml sitemap by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4574
+* [8.4-stable] fix(api): add a readable message to not authorized and not found errors by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4575
+
+
+**Full Changelog**: https://github.com/AlchemyCMS/alchemy_cms/compare/v8.4.7...v8.4.8
+
 ## 8.4.7 (2026-11-27)
 
 <!-- Release notes generated using configuration in .github/release.yml at 8.4-stable -->
