@@ -6,7 +6,7 @@ RSpec.describe Alchemy::Admin::IngredientsController do
   routes { Alchemy::Engine.routes }
 
   let(:attachment) { build_stubbed(:alchemy_attachment) }
-  let(:element) { build(:alchemy_element, name: "all_you_can_eat") }
+  let(:element) { create(:alchemy_element, name: "all_you_can_eat") }
 
   let(:ingredient) do
     stub_model(
@@ -147,6 +147,31 @@ RSpec.describe Alchemy::Admin::IngredientsController do
           picture: picture,
           role: "picture"
         )
+      end
+    end
+  end
+
+  context "as author on a page the author may not edit" do
+    let(:ingredient) { create(:alchemy_ingredient_text, value: "Locked") }
+
+    before do
+      authorize_user(:as_author)
+      allow_any_instance_of(Alchemy::Page).to receive(:editable_by?).and_return(false)
+      allow(Alchemy::Ingredient).to receive(:find).and_call_original
+    end
+
+    describe "get :edit" do
+      it "is not authorized" do
+        get :edit, params: {id: ingredient.id}
+        expect(response).to redirect_to(admin_dashboard_path)
+      end
+    end
+
+    describe "patch :update" do
+      it "does not update the ingredient" do
+        expect {
+          patch :update, params: {id: ingredient.id, ingredient: {dom_id: "hacked"}}, xhr: true
+        }.not_to change { ingredient.reload.dom_id }
       end
     end
   end

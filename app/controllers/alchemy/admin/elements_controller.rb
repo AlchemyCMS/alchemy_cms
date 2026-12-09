@@ -11,6 +11,9 @@ module Alchemy
 
       before_action :load_element, only: [:update, :destroy, :collapse, :expand, :publish]
       authorize_resource class: Alchemy::Element, except: [:index]
+      before_action(only: [:update, :destroy, :collapse, :expand, :publish]) do
+        authorize! :edit_content, @element.page
+      end
 
       def index
         authorize! :edit_content, @page
@@ -24,6 +27,7 @@ module Alchemy
       end
 
       def new
+        authorize! :edit_content, @page
         @parent_element = Element.find_by(id: params[:parent_element_id])
         @elements = @page.available_elements_within_current_scope(@parent_element)
         @element = @page_version.elements.build
@@ -34,6 +38,7 @@ module Alchemy
       def create
         @page_version = PageVersion.find(params[:element][:page_version_id])
         @page = @page_version.page
+        authorize! :edit_content, @page
         Element.transaction do
           @paste_from_clipboard = params[:paste_from_clipboard].present?
           @element = if @paste_from_clipboard
@@ -117,6 +122,10 @@ module Alchemy
 
       def order
         @element = Element.find(params[:element_id])
+        authorize! :edit_content, @element.page
+        if params[:parent_element_id].present?
+          authorize! :edit_content, Element.find(params[:parent_element_id]).page
+        end
 
         # Update position
         @element.parent_element_id = params[:parent_element_id]
@@ -214,6 +223,7 @@ module Alchemy
 
       def paste_element_from_clipboard
         @source_element = Element.find(item_from_clipboard["id"])
+        authorize! :edit_content, @source_element.page
         element = Element.copy(
           @source_element,
           {
