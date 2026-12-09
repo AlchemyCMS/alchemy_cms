@@ -6,7 +6,7 @@ module Alchemy
   describe Admin::ClipboardController do
     routes { Alchemy::Engine.routes }
 
-    let(:element) { build_stubbed(:alchemy_element) }
+    let(:element) { create(:alchemy_element) }
     let(:another_element) { build_stubbed(:alchemy_element) }
 
     before do
@@ -137,6 +137,22 @@ module Alchemy
           expect(Node).to receive(:all_from_clipboard).with([{"id" => node.id.to_s}]).and_return([node])
           get :index, params: {remarkable_type: "nodes"}
           expect(assigns("clipboard_items")).to eq([node])
+        end
+      end
+    end
+
+    context "as author with an element of a page the author may not edit" do
+      let(:locked_element) { create(:alchemy_element) }
+
+      before do
+        authorize_user(:as_author)
+        allow_any_instance_of(Page).to receive(:editable_by?).and_return(false)
+      end
+
+      describe "#insert" do
+        it "does not add the element to the clipboard" do
+          post :insert, params: {remarkable_type: "elements", remarkable_id: locked_element.id}, xhr: true
+          expect(session[:alchemy_clipboard]["elements"]).to be_nil
         end
       end
     end
