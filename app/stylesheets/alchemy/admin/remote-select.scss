@@ -129,6 +129,9 @@
   margin-left: auto;
   color: var(--muted-color);
   font-size: var(--small-font-size);
+  /* The inherited line height, baseline aligned with the larger name, would
+   * make the row half a pixel taller than a selected item without aside. */
+  line-height: normal;
 
   .ts-dropdown .option.active & {
     color: var(--highlight-color);
