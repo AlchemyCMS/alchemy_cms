@@ -42,6 +42,7 @@
    * common baseline rather than centering both boxes.
    */
   align-items: baseline;
+  align-content: center;
   column-gap: var(--size-3);
   row-gap: var(--size-1);
   overflow: hidden;
