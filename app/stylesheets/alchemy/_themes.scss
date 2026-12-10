@@ -80,6 +80,9 @@
   --nestable-elements-background-color: var(--a-dark-grey);
   --nestable-elements-box-shadow-color: var(--a-darkest-grey);
 
+  /* Accent */
+  --accent-color: var(--color-blue_medium);
+
   /* Focus Status */
   --focus-color: var(--color-orange_dark);
 
@@ -365,6 +368,9 @@
   --element-toolbar-border-color: var(--color-grey_light);
   --element-dirty-border-color: hsl(56deg, 67%, 52%);
   --element-dirty-header-color: hsl(56deg, 100%, 93%);
+
+  /* Accent */
+  --accent-color: var(--color-blue_medium);
 
   /* Focus Status */
   --focus-color: hsla(28deg, 77%, 68%, 0.75);

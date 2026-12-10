@@ -60,13 +60,16 @@ form,
       label {
         grid-column: 1;
         grid-row: 1;
-        width: max-content;
         align-self: center;
         margin: var(--form-field-margin);
       }
 
       input[type="checkbox"] {
         margin-left: var(--spacing-0);
+      }
+
+      label {
+        width: max-content;
       }
 
       input[type="checkbox"] + label {
@@ -79,6 +82,7 @@ form,
     }
 
     label.checkbox,
+    label.radio,
     label.boolean {
       display: flex;
       align-items: baseline;
@@ -86,7 +90,8 @@ form,
       margin: 0;
       width: max-content;
 
-      input[type="checkbox"] {
+      input[type="checkbox"],
+      input[type="radio"] {
         align-self: center;
         margin: 0 var(--spacing-0) 0 1px;
       }
@@ -97,7 +102,8 @@ form,
       text-align: left;
     }
 
-    &.check_boxes {
+    &.check_boxes,
+    &.radio_buttons {
       gap: var(--form-check-gap);
     }
 

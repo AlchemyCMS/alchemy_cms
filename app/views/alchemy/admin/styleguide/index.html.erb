@@ -145,6 +145,35 @@
           <input type="checkbox" value="1">
           Unchecked
         </label>
+        <label class="checkbox">
+          <input type="checkbox" value="1" id="indeterminate_checkbox">
+          Indeterminate
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" value="1" disabled>
+          Disabled
+        </label>
+      </div>
+    </div>
+    <%= javascript_tag nonce: true do %>
+      document.getElementById("indeterminate_checkbox").indeterminate = true
+    <% end %>
+
+    <div class="input radio_buttons">
+      <label class="control-label">Radio Buttons</label>
+      <div class="control_group">
+        <label class="radio">
+          <input type="radio" name="styleguide_radio" value="1" checked>
+          Selected
+        </label>
+        <label class="radio">
+          <input type="radio" name="styleguide_radio" value="2">
+          Not selected
+        </label>
+        <label class="radio">
+          <input type="radio" name="styleguide_radio" value="3" disabled>
+          Disabled
+        </label>
       </div>
     </div>
 
