@@ -267,6 +267,15 @@ Alchemy.configure do |config|
   #
   # config.admin_content_security_policy = <%= @default_config.raw_admin_content_security_policy.inspect %>
 
+  # === Richtext sanitizer
+  #
+  # The class sanitizing the output of Richtext ingredients. By default it uses
+  # the sanitizer settings of the ingredient or, if not present, only allows the
+  # markup its TinyMCE toolbar can produce. Subclass it to allow the markup of
+  # custom TinyMCE buttons.
+  #
+  # config.richtext_sanitizer = <%= @default_config.raw_richtext_sanitizer.inspect %>
+
   # Define page publish targets
   #
   # A publish target is a ActiveJob that gets performed

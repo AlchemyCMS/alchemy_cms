@@ -166,4 +166,16 @@ RSpec.describe Alchemy::Configurations::Main do
       expect(described_class.new.menu.map(&:name)).not_to include("events")
     end
   end
+
+  describe "#richtext_sanitizer" do
+    it "defaults to the core richtext sanitizer" do
+      expect(configuration.richtext_sanitizer).to eq(Alchemy::RichtextSanitizer)
+    end
+
+    it "can be overridden with a custom sanitizer class" do
+      stub_const("Custom::Sanitizer", Class.new)
+      configuration.richtext_sanitizer = "Custom::Sanitizer"
+      expect(configuration.richtext_sanitizer).to eq(Custom::Sanitizer)
+    end
+  end
 end
