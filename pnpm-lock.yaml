@@ -36,8 +36,8 @@ importers:
         specifier: ^1.15.7
         version: 1.15.7
       tinymce:
-        specifier: ^8.11.0
-        version: 8.11.0
+        specifier: ^8.11.1
+        version: 8.11.1
       tom-select:
         specifier: ^2.7.0
         version: 2.7.0
@@ -1669,8 +1669,8 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  tinymce@8.11.0:
-    resolution: {integrity: sha512-HcLyNdkHf5xkYQ8aXNoazZceX6/QrTu8yBhiVw6T9cDRg6ixXWZzj7+2pbRmCwaMQId71aqzmzNoHYEQipWLFg==}
+  tinymce@8.11.1:
+    resolution: {integrity: sha512-R4OgKA0GPBNK9ct6jNamgjeexs8BV/MTdwJnO/+0KT9zNBQ2+HS+KjM6NWihge4TMuLd3YEBq+nlVOK5EK6gCA==}
 
   tldts-core@7.6.4:
     resolution: {integrity: sha512-QywQ9lgQyZMuc3NVlqmuxHOhlwirSdvgD/vDLvX8dZYcYgy1cdri5rY/TXDHcF4J3VBSdJLcJNIJI6zGJ7jE+w==}
@@ -3290,7 +3290,7 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tinymce@8.11.0: {}
+  tinymce@8.11.1: {}
 
   tldts-core@7.6.4: {}
 
