@@ -49,4 +49,15 @@ RSpec.describe Alchemy::Taggable do
       expect(tag_queries).to eq(0)
     end
   end
+
+  describe ".tag_counts" do
+    it "counts only taggings of the given class" do
+      create(:alchemy_picture, tag_list: "red")
+      create(:alchemy_element, name: "article", tag_list: "red")
+      create(:alchemy_element, name: "article", tag_list: "red")
+
+      expect(Alchemy::Picture.tag_counts.map { [_1.name, _1.count] }).to eq([["red", 1]])
+      expect(Alchemy::Element.tag_counts.map { [_1.name, _1.count] }).to eq([["red", 2]])
+    end
+  end
 end
