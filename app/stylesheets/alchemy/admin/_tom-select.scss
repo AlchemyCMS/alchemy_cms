@@ -209,7 +209,7 @@
         color: var(--text-color);
         background: var(--tag-background-color);
         border: 0 none;
-        border-radius: var(--border-radius_medium);
+        border-radius: var(--border-radius_small);
         max-width: unset;
         white-space: normal;
 
@@ -356,7 +356,7 @@
     flex-shrink: 0;
     width: var(--select-image-size, var(--icon-size-md));
     height: var(--select-image-size, var(--icon-size-md));
-    border-radius: var(--border-radius_medium);
+    border-radius: var(--border-radius_small);
     object-fit: cover;
   }
 }
