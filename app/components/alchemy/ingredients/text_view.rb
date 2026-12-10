@@ -36,7 +36,7 @@ module Alchemy
       end
 
       def disable_link?
-        link.blank? || disable_link
+        link.blank? || disable_link || !Alchemy::SafeUrlValidator.safe_scheme?(link)
       end
     end
   end

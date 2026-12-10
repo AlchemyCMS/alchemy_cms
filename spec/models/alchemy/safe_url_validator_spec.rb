@@ -123,4 +123,31 @@ RSpec.describe Alchemy::SafeUrlValidator do
       expect(validate("http://example.com")).to be(false)
     end
   end
+
+  describe ".safe_scheme?" do
+    it "is true for a blank url" do
+      expect(described_class.safe_scheme?(nil)).to be(true)
+      expect(described_class.safe_scheme?("")).to be(true)
+    end
+
+    it "is true for an allowed scheme" do
+      expect(described_class.safe_scheme?("https://example.com")).to be(true)
+      expect(described_class.safe_scheme?("mailto:jane@example.com")).to be(true)
+      expect(described_class.safe_scheme?("tel:+4912345")).to be(true)
+      expect(described_class.safe_scheme?("ftp://example.com/file.zip")).to be(true)
+    end
+
+    it "is true for a url that carries no scheme" do
+      expect(described_class.safe_scheme?("/an/absolute/path")).to be(true)
+      expect(described_class.safe_scheme?("#an-anchor")).to be(true)
+      expect(described_class.safe_scheme?("//protocol-relative.example")).to be(true)
+    end
+
+    it "is false for an executable scheme" do
+      expect(described_class.safe_scheme?("javascript:alert(1)")).to be(false)
+      expect(described_class.safe_scheme?("JaVaScRiPt:alert(1)")).to be(false)
+      expect(described_class.safe_scheme?("java\tscript:alert(1)")).to be(false)
+      expect(described_class.safe_scheme?("data:text/html;base64,PHN2Zz4=")).to be(false)
+    end
+  end
 end
