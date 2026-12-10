@@ -82,10 +82,17 @@ module Alchemy
         super(args)
       end
 
-      # Returns all unique tags
+      # Returns all tags used by this class
+      #
+      # Each tag has a +count+ attribute holding the number of taggings of this class.
+      # Unlike +taggings_count+ it does not include taggings of other classes.
+      #
+      # @return [ActiveRecord::Relation<Gutentag::Tag>]
       def tag_counts
-        Gutentag::Tag.distinct.joins(:taggings)
+        Gutentag::Tag.joins(:taggings)
           .where(gutentag_taggings: {taggable_type: name})
+          .group("gutentag_tags.id", "gutentag_tags.name")
+          .select("gutentag_tags.id", "gutentag_tags.name", "COUNT(gutentag_taggings.id) AS count")
       end
     end
   end
