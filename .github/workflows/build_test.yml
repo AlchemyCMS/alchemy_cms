@@ -21,8 +21,11 @@ jobs:
   check_migrations:
     permissions:
       contents: read
-    needs: check_guides_only
-    if: needs.check_guides_only.outputs.guides_only != 'true'
+    needs: [check_bot_commit, check_guides_only]
+    if: >
+      always() &&
+      needs.check_bot_commit.outputs.is_bot != 'true' &&
+      needs.check_guides_only.outputs.guides_only != 'true'
     runs-on: ubuntu-24.04
     name: Check migrations
     steps:
@@ -320,11 +323,12 @@ jobs:
 
   push_assets:
     name: Push build artifacts
-    needs: [check_assets_changes, build_javascript, RSpec, Vitest]
+    needs: [check_assets_changes, build_javascript, check_migrations, RSpec, Vitest]
     if: >
       !cancelled() &&
       needs.check_assets_changes.outputs.assets_changed == 'true' &&
       needs.build_javascript.result == 'success' &&
+      (needs.check_migrations.result == 'success' || needs.check_migrations.result == 'skipped') &&
       (needs.RSpec.result == 'success' || needs.RSpec.result == 'skipped') &&
       (needs.Vitest.result == 'success' || needs.Vitest.result == 'skipped') &&
       github.event_name == 'pull_request' &&
