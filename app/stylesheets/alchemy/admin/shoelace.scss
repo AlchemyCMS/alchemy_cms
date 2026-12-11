@@ -50,7 +50,7 @@
    * Border radii
    */
 
-  --sl-border-radius-small: 0.1875rem; /* 3px */
+  --sl-border-radius-small: var(--border-radius_small);
   --sl-border-radius-medium: var(--border-radius_medium);
   --sl-border-radius-large: 0.5rem; /* 8px */
   --sl-border-radius-x-large: 1rem; /* 16px */

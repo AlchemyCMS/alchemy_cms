@@ -26,7 +26,7 @@
   --highlight-color: var(--color-grey_light, hsl(0deg, 0%, 94%));
   --badge-bg-color: var(--color-grey_light, hsl(0deg, 0%, 94%));
   --badge-highlight-bg-color: var(--color-white, hsl(0deg, 0%, 100%));
-  --border-radius: var(--border-radius_medium, 3px);
+  --border-radius: var(--border-radius_small, 4px);
 
   color: var(--color);
 
@@ -42,6 +42,7 @@
    * common baseline rather than centering both boxes.
    */
   align-items: baseline;
+  align-content: center;
   column-gap: var(--size-3);
   row-gap: var(--size-1);
   overflow: hidden;
@@ -74,7 +75,7 @@
   align-self: center;
   width: var(--remote-select-media-size, 20px);
   height: var(--remote-select-media-size, 20px);
-  border-radius: var(--border-radius_medium);
+  border-radius: var(--border-radius_small);
   object-fit: cover;
 }
 
@@ -129,6 +130,9 @@
   margin-left: auto;
   color: var(--muted-color);
   font-size: var(--small-font-size);
+  /* The inherited line height, baseline aligned with the larger name, would
+   * make the row half a pixel taller than a selected item without aside. */
+  line-height: normal;
 
   .ts-dropdown .option.active & {
     color: var(--highlight-color);
