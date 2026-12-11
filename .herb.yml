@@ -1,0 +1,27 @@
+version: 0.11.3
+
+linter:
+  exclude:
+    - "lib/generators/alchemy/elements/templates/view.html.erb"
+
+  rules:
+    erb-closing-tag-indent:
+      enabled: false
+    erb-no-instance-variables-in-partials:
+      enabled: false
+    erb-no-output-in-attribute-position:
+      enabled: false
+    erb-no-shadowed-block-argument:
+      enabled: false
+    erb-no-unsafe-raw:
+      enabled: false
+    erb-no-unused-block-argument:
+      enabled: false
+    erb-no-unused-literals:
+      enabled: false
+    erb-no-unused-local-variable:
+      enabled: false
+    html-anchor-require-href:
+      enabled: false
+    html-no-space-in-tag:
+      enabled: false
