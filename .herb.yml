@@ -1,5 +1,7 @@
 version: 0.11.3
 
+framework: actionview
+
 linter:
   exclude:
     - "lib/generators/alchemy/elements/templates/view.html.erb"
