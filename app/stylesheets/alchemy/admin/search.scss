@@ -75,10 +75,6 @@
     &:focus {
       width: 250px;
       background-color: var(--form-field-background-color);
-
-      @include mixins.default-focus-style(
-        $box-shadow: 0 0 0 1px var(--focus-color)
-      );
     }
   }
 

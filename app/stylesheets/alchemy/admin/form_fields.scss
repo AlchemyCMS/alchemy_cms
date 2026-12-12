@@ -50,16 +50,6 @@ input[type="radio"] {
     cursor: not-allowed;
     opacity: 0.5;
   }
-
-  &:focus {
-    @include mixins.default-focus-style(
-      $box-shadow: (
-        inset 0 0 0 1px var(--focus-color),
-        0 0 0 1px var(--focus-color)
-      ),
-      $border-radius: null
-    );
-  }
 }
 
 input[type="checkbox"] {
