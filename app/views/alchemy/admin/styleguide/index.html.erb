@@ -376,6 +376,9 @@
 
 <h3>Normal Table</h3>
 
+<div class="resources-header">
+  <h2>2 Entries</h2>
+</div>
 <div class="resources-table">
   <table class="list">
     <tr>
@@ -398,6 +401,15 @@
 
 <h3>Table with icons</h3>
 
+<div class="resources-header">
+  <h2>2 Users</h2>
+  <div class="applied-filters">
+    <span><%= Alchemy.t("filtered_by") %></span>
+    <%= render Alchemy::Admin::Resource::AppliedFilter.new(applied_filter_label: "Role", applied_filter_value: "Editor", link: "#") %>
+    <%= render Alchemy::Admin::Resource::AppliedFilter.new(applied_filter_label: Alchemy.t("Tag"), applied_filter_value: "team", link: "#") %>
+    <a href="#" class="clear-filters"><%= Alchemy.t("Clear all") %></a>
+  </div>
+</div>
 <div class="resources-table">
   <table class="list">
     <tr>
@@ -445,6 +457,9 @@
 <h3>Table with pagination</h3>
 
 <% entries = Kaminari.paginate_array((1..42).to_a).page(params[:page]).per(5) %>
+<div class="resources-header">
+  <h2><%= entries.total_count %> Entries</h2>
+</div>
 <div class="resources-table">
   <table class="list">
     <tr>

@@ -9,11 +9,22 @@ alchemy-uploader {
   padding: 0 var(--spacing-2);
 
   #main_content:has(.resources-table-wrapper) & {
-    padding: var(--spacing-2) var(--spacing-2) 0 var(--spacing-5);
+    padding: var(--spacing-2)
+      calc(var(--spacing-5) + var(--spacing-3) + var(--border-width_small)) 0;
+  }
+
+  &:has(+ .resources-table) {
+    padding-inline: calc(var(--spacing-3) + var(--border-width_small));
   }
 
   h2 {
-    margin: var(--spacing-3) 0;
+    margin: var(--spacing-5) 0;
+    font-size: var(--font-size_medium);
+    font-weight: var(--font-weight_bold);
+
+    &:has(+ .applied-filters) {
+      margin-bottom: var(--spacing-3);
+    }
   }
 }
 
