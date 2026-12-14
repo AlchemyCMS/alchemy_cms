@@ -196,6 +196,9 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
           rubygems: "latest"
+      # packages.microsoft.com intermittently answers 403, which fails every apt-get update.
+      - name: Remove unused Microsoft apt source
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
       - name: Install Postgres headers
         if: matrix.database == 'postgresql'
         run: |
