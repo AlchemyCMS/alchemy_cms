@@ -17,6 +17,16 @@ describe Alchemy::Ingredients::NumberView, type: :component do
     end
   end
 
+  context "with a non-numeric value containing html" do
+    let(:ingredient) { Alchemy::Ingredients::Number.new(value: "<script>alert('XSS')</script>") }
+
+    it "escapes the value" do
+      render_inline described_class.new(ingredient)
+      expect(rendered_content).to include("&lt;script&gt;")
+      expect(rendered_content).to_not include("<script>")
+    end
+  end
+
   context "with unit setting given" do
     let(:element) { build(:alchemy_element, name: "all_you_can_eat") }
 

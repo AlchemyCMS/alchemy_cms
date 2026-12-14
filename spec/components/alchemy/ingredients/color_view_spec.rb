@@ -16,6 +16,16 @@ RSpec.describe Alchemy::Ingredients::ColorView, type: :component do
     end
   end
 
+  context "with a value containing html" do
+    let(:ingredient) { Alchemy::Ingredients::Color.new(value: "<script>alert('XSS')</script>") }
+
+    it "escapes the value" do
+      render_inline described_class.new(ingredient)
+      expect(rendered_content).to include("&lt;script&gt;")
+      expect(rendered_content).to_not include("<script>")
+    end
+  end
+
   context "with nil as value" do
     let(:ingredient) { Alchemy::Ingredients::Color.new(value: nil) }
 
