@@ -36,6 +36,21 @@ RSpec.describe Alchemy::Ingredients::SelectView, type: :component do
     end
   end
 
+  context "with multiple selection and values containing html" do
+    let(:ingredient) do
+      Alchemy::Ingredients::Select.new.tap do |i|
+        allow(i).to receive(:settings).and_return(multiple: true)
+        i.value = ["<script>alert('XSS')</script>", "watches"]
+      end
+    end
+
+    it "escapes the values" do
+      render_inline described_class.new(ingredient)
+      expect(rendered_content).to include("&lt;script&gt;")
+      expect(rendered_content).to_not include("<script>")
+    end
+  end
+
   context "with multiple selection and single value" do
     let(:ingredient) do
       Alchemy::Ingredients::Select.new.tap do |i|
