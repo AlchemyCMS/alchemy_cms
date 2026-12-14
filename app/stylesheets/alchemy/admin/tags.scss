@@ -137,7 +137,7 @@
       border-radius: var(--border-radius_small);
 
       &.odd {
-        background-color: #eaf3f9;
+        background-color: var(--tag-list-odd-row-color);
       }
 
       input {
