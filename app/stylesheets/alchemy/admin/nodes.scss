@@ -128,7 +128,7 @@
     }
 
     &.inactive {
-      color: #656565;
+      color: var(--sitemap-inactive-text-color);
     }
   }
 }

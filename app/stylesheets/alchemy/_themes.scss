@@ -48,6 +48,14 @@
   --datepicker-today-hover-text-color: var(--color-white);
   --datepicker-selected-bg-color: var(--color-blue_medium);
   --datepicker-selected-text-color: var(--color-white);
+  --datepicker-control-hover-bg-color: rgba(0, 0, 0, 0.05);
+  --datepicker-arrow-color: rgba(0, 0, 0, 0.5);
+  --datepicker-arrow-hover-bg-color: rgba(0, 0, 0, 0.1);
+  --datepicker-arrow-active-bg-color: rgba(0, 0, 0, 0.2);
+  --datepicker-disabled-text-color: rgba(0, 0, 0, 0.5);
+  --datepicker-day-disabled-text-color: rgba(57, 57, 57, 0.1);
+  --datepicker-week-number-text-color: rgba(57, 57, 57, 0.3);
+  --datepicker-time-separator-color: #393939;
 
   /* Dialogs */
   --dialog-header-color: var(--color-blue_dark);
@@ -88,6 +96,7 @@
 
   /* Form Fields */
   --form-field-addon-background-color: transparent;
+  --form-field-addon-linked-border-color: rgba(187, 162, 102, 0.5);
   --form-field-background-color: var(--a-darkest-grey);
   --form-field-border-color: var(--border-inset-color);
   --form-field-box-shadow: none;
@@ -127,6 +136,10 @@
   --list-filter-background-color: var(--form-field-background-color);
   --list-filter-focus-background-color: var(--form-field-background-color);
 
+  /* Loading Overlay */
+  --loading-overlay-color: rgba(229, 229, 229, 0.2);
+  --loading-overlay-text-color: #333333;
+
   /* Main Menu */
   --main-menu-bg-color: var(--color-blue_dark);
   --main-menu-active-bg-color: var(--color-orange_dark);
@@ -150,6 +163,11 @@
   --notice-error-background-color: hsl(0deg, 45%, 15%);
   --notice-error-border-color: hsl(0deg, 25%, 30%);
   --notice-error-text-color: hsl(0, 50%, 75%);
+
+  /* Page Definitions */
+  --page-definitions-border-color: hsla(0, 0%, 45%, 0.15);
+  --page-definitions-tint-color: hsla(0, 0%, 45%, 0.05);
+  --page-definitions-label-bg-color: hsla(0, 0%, 45%, 0.15);
 
   /* Pagination */
   --pagination-background-color: var(--a-darker-grey);
@@ -201,6 +219,7 @@
   --sitemap-page-hover-color: var(--a-grey);
   --sitemap-info-background-color: var(--a-darker-grey);
   --sitemap-highlight-color: var(--a-grey);
+  --sitemap-inactive-text-color: #656565;
 
   /* Surfaces */
   --surface-tint-color: var(--a-darker-grey);
@@ -214,6 +233,7 @@
 
   /* Tags */
   --tag-background-color: var(--a-grey);
+  --tag-list-odd-row-color: #eaf3f9;
   --tag-hover-background-color: var(--a-dark-grey);
   --tag-active-background-color: var(--color-orange_dark);
   --tag-active-text-color: var(--a-grey);
@@ -349,6 +369,14 @@
   --datepicker-today-hover-text-color: var(--color-white);
   --datepicker-selected-bg-color: var(--color-blue_medium);
   --datepicker-selected-text-color: var(--color-white);
+  --datepicker-control-hover-bg-color: rgba(0, 0, 0, 0.05);
+  --datepicker-arrow-color: rgba(0, 0, 0, 0.5);
+  --datepicker-arrow-hover-bg-color: rgba(0, 0, 0, 0.1);
+  --datepicker-arrow-active-bg-color: rgba(0, 0, 0, 0.2);
+  --datepicker-disabled-text-color: rgba(0, 0, 0, 0.5);
+  --datepicker-day-disabled-text-color: rgba(57, 57, 57, 0.1);
+  --datepicker-week-number-text-color: rgba(57, 57, 57, 0.3);
+  --datepicker-time-separator-color: #393939;
 
   /* Dialogs */
   --dialog-header-color: var(--color-blue_dark);
@@ -378,6 +406,7 @@
 
   /* Form Fields */
   --form-field-addon-background-color: transparent;
+  --form-field-addon-linked-border-color: rgba(187, 162, 102, 0.5);
   --form-field-background-color: var(--color-white);
   --form-field-border-color: var(--border-color);
   --form-field-box-shadow: none;
@@ -417,6 +446,10 @@
   --list-filter-background-color: hsla(0deg, 0%, 100%, 0.25);
   --list-filter-focus-background-color: var(--color-white);
 
+  /* Loading Overlay */
+  --loading-overlay-color: rgba(229, 229, 229, 0.2);
+  --loading-overlay-text-color: #333333;
+
   /* Main Menu */
   --main-menu-bg-color: var(--color-blue_dark);
   --main-menu-active-bg-color: var(--color-orange_dark);
@@ -440,6 +473,11 @@
   --notice-error-background-color: hsl(0deg, 47%, 88%);
   --notice-error-border-color: hsl(0deg, 25%, 69%);
   --notice-error-text-color: hsl(0deg, 51%, 42%);
+
+  /* Page Definitions */
+  --page-definitions-border-color: hsla(0, 0%, 45%, 0.15);
+  --page-definitions-tint-color: hsla(0, 0%, 45%, 0.05);
+  --page-definitions-label-bg-color: hsla(0, 0%, 45%, 0.15);
 
   /* Pagination */
   --pagination-background-color: var(--color-grey_very_light);
@@ -488,6 +526,7 @@
   --sitemap-page-hover-color: hsla(60deg, 81%, 92%, 0.5);
   --sitemap-info-background-color: hsla(0deg, 0%, 100%, 0.5);
   --sitemap-highlight-color: hsla(57deg, 100%, 82%, 0.5);
+  --sitemap-inactive-text-color: #656565;
 
   /* Surfaces */
   --surface-tint-color: var(--color-grey_very_light);
@@ -501,6 +540,7 @@
 
   /* Tags */
   --tag-background-color: var(--color-grey_light);
+  --tag-list-odd-row-color: #eaf3f9;
   --tag-background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="hsla(224deg, 23%, 26%, 0.75)"><path d="M10.9042 2.10025L20.8037 3.51446L22.2179 13.414L13.0255 22.6063C12.635 22.9969 12.0019 22.9969 11.6113 22.6063L1.71184 12.7069C1.32131 12.3163 1.32131 11.6832 1.71184 11.2926L10.9042 2.10025ZM11.6113 4.22157L3.83316 11.9997L12.3184 20.485L20.0966 12.7069L19.036 5.28223L11.6113 4.22157ZM13.7327 10.5855C12.9516 9.80448 12.9516 8.53815 13.7327 7.7571C14.5137 6.97606 15.78 6.97606 16.5611 7.7571C17.3421 8.53815 17.3421 9.80448 16.5611 10.5855C15.78 11.3666 14.5137 11.3666 13.7327 10.5855Z"></path></svg>');
   --tag-hover-background-color: var(--button-hover-bg-color);
   --tag-active-background-color: var(--color-blue_medium);
