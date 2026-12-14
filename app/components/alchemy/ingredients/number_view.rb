@@ -11,7 +11,7 @@ module Alchemy
       end
 
       def call
-        number_to_human(value, @options)
+        h(number_to_human(value, @options))
       end
     end
   end
