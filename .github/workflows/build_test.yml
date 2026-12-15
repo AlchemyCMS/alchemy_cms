@@ -150,6 +150,10 @@ jobs:
             ruby: "3.4"
             database: mysql
             storage: active_storage
+          - rails: "8.1"
+            ruby: "4.1.0-preview2"
+            database: postgresql
+            storage: active_storage
 
     env:
       DB: ${{ matrix.database }}
