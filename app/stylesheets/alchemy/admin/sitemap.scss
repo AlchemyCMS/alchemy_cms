@@ -124,6 +124,25 @@ alchemy-sitemap {
 
   &.highlight {
     background-color: var(--sitemap-highlight-color);
+    border-radius: var(--border-radius_medium);
+  }
+
+  .sitemap_sitename,
+  .sitemap_url,
+  .page_infos {
+    transition:
+      background-color var(--transition-duration),
+      border-color var(--transition-duration);
+  }
+
+  &.highlight,
+  &:hover {
+    .sitemap_sitename,
+    .sitemap_url,
+    .page_infos {
+      background-color: transparent;
+      border-color: transparent;
+    }
   }
 
   &.no-match {
