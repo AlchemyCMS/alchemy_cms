@@ -42,7 +42,7 @@
     "jsdom-testing-mocks": "^1.16.0",
     "prettier": "^3.10.2",
     "remixicon": "^4.9.1",
-    "rollup": "^4.70.0",
+    "rollup": "^4.70.1",
     "sass": "^1.108.2",
     "svg-sprite": "^2.0.4",
     "vite": "^8.4.1",
