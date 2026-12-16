@@ -1,25 +1,13 @@
-<% attributes.each do |attribute| %>
-  <% if relation = attribute[:relation] %>
-    <%= f.association relation[:name].to_sym,
-      collection: relation[:collection],
-      label_method: relation[:attr_method],
-      include_blank: Alchemy.t(:blank, scope: 'resources.relation_select'),
-      input_html: {is: 'alchemy-select'} %>
-  <% elsif attribute[:type].in? %i[date time datetime] %>
-    <%= f.datepicker attribute[:name], resource_attribute_field_options(attribute) %>
-  <% elsif attribute[:enum].present? %>
-    <%= f.input attribute[:name],
-      collection: attribute[:enum],
-      include_blank: Alchemy.t(:blank, scope: 'resources.relation_select'),
-      input_html: {is: 'alchemy-select'} %>
-  <% elsif attribute[:type] == :tags %>
-    <div class="input tags">
-      <%= f.label :tag_list, class: "control-label" %>
-      <%= render Alchemy::Admin::TagsAutocomplete.new do %>
-        <%= f.text_field :tag_list, value: f.object.tag_list.join(",") %>
+<% resource_handler.form_rows(attributes).each do |row| %>
+  <% if row.many? %>
+    <div class="input-row resource-form-row">
+      <% row.each do |attribute| %>
+        <div class="input-column">
+          <%= render "alchemy/admin/resources/form_field", f: f, attribute: attribute %>
+        </div>
       <% end %>
     </div>
   <% else %>
-    <%= f.input attribute[:name], resource_attribute_field_options(attribute) %>
+    <%= render "alchemy/admin/resources/form_field", f: f, attribute: row.first %>
   <% end %>
 <% end %>

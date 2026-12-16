@@ -136,6 +136,11 @@ fieldset {
   }
 }
 
+.input-row.resource-form-row {
+  gap: var(--spacing-4);
+  margin: 0;
+}
+
 ::-webkit-input-placeholder {
   line-height: 1.5;
   color: var(--border-color);
