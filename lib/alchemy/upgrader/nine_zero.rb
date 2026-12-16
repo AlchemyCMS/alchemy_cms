@@ -165,6 +165,36 @@ module Alchemy
         end
       end
 
+      def sanitize_richtext_by_default
+        ingredients = Alchemy::ElementDefinition.all.flat_map do |element|
+          element.ingredients.filter_map do |ingredient|
+            next unless ingredient.type == "Richtext" && ingredient.settings[:sanitizer].blank?
+
+            "#{element.name}.#{ingredient.role}"
+          end
+        end
+        return if ingredients.empty?
+
+        todo(<<~TODO.strip, "Richtext output is sanitized by default")
+          These Richtext ingredients have no `sanitizer:` setting:
+
+          #{ingredients.map { "- #{_1}" }.join("\n")}
+
+          Their output is now limited to the markup their TinyMCE toolbar and
+          plugins can produce. Other markup is not rendered anymore, e.g. entered
+          in the code view, or created with keyboard shortcuts or typing patterns
+          while the matching button is not in the toolbar. The stored content
+          stays untouched.
+
+          To allow more markup set `sanitizer:` with `tags:` and `attributes:`
+          on the ingredient. Use the `Html` ingredient for raw HTML.
+
+          Element views cache their output, so clear the cache after deploying:
+
+              bin/rails runner "Rails.cache.clear"
+        TODO
+      end
+
       def remove_deprecated_columns
         connection = ActiveRecord::Base.connection
         deprecated_columns_exist = Alchemy::Tidy::DEPRECATED_COLUMNS.any? do |table, columns|

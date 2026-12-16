@@ -263,4 +263,50 @@ RSpec.describe Alchemy::Upgrader::NineZero do
       end
     end
   end
+
+  describe "#sanitize_richtext_by_default" do
+    subject { upgrader.sanitize_richtext_by_default }
+
+    let(:ingredients) { [{role: "text", type: "Richtext"}] }
+
+    before do
+      allow(Alchemy::ElementDefinition).to receive(:all) do
+        [
+          Alchemy::ElementDefinition.new(name: "article", ingredients: ingredients),
+          Alchemy::ElementDefinition.new(name: "headline", ingredients: [{role: "text", type: "Text"}])
+        ]
+      end
+      allow(upgrader).to receive(:todo)
+    end
+
+    it "adds a todo listing richtext ingredients without sanitizer settings" do
+      subject
+      expect(upgrader).to have_received(:todo).with(/article\.text/, kind_of(String)).once
+      expect(upgrader).not_to have_received(:todo).with(/headline\.text/, anything)
+    end
+
+    it "explains how to keep markup" do
+      subject
+      expect(upgrader).to have_received(:todo).with(/sanitizer:.*Html/m, kind_of(String))
+    end
+
+    it "warns about markup created without the toolbar" do
+      subject
+      expect(upgrader).to have_received(:todo).with(/keyboard shortcuts or typing patterns/m, kind_of(String))
+    end
+
+    it "tells to clear the cache" do
+      subject
+      expect(upgrader).to have_received(:todo).with(/Rails\.cache\.clear/, kind_of(String))
+    end
+
+    context "if all richtext ingredients have sanitizer settings" do
+      let(:ingredients) { [{role: "text", type: "Richtext", settings: {sanitizer: {tags: ["p"]}}}] }
+
+      it "adds no todo" do
+        subject
+        expect(upgrader).not_to have_received(:todo)
+      end
+    end
+  end
 end

@@ -30,7 +30,16 @@ RSpec.describe Alchemy::Ingredients::Richtext do
 
   it "has a sanitized version of body column" do
     richtext_ingredient.save
-    expect(richtext_ingredient.sanitized_body).to eq("<h1>Hello!</h1><p class=\"green\">Welcome to Peters Petshop.</p>")
+    expect(richtext_ingredient.sanitized_body).to eq("Hello!<p class=\"green\">Welcome to Peters Petshop.</p>")
+  end
+
+  context "with sanitizer settings" do
+    let(:richtext_settings) { {sanitizer: {tags: %w[h1 p]}} }
+
+    it "sanitizes the body column with them" do
+      richtext_ingredient.save
+      expect(richtext_ingredient.sanitized_body).to eq("<h1>Hello!</h1><p class=\"green\">Welcome to Peters Petshop.</p>")
+    end
   end
 
   describe "#custom_tinymce_config" do

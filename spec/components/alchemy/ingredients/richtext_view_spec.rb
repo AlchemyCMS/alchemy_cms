@@ -14,7 +14,7 @@ RSpec.describe Alchemy::Ingredients::RichtextView, type: :component do
 
   it "renders the html body" do
     is_expected.to have_content("Lorem ipsum dolor sit amet consectetur adipiscing elit.")
-    is_expected.to have_selector("h1")
+    is_expected.to have_selector("p")
   end
 
   context "with options[:plain_text] true" do
@@ -41,14 +41,31 @@ RSpec.describe Alchemy::Ingredients::RichtextView, type: :component do
 
       it "renders the plain text body" do
         is_expected.to have_content("Lorem ipsum dolor sit amet consectetur adipiscing elit.")
-        is_expected.to have_selector("h1")
+        is_expected.to have_selector("p")
       end
     end
   end
 
   context "without ingredient.settings[:sanitizer]" do
-    it "renders the value unsanitized" do
-      is_expected.to have_selector("h1")
+    it "derives the allowed markup from the tinymce toolbar" do
+      is_expected.to have_content("Lorem ipsum dolor sit amet consectetur adipiscing elit.")
+      is_expected.to_not have_selector("h1")
+      is_expected.to have_selector("p")
+    end
+  end
+
+  context "with a custom richtext sanitizer" do
+    before do
+      stub_const("Custom::Sanitizer", Class.new {
+        def initialize(_ingredient) = nil
+
+        def sanitize(_html) = "<b>custom</b>"
+      })
+      stub_alchemy_config(richtext_sanitizer: Custom::Sanitizer)
+    end
+
+    it "uses the configured sanitizer class" do
+      is_expected.to have_selector("b", text: "custom")
     end
   end
 

@@ -47,10 +47,7 @@ module Alchemy
       end
 
       def sanitize_content
-        self.sanitized_body = Rails::Html::SafeListSanitizer.new.sanitize(
-          value,
-          sanitizer_settings
-        )
+        self.sanitized_body = Alchemy.config.richtext_sanitizer.new(self).sanitize(value)
       end
     end
   end

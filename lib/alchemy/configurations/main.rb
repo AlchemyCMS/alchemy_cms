@@ -548,6 +548,18 @@ module Alchemy
       #
       option :admin_content_security_policy, :class, default: "Alchemy::Admin::ContentSecurityPolicy"
 
+      # === Richtext sanitizer
+      #
+      # The class sanitizing the output of Richtext ingredients.
+      #
+      # The default sanitizer uses the +sanitizer+ settings of the ingredient or,
+      # if not present, only allows the markup its TinyMCE toolbar can produce.
+      # Subclass it to allow the markup of custom TinyMCE buttons.
+      #
+      #    Alchemy.config.richtext_sanitizer = "MyApp::RichtextSanitizer"
+      #
+      option :richtext_sanitizer, :class, default: "Alchemy::RichtextSanitizer"
+
       # === Publishable resolver
       #
       # The class used to resolve publication state for Publishable records

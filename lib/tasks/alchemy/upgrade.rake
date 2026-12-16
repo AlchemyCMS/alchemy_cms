@@ -34,7 +34,8 @@ namespace :alchemy do
       task "run" => [
         "alchemy:upgrade:9.0:upgrade_menu_positions",
         "alchemy:upgrade:9.0:migrate_ingredient_editor_partials",
-        "alchemy:upgrade:9.0:remove_deprecated_columns"
+        "alchemy:upgrade:9.0:remove_deprecated_columns",
+        "alchemy:upgrade:9.0:sanitize_richtext_by_default"
       ]
 
       desc "Replace the position of menu entries with their order in the menu"
@@ -50,6 +51,11 @@ namespace :alchemy do
       desc "Remove deprecated columns from pages and elements"
       task remove_deprecated_columns: [:environment] do
         Alchemy::Upgrader["9.0"].remove_deprecated_columns
+      end
+
+      desc "List Richtext ingredients whose output is now sanitized by default"
+      task sanitize_richtext_by_default: [:environment] do
+        Alchemy::Upgrader["9.0"].sanitize_richtext_by_default
       end
     end
   end
