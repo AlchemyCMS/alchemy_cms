@@ -357,6 +357,27 @@ RSpec.describe "Resources", type: :system do
       end
     end
 
+    it "groups the fields under headings" do
+      visit "/admin/events/new"
+      within_fieldset("Details") { expect(page).to have_field("event_name") }
+      within_fieldset("Schedule") { expect(page).to have_field("event_starts_at") }
+    end
+
+    it "shows ungrouped fields and tags in a last group" do
+      visit "/admin/events/new"
+      within("fieldset:last-of-type") do
+        expect(page).to have_css("legend", text: "Other")
+        expect(page).to have_field("event_published")
+        expect(page).to have_field("Tag list")
+      end
+    end
+
+    it "has no headings if the model defines no groups" do
+      visit "/admin/bookings/new"
+      expect(page).to have_field("booking_from")
+      expect(page).to_not have_css("fieldset")
+    end
+
     context "for taggable model" do
       it "should have a tag select" do
         visit "/admin/events/new"
@@ -416,6 +437,10 @@ RSpec.describe "Resources", type: :system do
 
       it "lists invalid fields" do
         expect(page).to have_content("can't be blank")
+      end
+
+      it "shows the error inside the group of the field" do
+        within_fieldset("Details") { expect(page).to have_content("can't be blank") }
       end
 
       it "should not display success notice" do

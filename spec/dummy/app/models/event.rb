@@ -39,6 +39,13 @@ class Event < ActiveRecord::Base
     }
   end
 
+  def self.alchemy_resource_form_groups
+    {
+      details: %w[name description event_type location_id],
+      schedule: %w[starts_at ends_at lunch_starts_at lunch_ends_at]
+    }
+  end
+
   def self.ransackable_scopes(_auth_object = nil)
     %i[by_location_id by_timeframe]
   end

@@ -121,6 +121,21 @@ fieldset {
   }
 }
 
+.resource-form-group {
+  margin: 0 0 var(--form-row-gap);
+  padding: var(--spacing-2) var(--spacing-4);
+  border: var(--border-default);
+  border-radius: var(--border-radius_large);
+
+  legend {
+    margin-bottom: 0;
+    margin-left: calc(-1 * var(--spacing-1));
+    padding: 0 var(--spacing-1);
+    font-size: var(--font-size_medium);
+    font-weight: var(--font-weight_bold);
+  }
+}
+
 ::-webkit-input-placeholder {
   line-height: 1.5;
   color: var(--border-color);
