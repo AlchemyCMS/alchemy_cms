@@ -254,6 +254,32 @@ module Alchemy
       it "does not contain restricted attributes" do
         is_expected.to eq([{name: "name", type: :string}, {name: "title", type: :string}])
       end
+
+      context "with timestamps" do
+        let(:columns) do
+          [
+            double(:column, {name: "name", type: :string}),
+            double(:column, {name: "created_at", type: :datetime}),
+            double(:column, {name: "updated_at", type: :datetime})
+          ]
+        end
+
+        it "does not contain timestamps" do
+          allow(Party).to receive(:skipped_alchemy_resource_attributes) { [] }
+          expect(subject.pluck(:name)).to eq(["name"])
+        end
+
+        it "contains timestamps listed in a form group" do
+          allow(Party).to receive(:alchemy_resource_form_groups) { {details: [:updated_at]} }
+          expect(subject.pluck(:name)).to eq(["name", "updated_at"])
+        end
+
+        it "does not contain a grouped timestamp that is restricted" do
+          allow(Party).to receive(:alchemy_resource_form_groups) { {details: ["updated_at"]} }
+          allow(Party).to receive(:restricted_alchemy_resource_attributes) { [:updated_at] }
+          expect(subject.pluck(:name)).to eq(["name"])
+        end
+      end
     end
 
     describe "#permitted_attributes" do
@@ -267,6 +293,19 @@ module Alchemy
 
       it "contains permitted attribute names" do
         is_expected.to eq(["name"])
+      end
+
+      context "with an updated_at column" do
+        let(:columns) do
+          [
+            double(:column, {name: "name", type: :string}),
+            double(:column, {name: "updated_at", type: :datetime})
+          ]
+        end
+
+        it "does not contain updated_at" do
+          is_expected.to eq(["name"])
+        end
       end
 
       context "when model is taggable" do
@@ -304,6 +343,10 @@ module Alchemy
           {name: "public", type: :boolean},
           {name: "updated_at", type: :datetime}
         ])
+      end
+
+      it "does not change the order of attributes" do
+        expect { resource.sorted_attributes }.to_not change { resource.attributes.pluck(:name) }
       end
     end
 
