@@ -760,6 +760,8 @@ zh-CN:
         created: "创建"
         updated: "更新"
         removed: "删除"
+      form_groups:
+        other: "其他"
       relation_select:
         blank: "- 无 -"
     right: "右"

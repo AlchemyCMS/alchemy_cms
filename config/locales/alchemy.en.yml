@@ -751,6 +751,8 @@ en:
         created: "created"
         updated: "updated"
         removed: "removed"
+      form_groups:
+        other: "Other"
       relation_select:
         blank: "- none -"
     right: "right"

@@ -594,6 +594,8 @@ ru:
         created: создано
         updated: обновлено
         removed: удалено
+      form_groups:
+        other: "Прочее"
       relation_select:
         blank: "- нет -"
     right: "справа"
