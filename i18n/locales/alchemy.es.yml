@@ -918,6 +918,8 @@ es:
       page:
         filters:
           all: "Todos"
+      form_groups:
+        other: "Otros"
       relation_select:
         blank: "- nada -"
     right: "Derecha"

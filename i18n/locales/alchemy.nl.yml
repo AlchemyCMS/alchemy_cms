@@ -859,6 +859,8 @@ nl:
       page:
         filters:
           all: Alle
+      form_groups:
+        other: "Overig"
       relation_select:
         blank: "- geen -"
     right: "rechts"

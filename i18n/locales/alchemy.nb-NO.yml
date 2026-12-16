@@ -815,6 +815,8 @@ nb-NO:
       page:
         filters:
           all: Alle
+      form_groups:
+        other: "Annet"
       relation_select:
         blank: "- ingen -"
     right: "høyre"
