@@ -241,6 +241,16 @@ button.element-toggle {
     }
   }
 
+  &:not(.is-fixed) {
+    > .element-toolbar:last-child,
+    > .nestable-elements:last-child {
+      border-bottom-width: 0;
+      border-radius: 0 0
+        calc(var(--border-radius_medium) - var(--border-width_small))
+        calc(var(--border-radius_medium) - var(--border-width_small));
+    }
+  }
+
   .element-status-icons {
     display: inline-flex;
     align-items: center;
