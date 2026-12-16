@@ -144,6 +144,12 @@ Keys missing from a locale fall back to English. The admin no longer defines a g
 
 The sitemap template moved from `alchemy/pages/sitemap` to `alchemy/sitemap/show`. An override at the old path keeps working with a deprecation warning until Alchemy 10.0. Move it to `app/views/alchemy/sitemap/show.xml.erb`. Routes pointing `/sitemap.xml` to `Alchemy::PagesController#sitemap` have to point to `alchemy/sitemap#show` instead.
 
+#### Resource Forms
+
+The generated forms of your modules do not follow the order of the database columns anymore. They show `name` and `title` first, followed by texts, selects, numbers, dates, booleans and tags. Define `alchemy_resource_form_groups` in your model if you want a different order, as described in [Grouping Form Fields](how_to_create_modules#grouping-form-fields).
+
+The timestamps `created_at` and `updated_at` are not editable and not permitted anymore. List them in a form group to bring them back. If you have a custom form with a field for one of them, list it in a group as well or permit it in the `resource_params` of your controller.
+
 #### Removed APIs
 
 These APIs were deprecated in Alchemy 8.x and have been removed:
