@@ -260,6 +260,14 @@ module Alchemy
       groups.map { |group, attributes| {heading: form_group_heading(group), attributes:} }
     end
 
+    # Puts the start and the end of a date range into one row, if they are next to each other.
+    #
+    # @param attributes [Array<Hash>] The +:attributes+ of one of the {form_groups}
+    # @return [Array<Array<Hash>>]
+    def form_rows(attributes)
+      attributes.slice_when { |first, second| !date_range?(first, second) }.to_a
+    end
+
     # Returns a list of attribute names that are permitted to be updated.
     # Uses {editable_attributes} and adds {tag_list} if model is taggable.
     # Used in strong parameters of Alchemy::Admin::ResourcesController.
@@ -378,6 +386,13 @@ module Alchemy
       words = name.split("_")
       range_name = (words - RANGE_START_WORDS - RANGE_END_WORDS).join("_")
       [range_name, words.intersect?(RANGE_END_WORDS) ? 1 : 0, name]
+    end
+
+    def date_range?(first, second)
+      return false unless date_attribute?(first) && date_attribute?(second)
+
+      range_name, position = form_sort_name(first)
+      position == 0 && form_sort_name(second).first(2) == [range_name, 1]
     end
 
     def date_attribute?(attribute)

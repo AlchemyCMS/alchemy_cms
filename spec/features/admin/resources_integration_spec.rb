@@ -363,6 +363,14 @@ RSpec.describe "Resources", type: :system do
       within_fieldset("Schedule") { expect(page).to have_field("event_starts_at") }
     end
 
+    it "shows the start and end of a date range in one row" do
+      visit "/admin/events/new"
+      within(".input-row:has(#event_starts_at)") { expect(page).to have_field("event_ends_at") }
+
+      visit "/admin/bookings/new"
+      within(".input-row:has(#booking_from)") { expect(page).to have_field("booking_until") }
+    end
+
     it "shows ungrouped fields and tags in a last group" do
       visit "/admin/events/new"
       within("fieldset:last-of-type") do

@@ -467,6 +467,50 @@ module Alchemy
       end
     end
 
+    describe "#form_rows" do
+      subject { resource.form_rows(attributes).map { |row| row.pluck(:name) } }
+
+      context "with the start and end of a date range next to each other" do
+        let(:attributes) do
+          [
+            {name: "starts_at", type: :datetime},
+            {name: "ends_at", type: :datetime},
+            {name: "lunch_starts_at", type: :time},
+            {name: "lunch_ends_at", type: :time},
+            {name: "public_on", type: :date},
+            {name: "public_until", type: :date}
+          ]
+        end
+
+        it "returns each range as one row" do
+          is_expected.to eq([
+            %w[starts_at ends_at],
+            %w[lunch_starts_at lunch_ends_at],
+            %w[public_on public_until]
+          ])
+        end
+      end
+
+      context "with attributes that are no date range" do
+        let(:attributes) do
+          [
+            {name: "ends_at", type: :datetime},
+            {name: "starts_at", type: :datetime},
+            {name: "lunch_ends_at", type: :time},
+            {name: "lunch", type: :string},
+            {name: "lunch_until", type: :time},
+            {name: "birthday", type: :date},
+            {name: "starts_from", type: :string},
+            {name: "until", type: :string}
+          ]
+        end
+
+        it "returns each attribute as its own row" do
+          is_expected.to eq(attributes.map { [_1[:name]] })
+        end
+      end
+    end
+
     describe "#permitted_attributes" do
       subject { resource.permitted_attributes }
 
