@@ -24,7 +24,9 @@ module Alchemy
   # == Skip attributes
   #
   # Usually you don't want your users to see and edit all attributes provided by a model. Hence some default attributes,
-  # namely id, updated_at, created_at, creator_id and updater_id are not returned by Resource#attributes.
+  # namely id, created_at and creator_id are not returned by Resource#attributes.
+  #
+  # The updated_at attribute is visible in the index view, but not editable.
   #
   # If you want to skip a different set of attributes just define a +skipped_alchemy_resource_attributes+ class method in your model class
   # that returns an array of strings.
@@ -105,6 +107,7 @@ module Alchemy
 
     DEFAULT_SKIPPED_ATTRIBUTES = %w[id created_at creator_id]
     DEFAULT_SKIPPED_ASSOCIATIONS = %w[creator]
+    TIMESTAMP_ATTRIBUTES = %w[created_at updated_at]
     SEARCHABLE_COLUMN_TYPES = [:string, :text]
 
     def initialize(controller_path, module_definition = nil, custom_model = nil)
@@ -185,7 +188,7 @@ module Alchemy
     # Boolean type attributes come after non-boolean attributes but before "updated_at".
     #
     def sorted_attributes
-      @_sorted_attributes ||= attributes.sort_by! do |attr|
+      @_sorted_attributes ||= attributes.sort_by do |attr|
         [
           (attr[:name] == "name") ? 0 : 1,
           (attr[:name] == "updated_at") ? 3 : 2,
@@ -195,8 +198,14 @@ module Alchemy
       end
     end
 
+    # Returns all attributes that are neither restricted nor timestamps.
+    #
+    # Timestamps are only editable if the model lists them in +alchemy_resource_form_groups+.
+    #
     def editable_attributes
-      attributes.reject { |h| restricted_attributes.map(&:to_s).include?(h[:name].to_s) }
+      not_editable = restricted_attributes.map(&:to_s) +
+        (TIMESTAMP_ATTRIBUTES - form_group_definitions.values.flatten)
+      attributes.reject { |h| not_editable.include?(h[:name].to_s) }
     end
 
     # Returns a list of attribute names that are permitted to be updated.
@@ -277,6 +286,14 @@ module Alchemy
     end
 
     private
+
+    def form_group_definitions
+      return {} unless model.respond_to?(:alchemy_resource_form_groups)
+
+      model.alchemy_resource_form_groups.to_h do |group, names|
+        [group.to_s, names.map(&:to_s)]
+      end
+    end
 
     def searchable_attribute?(attribute)
       SEARCHABLE_COLUMN_TYPES.include?(attribute[:type].to_sym) && !attribute.key?(:relation)
