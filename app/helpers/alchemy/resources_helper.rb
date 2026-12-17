@@ -12,7 +12,7 @@ module Alchemy
     #
 
     def resource_window_size
-      @resource_window_size ||= "480x#{100 + resource_handler.attributes.length * 40}"
+      "480x100"
     end
 
     # Returns the translated label for the resource dialog title and button text

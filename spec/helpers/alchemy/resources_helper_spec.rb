@@ -152,9 +152,8 @@ describe Alchemy::ResourcesHelper do
   end
 
   describe "#resource_window_size" do
-    it "returns overlay size string depending on resource attributes length" do
-      allow(test_controller).to receive(:resource_handler).and_return double(attributes: double(length: 4))
-      expect(test_controller.resource_window_size).to eq("480x260")
+    it "returns a minimum height that lets the dialog fit its content" do
+      expect(test_controller.resource_window_size).to eq("480x100")
     end
   end
 
