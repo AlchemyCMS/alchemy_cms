@@ -196,7 +196,8 @@ export class Dialog {
       this.dialog.style.minHeight = ""
       this.dialog_body.style.minHeight = ""
     }
-    this.#animateHeight(previousHeight)
+    // Web components in the content render before the next frame
+    window.requestAnimationFrame(() => this.#animateHeight(previousHeight))
   }
 
   // CSS can not transition to the height of the content.
