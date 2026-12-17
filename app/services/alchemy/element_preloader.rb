@@ -34,7 +34,7 @@ module Alchemy
       # Root elements are those without a parent
       root_elements = all_elements.values
         .select { |e| e.parent_element_id.nil? }
-        .sort_by(&:position)
+        .sort_by { |e| e.position.to_i }
       return [] if root_elements.empty?
 
       preload_related_objects(root_elements)
