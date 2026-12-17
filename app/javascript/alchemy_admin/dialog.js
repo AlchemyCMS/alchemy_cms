@@ -204,15 +204,12 @@ export class Dialog {
     const height = this.dialog.offsetHeight
     if (height === previousHeight) return
 
-    const duration = getComputedStyle(this.dialog).getPropertyValue(
-      "--dialog-transition-duration"
-    )
     this.dialog.animate(
       {
         height: [`${previousHeight}px`, `${height}px`],
         overflow: ["clip", "clip"]
       },
-      { duration: parseFloat(duration), easing: "ease-in-out" }
+      { duration: 100, easing: "ease-out" }
     )
   }
 

@@ -127,7 +127,6 @@ describe("Dialog", () => {
 
   describe("replace", () => {
     const renderWithHeights = (loading, loaded) => {
-      dialog.dialog.style.setProperty("--dialog-transition-duration", "150ms")
       dialog.dialog.animate = vi.fn()
       Object.defineProperty(dialog.dialog, "offsetHeight", {
         get: () => (dialog.dialog_body.querySelector("form") ? loaded : loading)
@@ -141,7 +140,7 @@ describe("Dialog", () => {
 
       expect(dialog.dialog.animate).toHaveBeenCalledWith(
         { height: ["136px", "500px"], overflow: ["clip", "clip"] },
-        { duration: 150, easing: "ease-in-out" }
+        { duration: 100, easing: "ease-out" }
       )
     })
 
