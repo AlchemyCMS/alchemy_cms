@@ -152,6 +152,36 @@ describe("Dialog", () => {
     })
   })
 
+  describe("size", () => {
+    const minHeights = () => [
+      dialog.dialog.style.minHeight,
+      dialog.dialog_body.style.minHeight
+    ]
+
+    const load = () => {
+      dialog.show_spinner()
+      dialog.replace("<form></form>")
+    }
+
+    it("keeps the given height as minimum height", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480x200" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["200px", "200px"])
+
+      load()
+      expect(minHeights()).toEqual(["200px", "200px"])
+    })
+
+    it("fits its content once loaded if no height is given", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["244px", "244px"])
+
+      load()
+      expect(minHeights()).toEqual(["", ""])
+    })
+  })
+
   describe("load", () => {
     const respondWith = ({ status, contentType, body }) => {
       vi.stubGlobal(

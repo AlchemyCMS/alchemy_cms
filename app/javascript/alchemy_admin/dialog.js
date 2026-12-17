@@ -13,6 +13,9 @@ export const DIALOG_FRAME_ID = "alchemy_dialog_frame"
 
 const TURBO_STREAM_CONTENT_TYPE = "text/vnd.turbo-stream.html"
 
+// Fits a form with two fields and their labels
+const LOADING_HEIGHT = 244
+
 const DEFAULTS = {
   header_height: 36,
   size: "400x300",
@@ -31,14 +34,16 @@ export class Dialog {
   // Arguments:
   //  - url: The url to load the content from via ajax
   //  - options: A object holding options
-  //    - size: The maximum size of the Dialog
+  //    - size: The width and the minimum height of the Dialog, like "400x300".
+  //      Without a height, like "400", the Dialog fits its content once loaded.
   //    - title: The title of the Dialog
   constructor(url, options = {}) {
     this.url = url
     this.options = { ...DEFAULTS, ...options }
     const size = this.options.size.split("x")
     this.width = parseInt(size[0], 10)
-    this.height = parseInt(size[1], 10)
+    this.fitContent = size.length === 1
+    this.height = this.fitContent ? LOADING_HEIGHT : parseInt(size[1], 10)
     this.build()
     this.resize()
   }
@@ -187,6 +192,10 @@ export class Dialog {
       this.options.ready(this.dialog_body)
     }
     this.dialog_body.style.display = ""
+    if (this.fitContent) {
+      this.dialog.style.minHeight = ""
+      this.dialog_body.style.minHeight = ""
+    }
     this.#animateHeight(previousHeight)
   }
 

@@ -152,8 +152,9 @@ describe Alchemy::ResourcesHelper do
   end
 
   describe "#resource_window_size" do
-    it "returns a minimum height that lets the dialog fit its content" do
-      expect(test_controller.resource_window_size).to eq("480x100")
+    it "is deprecated" do
+      expect(Alchemy::Deprecation).to receive(:warn).with(/resource_window_size/, any_args)
+      expect(test_controller.resource_window_size).to eq("480x244")
     end
   end
 
