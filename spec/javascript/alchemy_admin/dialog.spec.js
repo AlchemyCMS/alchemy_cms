@@ -125,6 +125,33 @@ describe("Dialog", () => {
     })
   })
 
+  describe("replace", () => {
+    const renderWithHeights = (loading, loaded) => {
+      dialog.dialog.style.setProperty("--dialog-transition-duration", "150ms")
+      dialog.dialog.animate = vi.fn()
+      Object.defineProperty(dialog.dialog, "offsetHeight", {
+        get: () => (dialog.dialog_body.querySelector("form") ? loaded : loading)
+      })
+      dialog.show_spinner()
+      dialog.replace("<form></form>")
+    }
+
+    it("animates the dialog to the height of its content", () => {
+      renderWithHeights(136, 500)
+
+      expect(dialog.dialog.animate).toHaveBeenCalledWith(
+        { height: ["136px", "500px"], overflow: ["clip", "clip"] },
+        { duration: 150, easing: "ease-in-out" }
+      )
+    })
+
+    it("does not animate if the height stays the same", () => {
+      renderWithHeights(500, 500)
+
+      expect(dialog.dialog.animate).not.toHaveBeenCalled()
+    })
+  })
+
   describe("load", () => {
     const respondWith = ({ status, contentType, body }) => {
       vi.stubGlobal(

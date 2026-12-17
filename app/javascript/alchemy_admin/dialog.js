@@ -175,6 +175,7 @@ export class Dialog {
 
   // Replaces the dialog body with given content and initializes it.
   replace(data) {
+    const previousHeight = this.dialog.offsetHeight
     this.remove_spinner()
     this.dialog_body.style.display = "none"
     this.dialog_body.innerHTML = data
@@ -186,6 +187,24 @@ export class Dialog {
       this.options.ready(this.dialog_body)
     }
     this.dialog_body.style.display = ""
+    this.#animateHeight(previousHeight)
+  }
+
+  // CSS can not transition to the height of the content.
+  #animateHeight(previousHeight) {
+    const height = this.dialog.offsetHeight
+    if (height === previousHeight) return
+
+    const duration = getComputedStyle(this.dialog).getPropertyValue(
+      "--dialog-transition-duration"
+    )
+    this.dialog.animate(
+      {
+        height: [`${previousHeight}px`, `${height}px`],
+        overflow: ["clip", "clip"]
+      },
+      { duration: parseFloat(duration), easing: "ease-in-out" }
+    )
   }
 
   // Adds a spinner into Dialog body
