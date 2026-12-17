@@ -24,7 +24,9 @@ module Alchemy
   # == Skip attributes
   #
   # Usually you don't want your users to see and edit all attributes provided by a model. Hence some default attributes,
-  # namely id, updated_at, created_at, creator_id and updater_id are not returned by Resource#attributes.
+  # namely id, created_at and creator_id are not returned by Resource#attributes.
+  #
+  # The updated_at attribute is visible in the index view, but not editable unless a form group lists it.
   #
   # If you want to skip a different set of attributes just define a +skipped_alchemy_resource_attributes+ class method in your model class
   # that returns an array of strings.
@@ -45,6 +47,23 @@ module Alchemy
   #     def self.restricted_alchemy_resource_attributes
   #       %w(synced_at remote_record_id)
   #     end
+  #
+  # == Group form fields
+  #
+  # The form shows all editable attributes in a default order: name and title, texts, selects, numbers, dates, booleans and tags.
+  # Define a +alchemy_resource_form_groups+ class method to group them under headings. Attributes and groups are shown
+  # in the given order. All other attributes and the tags (+tag_list+) are shown in a last group named +other+.
+  #
+  # === Example
+  #
+  #     def self.alchemy_resource_form_groups
+  #       {
+  #         details: %w[name description event_type location_id],
+  #         schedule: %w[starts_at ends_at lunch_starts_at lunch_ends_at]
+  #       }
+  #     end
+  #
+  # The headings are translated in the +alchemy.resource_form_groups.<resource_name>+ scope.
   #
   # == Searchable attributes
   #
@@ -105,6 +124,21 @@ module Alchemy
 
     DEFAULT_SKIPPED_ATTRIBUTES = %w[id created_at creator_id]
     DEFAULT_SKIPPED_ASSOCIATIONS = %w[creator]
+    TIMESTAMP_ATTRIBUTES = %w[created_at updated_at]
+    FORM_ORDER_BY_TYPE = {
+      string: 2,
+      integer: 5,
+      bigint: 5,
+      decimal: 5,
+      float: 5,
+      date: 6,
+      datetime: 6,
+      time: 6,
+      boolean: 7,
+      tags: 8
+    }.freeze
+    RANGE_START_WORDS = %w[start starts begin begins from on at]
+    RANGE_END_WORDS = %w[end ends until to]
     SEARCHABLE_COLUMN_TYPES = [:string, :text]
 
     def initialize(controller_path, module_definition = nil, custom_model = nil)
@@ -185,7 +219,7 @@ module Alchemy
     # Boolean type attributes come after non-boolean attributes but before "updated_at".
     #
     def sorted_attributes
-      @_sorted_attributes ||= attributes.sort_by! do |attr|
+      @_sorted_attributes ||= attributes.sort_by do |attr|
         [
           (attr[:name] == "name") ? 0 : 1,
           (attr[:name] == "updated_at") ? 3 : 2,
@@ -195,8 +229,43 @@ module Alchemy
       end
     end
 
+    # Returns all attributes that are neither restricted nor timestamps.
+    #
+    # Timestamps are only editable if the model lists them in +alchemy_resource_form_groups+.
+    #
     def editable_attributes
-      attributes.reject { |h| restricted_attributes.map(&:to_s).include?(h[:name].to_s) }
+      not_editable = restricted_attributes.map(&:to_s) +
+        (TIMESTAMP_ATTRIBUTES - form_group_definitions.values.flatten)
+      attributes.reject { |h| not_editable.include?(h[:name].to_s) }
+    end
+
+    # Returns the editable attributes and the tags in the order and groups the form shows them.
+    #
+    # Without +alchemy_resource_form_groups+ this is one group without a heading. Otherwise all attributes
+    # that are in no group are in a group named +other+, which comes last unless the model defines it.
+    #
+    # @return [Array<Hash{Symbol => String, nil, Array<Hash>}>] Hashes with a +:heading+ and the +:attributes+
+    def form_groups
+      remaining = form_attributes.sort_by { |attribute| form_sort_key(attribute) }
+
+      groups = form_group_definitions.transform_values do |names|
+        grouped = names.filter_map { |name| remaining.find { _1[:name] == name } }.uniq
+        remaining -= grouped
+        grouped
+      end.compact_blank
+
+      return [{heading: nil, attributes: remaining}] if groups.empty?
+
+      groups["other"] = [*groups["other"], *remaining] if remaining.any?
+      groups.map { |group, attributes| {heading: form_group_heading(group), attributes:} }
+    end
+
+    # Puts the start and the end of a date range into one row, if they are next to each other.
+    #
+    # @param attributes [Array<Hash>] The +:attributes+ of one of the {form_groups}
+    # @return [Array<Array<Hash>>]
+    def form_rows(attributes)
+      attributes.slice_when { |first, second| !date_range?(first, second) }.to_a
     end
 
     # Returns a list of attribute names that are permitted to be updated.
@@ -277,6 +346,58 @@ module Alchemy
     end
 
     private
+
+    def form_group_definitions
+      return {} unless model.respond_to?(:alchemy_resource_form_groups)
+
+      model.alchemy_resource_form_groups.to_h do |group, names|
+        [group.to_s, names.map(&:to_s)]
+      end
+    end
+
+    def form_attributes
+      return editable_attributes unless model.method_defined?(:tag_list)
+
+      editable_attributes + [{name: "tag_list", type: :tags}]
+    end
+
+    def form_group_heading(group)
+      default = (group == "other") ? Alchemy.t(:other, scope: "resources.form_groups") : group.humanize
+      ::I18n.t(group, scope: [:alchemy, :resource_form_groups, resource_name], default:)
+    end
+
+    def form_sort_key(attribute)
+      [form_sort_position(attribute), *form_sort_name(attribute)]
+    end
+
+    def form_sort_position(attribute)
+      return 0 if attribute[:name] == "name"
+      return 1 if attribute[:name] == "title"
+      return 4 if attribute[:relation] || attribute[:enum]
+
+      FORM_ORDER_BY_TYPE.fetch(attribute[:type]&.to_sym, 3)
+    end
+
+    # Sorts the end of a date range right after its start.
+    def form_sort_name(attribute)
+      name = attribute[:name]
+      return [name, 0, name] unless date_attribute?(attribute)
+
+      words = name.split("_")
+      range_name = (words - RANGE_START_WORDS - RANGE_END_WORDS).join("_")
+      [range_name, words.intersect?(RANGE_END_WORDS) ? 1 : 0, name]
+    end
+
+    def date_range?(first, second)
+      return false unless date_attribute?(first) && date_attribute?(second)
+
+      range_name, position = form_sort_name(first)
+      position == 0 && form_sort_name(second).first(2) == [range_name, 1]
+    end
+
+    def date_attribute?(attribute)
+      !attribute[:relation] && %i[date datetime time].include?(attribute[:type]&.to_sym)
+    end
 
     def searchable_attribute?(attribute)
       SEARCHABLE_COLUMN_TYPES.include?(attribute[:type].to_sym) && !attribute.key?(:relation)
