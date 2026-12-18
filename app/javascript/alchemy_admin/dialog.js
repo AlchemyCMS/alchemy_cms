@@ -17,12 +17,10 @@ const TURBO_STREAM_CONTENT_TYPE = "text/vnd.turbo-stream.html"
 const SPINNER_DELAY = 300
 
 const DEFAULTS = {
-  header_height: 36,
   size: "400x300",
   padding: true,
   title: "",
   modal: true,
-  overflow: "visible",
   ready: () => {},
   closed: () => {}
 }
@@ -363,43 +361,15 @@ export class Dialog {
     document.body.append(this.dialog_container)
   }
 
-  // Sets the correct size of the dialog
-  // It normalizes the given size, so that it never acceeds the window size.
+  // The stylesheet keeps the dialog inside the window
   resize() {
-    const { width, height } = this.getSize()
-
-    const heightPx = height ? `${height}px` : ""
-
-    this.dialog.style.width = `${width}px`
-    this.dialog.style.minHeight = heightPx
-    this.dialog.style.overflow = this.options.overflow
-
-    if (this.options.overflow === "hidden") {
-      this.dialog_body.style.height = heightPx
-      this.dialog_body.style.overflow = "auto"
-    } else {
-      this.dialog_body.style.minHeight = heightPx
-      this.dialog_body.style.overflow = "visible"
+    this.dialog.style.width = `${this.width}px`
+    if (this.height) {
+      this.dialog_body.style.setProperty(
+        "--dialog-min-height",
+        `${this.height}px`
+      )
     }
-  }
-
-  getSize() {
-    const padding = this.options.padding ? 16 : 0
-    const doc_width = window.innerWidth
-    const doc_height = window.innerHeight
-
-    let width = this.width
-    let height = this.height
-
-    if (width >= doc_width) {
-      width = doc_width - padding
-    }
-
-    if (height >= doc_height) {
-      height = doc_height - padding - DEFAULTS.header_height
-    }
-
-    return { width, height }
   }
 }
 

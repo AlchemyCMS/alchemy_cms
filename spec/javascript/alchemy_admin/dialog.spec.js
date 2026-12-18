@@ -190,21 +190,27 @@ describe("Dialog", () => {
   })
 
   describe("size", () => {
-    const minHeights = () => [
-      dialog.dialog.style.minHeight,
-      dialog.dialog_body.style.minHeight
-    ]
+    const minHeight = () =>
+      dialog.dialog_body.style.getPropertyValue("--dialog-min-height")
 
     it("uses the given height as minimum height", () => {
       dialog = new Dialog("/admin/some/path", { size: "480x200" })
       expect(dialog.dialog.style.width).toBe("480px")
-      expect(minHeights()).toEqual(["200px", "200px"])
+      expect(minHeight()).toBe("200px")
     })
 
     it("has no minimum height if no height is given", () => {
       dialog = new Dialog("/admin/some/path", { size: "480" })
       expect(dialog.dialog.style.width).toBe("480px")
-      expect(minHeights()).toEqual(["", ""])
+      expect(minHeight()).toBe("")
+    })
+
+    it("leaves keeping the dialog inside the window to the stylesheet", () => {
+      vi.stubGlobal("innerWidth", 300)
+      vi.stubGlobal("innerHeight", 200)
+      dialog = new Dialog("/admin/some/path", { size: "480x400" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeight()).toBe("400px")
     })
   })
 
