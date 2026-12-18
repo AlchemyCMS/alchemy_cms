@@ -35,14 +35,15 @@ export class Dialog {
   // Arguments:
   //  - url: The url to load the content from via ajax
   //  - options: A object holding options
-  //    - size: The maximum size of the Dialog
+  //    - size: The width and the minimum height of the Dialog, like "400x300".
+  //      Without a height, like "400", the Dialog fits its content.
   //    - title: The title of the Dialog
   constructor(url, options = {}) {
     this.url = url
     this.options = { ...DEFAULTS, ...options }
     const size = this.options.size.split("x")
     this.width = parseInt(size[0], 10)
-    this.height = parseInt(size[1], 10)
+    this.height = size[1] ? parseInt(size[1], 10) : undefined
     this.build()
     this.resize()
   }
@@ -367,15 +368,17 @@ export class Dialog {
   resize() {
     const { width, height } = this.getSize()
 
+    const heightPx = height ? `${height}px` : ""
+
     this.dialog.style.width = `${width}px`
-    this.dialog.style.minHeight = `${height}px`
+    this.dialog.style.minHeight = heightPx
     this.dialog.style.overflow = this.options.overflow
 
     if (this.options.overflow === "hidden") {
-      this.dialog_body.style.height = `${height}px`
+      this.dialog_body.style.height = heightPx
       this.dialog_body.style.overflow = "auto"
     } else {
-      this.dialog_body.style.minHeight = `${height}px`
+      this.dialog_body.style.minHeight = heightPx
       this.dialog_body.style.overflow = "visible"
     }
   }

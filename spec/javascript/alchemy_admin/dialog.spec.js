@@ -189,6 +189,25 @@ describe("Dialog", () => {
     })
   })
 
+  describe("size", () => {
+    const minHeights = () => [
+      dialog.dialog.style.minHeight,
+      dialog.dialog_body.style.minHeight
+    ]
+
+    it("uses the given height as minimum height", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480x200" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["200px", "200px"])
+    })
+
+    it("has no minimum height if no height is given", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["", ""])
+    })
+  })
+
   describe("load", () => {
     const respondWith = ({ status, contentType, body }) => {
       vi.stubGlobal(
