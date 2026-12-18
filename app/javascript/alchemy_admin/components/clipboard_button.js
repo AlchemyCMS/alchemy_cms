@@ -6,6 +6,9 @@ class ClipboardButton extends HTMLElement {
     this.innerHTML = '<alchemy-icon name="clipboard"></alchemy-icon>'
 
     this.clipboard = new ClipboardJS(this, {
+      // A modal dialog makes the body inert, so the temporary textarea
+      // ClipboardJS copies from must be placed inside the dialog.
+      container: this.closest("dialog") ?? document.body,
       text: () => {
         return this.getAttribute("content")
       }
