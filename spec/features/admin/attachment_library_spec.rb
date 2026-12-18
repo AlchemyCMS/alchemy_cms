@@ -85,6 +85,27 @@ RSpec.describe "Attachment Library", type: :system do
     end
   end
 
+  describe "Copying the attachment url", :js do
+    let!(:attachment) { create(:alchemy_attachment, name: "Pee Dee Eff", file: fixture_file_upload("file.pdf")) }
+
+    scenario "copies the url from the attachment info dialog" do
+      visit alchemy.admin_attachments_path
+      find("a.icon_button[is='alchemy-dialog-link'][href='#{alchemy.admin_attachment_path(attachment)}']").click
+
+      within ".alchemy-dialog" do
+        page.execute_script(<<~JS)
+          document.addEventListener("copy", () => {
+            const field = document.activeElement
+            window.copiedText = field.value?.substring(field.selectionStart, field.selectionEnd)
+          })
+        JS
+        all("alchemy-clipboard-button").first.click
+      end
+
+      expect(page.evaluate_script("window.copiedText")).to eq(attachment.url)
+    end
+  end
+
   describe "Assigning an attachment", :js do
     let!(:attachment) { create(:alchemy_attachment, name: "Pee Dee Eff", file: fixture_file_upload("file.pdf")) }
     let(:element) { create(:alchemy_element, :with_ingredients, name: "download") }
