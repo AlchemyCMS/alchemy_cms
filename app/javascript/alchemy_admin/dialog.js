@@ -13,6 +13,9 @@ export const DIALOG_FRAME_ID = "alchemy_dialog_frame"
 
 const TURBO_STREAM_CONTENT_TYPE = "text/vnd.turbo-stream.html"
 
+// Fits a form with two fields and their labels
+const LOADING_HEIGHT = 244
+
 const DEFAULTS = {
   header_height: 36,
   size: "400x300",
@@ -31,14 +34,16 @@ export class Dialog {
   // Arguments:
   //  - url: The url to load the content from via ajax
   //  - options: A object holding options
-  //    - size: The maximum size of the Dialog
+  //    - size: The width and the minimum height of the Dialog, like "400x300".
+  //      Without a height, like "400", the Dialog fits its content once loaded.
   //    - title: The title of the Dialog
   constructor(url, options = {}) {
     this.url = url
     this.options = { ...DEFAULTS, ...options }
     const size = this.options.size.split("x")
     this.width = parseInt(size[0], 10)
-    this.height = parseInt(size[1], 10)
+    this.fitContent = size.length === 1
+    this.height = this.fitContent ? LOADING_HEIGHT : parseInt(size[1], 10)
     this.build()
     this.resize()
   }
@@ -175,6 +180,7 @@ export class Dialog {
 
   // Replaces the dialog body with given content and initializes it.
   replace(data) {
+    const previousHeight = this.dialog.offsetHeight
     this.remove_spinner()
     this.dialog_body.style.display = "none"
     this.dialog_body.innerHTML = data
@@ -186,6 +192,26 @@ export class Dialog {
       this.options.ready(this.dialog_body)
     }
     this.dialog_body.style.display = ""
+    if (this.fitContent) {
+      this.dialog.style.minHeight = ""
+      this.dialog_body.style.minHeight = ""
+    }
+    // Web components in the content render before the next frame
+    window.requestAnimationFrame(() => this.#animateHeight(previousHeight))
+  }
+
+  // CSS can not transition to the height of the content.
+  #animateHeight(previousHeight) {
+    const height = this.dialog.offsetHeight
+    if (height === previousHeight) return
+
+    this.dialog.animate(
+      {
+        height: [`${previousHeight}px`, `${height}px`],
+        overflow: ["clip", "clip"]
+      },
+      { duration: 100, easing: "ease-out" }
+    )
   }
 
   // Adds a spinner into Dialog body

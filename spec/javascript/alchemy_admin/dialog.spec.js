@@ -125,6 +125,62 @@ describe("Dialog", () => {
     })
   })
 
+  describe("replace", () => {
+    const renderWithHeights = (loading, loaded) => {
+      dialog.dialog.animate = vi.fn()
+      Object.defineProperty(dialog.dialog, "offsetHeight", {
+        get: () => (dialog.dialog_body.querySelector("form") ? loaded : loading)
+      })
+      dialog.show_spinner()
+      dialog.replace("<form></form>")
+    }
+
+    it("animates the dialog to the height of its content", () => {
+      renderWithHeights(136, 500)
+
+      expect(dialog.dialog.animate).toHaveBeenCalledWith(
+        { height: ["136px", "500px"], overflow: ["clip", "clip"] },
+        { duration: 100, easing: "ease-out" }
+      )
+    })
+
+    it("does not animate if the height stays the same", () => {
+      renderWithHeights(500, 500)
+
+      expect(dialog.dialog.animate).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("size", () => {
+    const minHeights = () => [
+      dialog.dialog.style.minHeight,
+      dialog.dialog_body.style.minHeight
+    ]
+
+    const load = () => {
+      dialog.show_spinner()
+      dialog.replace("<form></form>")
+    }
+
+    it("keeps the given height as minimum height", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480x200" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["200px", "200px"])
+
+      load()
+      expect(minHeights()).toEqual(["200px", "200px"])
+    })
+
+    it("fits its content once loaded if no height is given", () => {
+      dialog = new Dialog("/admin/some/path", { size: "480" })
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeights()).toEqual(["244px", "244px"])
+
+      load()
+      expect(minHeights()).toEqual(["", ""])
+    })
+  })
+
   describe("load", () => {
     const respondWith = ({ status, contentType, body }) => {
       vi.stubGlobal(
