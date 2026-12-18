@@ -1,6 +1,6 @@
 import { vi } from "vitest"
 import { Turbo } from "@hotwired/turbo-rails"
-import { Dialog } from "alchemy_admin/dialog"
+import { Dialog, currentDialog } from "alchemy_admin/dialog"
 
 vi.mock("alchemy_admin/spinner")
 vi.mock("alchemy_admin/hotkeys")
@@ -122,6 +122,70 @@ describe("Dialog", () => {
         .dispatchEvent(new Event("cancel", { bubbles: true }))
 
       expect(close).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("opening", () => {
+    const container = () => dialog.dialog_container
+    const isOpen = () => container().classList.contains("open")
+    const isLoading = () => container().classList.contains("loading")
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+      // Keep the request pending, the tests load the content themselves.
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(() => new Promise(() => {}))
+      )
+      dialog.open()
+    })
+
+    afterEach(() => {
+      dialog.close()
+      container().dispatchEvent(new Event("transitionend"))
+      vi.useRealTimers()
+    })
+
+    it("stays invisible while the content loads", () => {
+      vi.advanceTimersByTime(299)
+
+      expect(isOpen()).toBe(false)
+      expect(dialog.spinner).toBeUndefined()
+    })
+
+    it("shows a spinner instead of the dialog if the content takes longer", () => {
+      vi.advanceTimersByTime(300)
+
+      expect(isOpen()).toBe(true)
+      expect(isLoading()).toBe(true)
+      expect(dialog.spinner.spin).toHaveBeenCalledWith(container())
+    })
+
+    it("shows the dialog once its content is loaded", () => {
+      vi.advanceTimersByTime(300)
+      dialog.replace("<form></form>")
+
+      expect(isOpen()).toBe(true)
+      expect(isLoading()).toBe(false)
+      expect(dialog.spinner.stop).toHaveBeenCalled()
+      expect(dialog.dialog_body.querySelector("form")).not.toBeNull()
+    })
+
+    it("shows the dialog with an error if the content can not be loaded", () => {
+      dialog.show_error({ status: 0 })
+
+      expect(isOpen()).toBe(true)
+      expect(dialog.dialog_body.innerHTML).toContain("alchemy-message")
+    })
+
+    it("removes the dialog if it is closed while loading", () => {
+      dialog.close()
+
+      expect(document.body.contains(container())).toBe(false)
+      expect(currentDialog()).not.toBe(dialog)
+
+      vi.advanceTimersByTime(300)
+      expect(dialog.spinner).toBeUndefined()
     })
   })
 

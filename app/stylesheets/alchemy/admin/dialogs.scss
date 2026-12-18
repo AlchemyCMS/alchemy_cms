@@ -45,6 +45,17 @@ dialog.alchemy-dialog-container {
   background-color: var(--dialog-overlay-color);
 }
 
+// While the content loads only the backdrop and a spinner are visible
+.alchemy-dialog-container.loading .alchemy-dialog,
+.alchemy-image-overlay-container.loading .alchemy-image-overlay-dialog {
+  visibility: hidden;
+}
+
+.alchemy-dialog-container > alchemy-spinner,
+.alchemy-image-overlay-container > alchemy-spinner {
+  color: var(--text-color);
+}
+
 .alchemy-dialog,
 .alchemy-image-overlay-dialog {
   position: relative;
