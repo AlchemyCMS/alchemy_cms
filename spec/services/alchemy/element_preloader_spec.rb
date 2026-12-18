@@ -162,6 +162,20 @@ RSpec.describe Alchemy::ElementPreloader do
       end
     end
 
+    context "with root elements containing nil positions" do
+      let!(:element) { create(:alchemy_element, page_version: page_version) }
+      let!(:element_without_position) do
+        create(:alchemy_element, page_version: page_version).tap do |e|
+          e.update_column(:position, nil)
+        end
+      end
+
+      it "does not raise and includes all root elements" do
+        result = described_class.new(page_version: page_version).call
+        expect(result).to match_array([element, element_without_position])
+      end
+    end
+
     context "with nested elements containing nil positions" do
       let!(:parent_element) { create(:alchemy_element, :with_nestable_elements, page_version: page_version, autogenerate_nested_elements: false) }
       let!(:nested_element) do
