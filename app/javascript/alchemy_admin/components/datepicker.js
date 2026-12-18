@@ -1,5 +1,6 @@
 import { translate, currentLocale } from "alchemy_admin/i18n"
 import flatpickr from "flatpickr"
+import { computePosition, flip, offset, shift } from "@floating-ui/dom"
 
 const locale = currentLocale()
 
@@ -43,6 +44,15 @@ class Datepicker extends HTMLElement {
       options.dateFormat = "Z"
     }
 
+    // A native modal dialog sits in the top layer and makes everything outside
+    // of it inert, so the calendar has to live inside the dialog. Flatpickr's
+    // own positioning assumes the calendar is placed relative to the document.
+    const dialog = this.closest("dialog")
+    if (dialog) {
+      options.appendTo = dialog
+      options.position = positionCalendar
+    }
+
     return options
   }
 
@@ -53,6 +63,21 @@ class Datepicker extends HTMLElement {
   get inputType() {
     return this.getAttribute("input-type") || "date"
   }
+}
+
+async function positionCalendar(instance, customElement) {
+  const calendar = instance.calendarContainer
+  const { x, y, placement } = await computePosition(
+    customElement || instance._positionElement,
+    calendar,
+    {
+      placement: "bottom-start",
+      middleware: [offset(2), flip(), shift({ padding: 8 })]
+    }
+  )
+  calendar.classList.toggle("arrowTop", placement.startsWith("bottom"))
+  calendar.classList.toggle("arrowBottom", placement.startsWith("top"))
+  Object.assign(calendar.style, { left: `${x}px`, top: `${y}px` })
 }
 
 customElements.define("alchemy-datepicker", Datepicker)
