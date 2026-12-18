@@ -59,6 +59,33 @@ describe("alchemy-datepicker", () => {
     })
   })
 
+  describe("outside of a dialog", () => {
+    it("appends the calendar to the body", () => {
+      expect(component.flatpickr.calendarContainer.parentElement).toBe(
+        document.body
+      )
+    })
+  })
+
+  describe("inside a dialog", () => {
+    beforeEach(() => {
+      const html = `
+        <dialog>
+          <alchemy-datepicker>
+            <input type="text">
+          </alchemy-datepicker>
+        </dialog>
+      `
+      component = renderComponent("alchemy-datepicker", html)
+    })
+
+    it("appends the calendar to the dialog", () => {
+      expect(component.flatpickr.calendarContainer.parentElement).toBe(
+        component.closest("dialog")
+      )
+    })
+  })
+
   it("should include timezone for time inputs", () => {
     const html = `
       <alchemy-datepicker input-type="time">
