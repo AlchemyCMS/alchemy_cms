@@ -67,7 +67,6 @@ dialog.alchemy-dialog-container {
   @include mixins.border-top-radius(var(--border-radius_medium));
   box-shadow: var(--dialog-box-shadow);
   background-color: var(--dialog-background-color);
-  transition: min-height var(--dialog-transition-duration) ease-in-out;
 
   div#jscropper {
     padding: var(--spacing-2);
@@ -177,6 +176,10 @@ dialog.alchemy-dialog-container {
 
 .alchemy-dialog-body {
   position: relative;
+  min-height: min(
+    var(--dialog-min-height, 0px),
+    calc(100vh - var(--dialog-header-height) - var(--spacing-4))
+  );
   color: var(--text-color);
 
   .message,
