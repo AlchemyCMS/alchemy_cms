@@ -220,4 +220,25 @@ dialog.alchemy-dialog-container {
 
 #overlay_tabs {
   margin: calc(-1 * var(--spacing-4));
+
+  // All panels share one grid cell, so the tallest one sets the height and the
+  // dialog does not change its size on tab change.
+  &::part(body) {
+    display: grid;
+  }
+
+  sl-tab-panel {
+    display: block;
+    grid-area: 1 / 1;
+    min-width: 0;
+
+    &:not([active]) {
+      visibility: hidden;
+
+      // Transitions of `all` would keep the fields visible while they fade out
+      * {
+        transition: none;
+      }
+    }
+  }
 }
