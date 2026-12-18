@@ -35,7 +35,6 @@ module Alchemy
           :render_icon,
           :edit_resource_path,
           :resource_handler,
-          :resource_window_size,
           to: :helpers
 
         attr_reader :collection,
@@ -123,7 +122,7 @@ module Alchemy
           end
         end
 
-        def edit_button(tooltip: Alchemy.t("Edit"), dialog_title: tooltip, dialog_size: resource_window_size)
+        def edit_button(tooltip: Alchemy.t("Edit"), dialog_title: tooltip, dialog_size: "480")
           with_action(:edit, tooltip) do |row|
             helpers.link_to_dialog render_icon(:edit),
               edit_resource_path(row, search_filter_params),

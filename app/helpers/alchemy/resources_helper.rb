@@ -12,7 +12,10 @@ module Alchemy
     #
 
     def resource_window_size
-      @resource_window_size ||= "480x#{100 + resource_handler.attributes.length * 40}"
+      Alchemy::Deprecation.warn(
+        "`resource_window_size` is deprecated. Pass a dialog size without a height, like \"480\", to let the dialog fit its content."
+      )
+      "480x244"
     end
 
     # Returns the translated label for the resource dialog title and button text
