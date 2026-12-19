@@ -108,6 +108,65 @@ module Alchemy
           expect(result["elements"].size).to eq(3)
         end
       end
+
+      context "with multiple sites and languages" do
+        let!(:site_1) { create(:alchemy_site, :public, host: "site-one.example.com") }
+        let!(:site_1_language) { create(:alchemy_language, site: site_1) }
+        let!(:current_page) { create(:alchemy_page, :public, language: site_1_language) }
+        let!(:current_element) { create(:alchemy_element, page_version: current_page.public_version) }
+        let!(:restricted_page) { create(:alchemy_page, :public, :restricted, language: site_1_language) }
+        let!(:restricted_element) { create(:alchemy_element, page_version: restricted_page.public_version) }
+        let!(:non_public_language) { create(:alchemy_language, :german, public: false, site: site_1) }
+        let!(:non_public_language_page) { create(:alchemy_page, :public, language: non_public_language) }
+        let!(:non_public_language_element) do
+          create(:alchemy_element, page_version: non_public_language_page.public_version)
+        end
+        let!(:hidden_site) { create(:alchemy_site, name: "Hidden Site", host: "hidden.example.com", public: false) }
+        let!(:hidden_site_language) { create(:alchemy_language, :german, site: hidden_site) }
+        let!(:hidden_site_page) { create(:alchemy_page, :public, language: hidden_site_language) }
+        let!(:hidden_site_element) { create(:alchemy_element, page_version: hidden_site_page.public_version) }
+
+        before { request.host = site_1.host }
+
+        context "as guest user" do
+          it "only returns published unrestricted elements from the current site in published languages" do
+            get :index, params: {format: :json}
+
+            result = JSON.parse(response.body)
+            expect(result["elements"].map { |e| e["id"] }).to match_array([current_element.id])
+          end
+
+          it "does not return hidden site elements when filtered by page_id" do
+            get :index, params: {page_id: hidden_site_page.id, format: :json}
+
+            result = JSON.parse(response.body)
+            expect(result["elements"]).to be_empty
+          end
+        end
+
+        context "as member user" do
+          before do
+            authorize_user(build(:alchemy_dummy_user, :as_member))
+          end
+
+          it "returns published current site elements readable by members, but no foreign or hidden-language elements" do
+            get :index, params: {format: :json}
+
+            result = JSON.parse(response.body)
+            expect(result["elements"].map { |e| e["id"] }).to match_array([
+              current_element.id,
+              restricted_element.id
+            ])
+          end
+
+          it "does not return hidden site elements when filtered by page_id" do
+            get :index, params: {page_id: hidden_site_page.id, format: :json}
+
+            result = JSON.parse(response.body)
+            expect(result["elements"]).to be_empty
+          end
+        end
+      end
     end
 
     describe "#show" do
@@ -149,6 +208,64 @@ module Alchemy
           get :show, params: {id: element.id, format: :json}
 
           expect(response.status).to eq(403)
+        end
+      end
+
+      context "with multiple sites and languages" do
+        let!(:site_1) { create(:alchemy_site, :public, host: "site-one.example.com") }
+        let!(:site_1_language) { create(:alchemy_language, site: site_1) }
+        let(:page) { create(:alchemy_page, :public, language: site_1_language) }
+        let(:page_version) { page.public_version }
+        let(:element) { create(:alchemy_element, page_version: page_version, position: 1) }
+        let!(:non_public_language) { create(:alchemy_language, :german, public: false, site: site_1) }
+        let!(:non_public_language_page) { create(:alchemy_page, :public, language: non_public_language) }
+        let!(:non_public_language_element) do
+          create(:alchemy_element, page_version: non_public_language_page.public_version)
+        end
+        let!(:hidden_site) { create(:alchemy_site, name: "Hidden Site", host: "hidden.example.com", public: false) }
+        let!(:hidden_site_language) { create(:alchemy_language, :german, site: hidden_site) }
+        let!(:hidden_site_page) { create(:alchemy_page, :public, language: hidden_site_language) }
+        let!(:hidden_site_element) { create(:alchemy_element, page_version: hidden_site_page.public_version) }
+
+        before { request.host = site_1.host }
+
+        it "returns a current site element as json" do
+          get :show, params: {id: element.id, format: :json}
+
+          expect(response.status).to eq(200)
+          expect(JSON.parse(response.body)["id"]).to eq(element.id)
+        end
+
+        it "responds with 403 for an element from another site" do
+          get :show, params: {id: hidden_site_element.id, format: :json}
+
+          expect(response.status).to eq(403)
+          expect(JSON.parse(response.body)["error"]).to eq("Not authorized")
+        end
+
+        it "responds with 403 for an element from a non-public language" do
+          get :show, params: {id: non_public_language_element.id, format: :json}
+
+          expect(response.status).to eq(403)
+          expect(JSON.parse(response.body)["error"]).to eq("Not authorized")
+        end
+
+        context "as member user" do
+          before do
+            authorize_user(build(:alchemy_dummy_user, :as_member))
+          end
+
+          it "responds with 403 for an element from another site" do
+            get :show, params: {id: hidden_site_element.id, format: :json}
+
+            expect(response.status).to eq(403)
+          end
+
+          it "responds with 403 for an element from a non-public language" do
+            get :show, params: {id: non_public_language_element.id, format: :json}
+
+            expect(response.status).to eq(403)
+          end
         end
       end
     end
