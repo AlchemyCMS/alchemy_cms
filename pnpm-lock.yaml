@@ -61,8 +61,8 @@ importers:
         specifier: ^10.16.0
         version: 10.16.0(jiti@2.7.0)
       jsdom:
-        specifier: ^31.1.0
-        version: 31.1.0
+        specifier: ^31.2.0
+        version: 31.2.0
       jsdom-testing-mocks:
         specifier: ^1.16.0
         version: 1.16.0
@@ -86,7 +86,7 @@ importers:
         version: 8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(jsdom@31.1.0)(vite@8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 5.1.2(jsdom@31.2.0)(vite@8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
 
 packages:
 
@@ -1224,8 +1224,8 @@ packages:
     resolution: {integrity: sha512-wLrulXiLpjmcUYOYGEvz4XARkrmdVpyxzdBl9IAMbQ+ib2/UhUTRCn49McdNfXLff2ysGBUms49ZKX0LR1Q0gg==}
     engines: {node: '>=14'}
 
-  jsdom@31.1.0:
-    resolution: {integrity: sha512-as/5l6LvvkNodvftPSSdEC3S5kcM5SUi6YV9fl7DnXaAEninZ/qtTfqRu8t7y/KAafQSzdqoCf0YjucP7UHEvA==}
+  jsdom@31.2.0:
+    resolution: {integrity: sha512-caXr7Roz//+6iDEMOs+qZr0Fs9CPMx2AErFoDQmmGA14mM4iefbbcikeY5odc8OtlqLaObaB/5P1nlgNzkh9RA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@napi-rs/canvas': ^1.0.13
@@ -1661,18 +1661,18 @@ packages:
   tinymce@8.11.1:
     resolution: {integrity: sha512-R4OgKA0GPBNK9ct6jNamgjeexs8BV/MTdwJnO/+0KT9zNBQ2+HS+KjM6NWihge4TMuLd3YEBq+nlVOK5EK6gCA==}
 
-  tldts-core@7.6.6:
-    resolution: {integrity: sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==}
+  tldts-core@7.6.7:
+    resolution: {integrity: sha512-XKwBJNIoQbr1fSjG8c5XMlmRX4MEuSRSqKfwf/F7sfhRVAWR/azbpUdPJCnKo2c3T9bemDgCKPqAAH30Lr9k2A==}
 
-  tldts@7.6.6:
-    resolution: {integrity: sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==}
+  tldts@7.6.7:
+    resolution: {integrity: sha512-NXpO45vQGNakb48p6aosE8msUBe6DxBZQd3bRObCe5EXCYwRRrQLWQ26/cwaQbvMHvh6dsZn/c2QEzeBjPDRhw==}
     hasBin: true
 
   tom-select@2.7.0:
     resolution: {integrity: sha512-i/iuTfrzYfGPAILfgPdU9/CCSm8XcnomjO2bHjAcFQPV7od0ghVngjaMfB5x5Agkrpe+49/tK6soegrwWyi6Lg==}
 
-  tough-cookie@6.1.0:
-    resolution: {integrity: sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==}
+  tough-cookie@6.1.1:
+    resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
     engines: {node: '>=16'}
 
   tr46@7.0.0:
@@ -2820,7 +2820,7 @@ snapshots:
       bezier-easing: 2.1.0
       css-mediaquery: 0.1.2
 
-  jsdom@31.1.0:
+  jsdom@31.2.0:
     dependencies:
       '@exodus/bytes': 1.16.0
       bcp-47: 3.0.1
@@ -2833,7 +2833,7 @@ snapshots:
       parse5: 8.1.1
       parse5-parser-stream: 8.1.1
       saxes: 6.0.0
-      tough-cookie: 6.1.0
+      tough-cookie: 6.1.1
       undici: 8.14.1
       w3c-xmlserializer: 6.0.0
       webidl-conversions: 8.0.1
@@ -3279,20 +3279,20 @@ snapshots:
 
   tinymce@8.11.1: {}
 
-  tldts-core@7.6.6: {}
+  tldts-core@7.6.7: {}
 
-  tldts@7.6.6:
+  tldts@7.6.7:
     dependencies:
-      tldts-core: 7.6.6
+      tldts-core: 7.6.7
 
   tom-select@2.7.0:
     dependencies:
       '@orchidjs/sifter': 1.1.0
       '@orchidjs/unicode-variants': 1.2.2
 
-  tough-cookie@6.1.0:
+  tough-cookie@6.1.1:
     dependencies:
-      tldts: 7.6.6
+      tldts: 7.6.7
 
   tr46@7.0.0:
     dependencies:
@@ -3336,7 +3336,7 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@5.1.2(jsdom@31.1.0)(vite@8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
+  vitest@5.1.2(jsdom@31.2.0)(vite@8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
@@ -3353,7 +3353,7 @@ snapshots:
       vite: 8.4.2(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      jsdom: 31.1.0
+      jsdom: 31.2.0
     transitivePeerDependencies:
       - msw
 
