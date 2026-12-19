@@ -22,9 +22,26 @@ describe Alchemy::Permissions do
   end
   let(:public_version) { build(:alchemy_page_version, :published) }
   let(:draft_version) { build(:alchemy_page_version) }
-  let(:published_element) { mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: public_version) }
-  let(:restricted_element) { mock_model(Alchemy::Element, restricted?: true, public?: true, page_version: public_version) }
-  let(:draft_element) { mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: draft_version) }
+  let(:site) { create(:alchemy_site, :public) }
+  let(:other_site) { create(:alchemy_site, :public, host: "other.example.com") }
+  let(:element_language) { build(:alchemy_language, public: true, site: site) }
+  let(:other_site_language) { build(:alchemy_language, public: true, site: other_site) }
+  let(:non_public_language) { build(:alchemy_language, :german, public: false, site: site) }
+  let(:published_element) do
+    mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: public_version, language: element_language)
+  end
+  let(:restricted_element) do
+    mock_model(Alchemy::Element, restricted?: true, public?: true, page_version: public_version, language: element_language)
+  end
+  let(:draft_element) do
+    mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: draft_version, language: element_language)
+  end
+  let(:other_site_element) do
+    mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: public_version, language: other_site_language)
+  end
+  let(:non_public_language_element) do
+    mock_model(Alchemy::Element, restricted?: false, public?: true, page_version: public_version, language: non_public_language)
+  end
   let(:language) { build(:alchemy_language) }
   let(:public_node) { build(:alchemy_node, name: nil, page: public_page) }
   let(:external_node) { build(:alchemy_node, :with_url) }
@@ -34,6 +51,8 @@ describe Alchemy::Permissions do
 
   context "A guest user" do
     let(:user) { nil }
+
+    before { Alchemy::Current.site = site }
 
     it "can only download not restricted attachments" do
       is_expected.to be_able_to(:download, attachment)
@@ -64,6 +83,13 @@ describe Alchemy::Permissions do
       is_expected.not_to be_able_to(:index, draft_element)
     end
 
+    it "can not see elements from another site or a non-public language" do
+      is_expected.not_to be_able_to(:show, other_site_element)
+      is_expected.not_to be_able_to(:index, other_site_element)
+      is_expected.not_to be_able_to(:show, non_public_language_element)
+      is_expected.not_to be_able_to(:index, non_public_language_element)
+    end
+
     it "can only see nodes linking to public not restricted pages or external urls" do
       is_expected.to be_able_to(:read, public_node)
       is_expected.to be_able_to(:read, external_node)
@@ -74,6 +100,8 @@ describe Alchemy::Permissions do
 
   context "A member" do
     let(:user) { build(:alchemy_dummy_user, :as_member) }
+
+    before { Alchemy::Current.site = site }
 
     it "can download all attachments" do
       is_expected.to be_able_to(:download, attachment)
@@ -102,6 +130,13 @@ describe Alchemy::Permissions do
     it "can not see elements of an unpublished page version" do
       is_expected.not_to be_able_to(:show, draft_element)
       is_expected.not_to be_able_to(:index, draft_element)
+    end
+
+    it "can not see elements from another site or a non-public language" do
+      is_expected.not_to be_able_to(:show, other_site_element)
+      is_expected.not_to be_able_to(:index, other_site_element)
+      is_expected.not_to be_able_to(:show, non_public_language_element)
+      is_expected.not_to be_able_to(:index, non_public_language_element)
     end
 
     it "can see nodes linking to restricted pages readable with their role" do
