@@ -38,7 +38,7 @@
     "@rollup/plugin-terser": "^1.1.0",
     "consola": "^3.4.2",
     "eslint": "^10.17.0",
-    "jsdom": "^31.2.0",
+    "jsdom": "^31.3.0",
     "jsdom-testing-mocks": "^1.16.0",
     "prettier": "^3.10.2",
     "remixicon": "^4.9.1",
