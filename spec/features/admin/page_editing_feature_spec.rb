@@ -104,8 +104,10 @@ RSpec.describe "Page editing feature", type: :system do
 
     it "can publish page.", :js do
       visit alchemy.edit_admin_page_path(a_page)
+      expect(page).to have_css("#visit_page_button a.disabled")
       find("#publish_page_form sl-button[type='submit']").click
       expect(page).to have_content Alchemy.t(:page_published, name: a_page.name)
+      expect(page).to have_css("#visit_page_button a[target='_blank']:not(.disabled)")
     end
 
     it "can schedule page visibility", :js do

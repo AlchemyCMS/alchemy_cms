@@ -573,6 +573,26 @@ module Alchemy
             post publish_admin_page_path(page, format: :turbo_stream)
           }.to have_enqueued_job(Alchemy::PublishPageJob)
         end
+
+        context "if the page has not been public yet" do
+          let(:page) { create(:alchemy_page) }
+
+          it "enables the visit page button" do
+            post publish_admin_page_path(page, format: :turbo_stream)
+            expect(response.body).to include(%(target="visit_page_button"))
+            expect(response.body).to include(%(target="_blank"))
+            expect(response.body).not_to include(Alchemy.t(:cannot_visit_unpublic_page))
+          end
+        end
+
+        context "if the page is a layoutpage" do
+          let(:page) { create(:alchemy_page, :layoutpage) }
+
+          it "does not render the visit page button" do
+            post publish_admin_page_path(page, format: :turbo_stream)
+            expect(response.body).not_to include(%(target="visit_page_button"))
+          end
+        end
       end
 
       describe "#fold" do
