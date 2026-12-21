@@ -60,28 +60,7 @@
     </sl-tooltip>
   </div>
   <% unless @page.layoutpage? %>
-    <div class="toolbar_button">
-      <% if @page.public? %>
-        <sl-tooltip content="<%= Alchemy.t("Visit page") %>">
-          <%= link_to show_page_url(
-              urlname: @page.urlname,
-              locale: prefix_locale? ? @page.language_code : nil,
-              host: @page.site.host == "*" ? request.host : @page.site.host,
-            ),
-            data: { turbo: false },
-            target: "_blank",
-            class: 'icon_button' do %>
-            <%= render_icon('external-link') %>
-          <% end %>
-        </sl-tooltip>
-      <% else %>
-        <sl-tooltip content="<%= Alchemy.t(:cannot_visit_unpublic_page) %>">
-          <%= content_tag "a", class: "disabled icon_button" do %>
-            <%= render_icon('external-link') %>
-          <% end %>
-        </sl-tooltip>
-      <% end %>
-    </div>
+    <%= render Alchemy::Admin::VisitPageButton.new(page: @page) %>
   <% end %>
   <div class="toolbar_spacer"></div>
   <div class="select_with_label">
