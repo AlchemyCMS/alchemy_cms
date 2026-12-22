@@ -77,5 +77,7 @@ gem "i18n-debug", "~> 1.2", require: false # Set to `"i18n/debug"` if you want t
 
 gem "brakeman", "~> 8.0", require: false
 
-# Rails is not ready yet
-gem "json", "< 3", require: false
+# Rails < 8.1 does not work with json > 3
+if Gem::Version.new(rails_version) < Gem::Version.new("8.1")
+  gem "json", "< 3", require: false
+end
