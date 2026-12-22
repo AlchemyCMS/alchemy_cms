@@ -1,5 +1,24 @@
 # Changelog
 
+## 8.4.9 (2026-12-22)
+
+<!-- Release notes generated using configuration in .github/release.yml at 41b7a440241c3f0697f0ed3d9d85443980a0802a -->
+
+## What's Changed
+### Bug Fixes
+* [8.4-stable] Fix tagging count in the filter sidebar by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4582
+* [8.4-stable] fix(ElementPreloader): Handle root elements without a position by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4621
+* [8.4-stable] fix(admin): Copy to clipboard from within modal dialogs by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4624
+* [8.4-stable] fix(datepicker): Render the calendar inside modal dialogs by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4625
+* [8.4-stable] fix(admin): Enable the visit page button after publishing a page by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4636
+* [8.4-stable] fix(Tidy): Handle elements without a position correctly by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4639
+### Other Changes
+* [8.4-stable] fix(ingredients): Return HTML-safe output from all ingredient views by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4600
+* [8.4-stable] fix(api): Scope elements to current site and published languages by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4638
+
+
+**Full Changelog**: https://github.com/AlchemyCMS/alchemy_cms/compare/v8.4.8...v8.4.9
+
 ## 8.4.8 (2026-12-09)
 
 <!-- Release notes generated using configuration in .github/release.yml at 6e3eb446228794811118ad0f9081379e8de276cf -->
