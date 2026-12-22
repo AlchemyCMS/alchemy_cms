@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "alchemy/shell"
+require "alchemy/tasks/tidy/elements_without_position"
 
 module Alchemy
   class Tidy
@@ -14,21 +15,27 @@ module Alchemy
 
     class << self
       def update_element_positions
-        Alchemy::Page.all.each do |page|
-          if page.elements.any?
-            puts "\n## Updating element positions of page `#{page.name}`"
+        puts "\n## Updating element positions"
+        elements = ElementsWithoutPosition.published.includes(page_version: :page).order(:id).to_a
+        if elements.empty?
+          log "No published elements without a position found", :skip
+          return
+        end
+
+        moves = []
+        Alchemy::Element.transaction do
+          elements.group_by { |element| element.slice(*Alchemy::Element.acts_as_list_options[:scope]) }.each do |list_conditions, list|
+            last_position = Alchemy::Element.unscoped.where(list_conditions).maximum(:position).to_i
+            moves.concat(list.each.with_index(last_position + 1).to_a)
           end
-          page.elements.group_by(&:parent_element_id).each do |_, elements|
-            elements.each_with_index do |element, idx|
-              position = idx + 1
-              if element.position != position
-                log "Updating position for element ##{element.id} to #{position}"
-                element.update_column(:position, position)
-              else
-                log "Position for element ##{element.id} is already correct (#{position})", :skip
-              end
-            end
+          moves.group_by(&:last).each do |position, moved|
+            Alchemy::Element.unscoped.where(id: moved.map { |element, _| element.id }).update_all(position:)
           end
+        end
+
+        moves.each do |element, position|
+          log "Moved element ##{element.id} #{element.name} to position #{position} on page " \
+            "`#{element.page_version.page.name}` (#{element.page_version.public_on ? "public" : "draft"} version)"
         end
       end
 
@@ -52,7 +59,7 @@ module Alchemy
 
       def remove_trashed_elements
         puts "\n## Removing trashed elements"
-        elements = Alchemy::Element.unscoped.where(position: nil)
+        elements = ElementsWithoutPosition.trashed
         if elements.any?
           log "Destroying #{elements.size} trashed elements"
           nested_elements, parent_elements = elements.partition(&:parent_element_id)
@@ -65,6 +72,7 @@ module Alchemy
         else
           log "No trashed elements found", :skip
         end
+        list_published_elements_without_position
       end
 
       def remove_duplicate_legacy_urls
@@ -115,6 +123,17 @@ module Alchemy
       end
 
       private
+
+      def list_published_elements_without_position
+        elements = ElementsWithoutPosition.published
+        return if elements.none?
+
+        log "\nKeeping #{elements.size} published elements without a position. " \
+          "Run `bin/rake alchemy:tidy:element_positions` to fix them:", :message
+        elements.each do |element|
+          log "##{element.id} #{element.name} on page \"#{element.page.name}\" (##{element.page.id})", :message
+        end
+      end
 
       def destroy_orphaned_records(records, class_name)
         records.each do |record|
