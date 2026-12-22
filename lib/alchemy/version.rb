@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Alchemy
-  VERSION = "8.2.11"
+  VERSION = "8.2.12"
 
   def self.version
     VERSION
