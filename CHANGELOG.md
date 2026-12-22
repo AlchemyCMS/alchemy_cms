@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.2.12 (2026-12-22)
+
+<!-- Release notes generated using configuration in .github/release.yml at 5a4f5c42b97304470bee71abde4c671d5ed80eed -->
+
+## What's Changed
+### Bug Fixes
+* [8.2-stable] fix(ElementPreloader): Handle root elements without a position by @alchemycms-bot[bot] in https://github.com/AlchemyCMS/alchemy_cms/pull/4619
+* [8.2-stable] fix(Tidy): Handle elements without a position correctly by @alchemycms-ci-bot in https://github.com/AlchemyCMS/alchemy_cms/pull/4641
+
+
+**Full Changelog**: https://github.com/AlchemyCMS/alchemy_cms/compare/v8.2.11...v8.2.12
+
 ## 8.2.11 (2026-11-27)
 
 <!-- Release notes generated using configuration in .github/release.yml at 8.2-stable -->
