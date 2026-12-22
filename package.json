@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@herb-tools/linter": "^0.11.3",
-    "@rollup/plugin-commonjs": "^29.1.1",
+    "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-terser": "^1.1.0",
     "consola": "^3.4.2",
@@ -42,7 +42,7 @@
     "jsdom-testing-mocks": "^1.16.0",
     "prettier": "^3.10.2",
     "remixicon": "^4.9.1",
-    "rollup": "^4.70.2",
+    "rollup": "^4.71.0",
     "sass": "^1.109.0",
     "svg-sprite": "^2.0.4",
     "vite": "^8.4.2",
