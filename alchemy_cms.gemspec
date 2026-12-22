@@ -17,6 +17,7 @@ Gem::Specification.new do |gem|
     "{app,config,db,lib}/**/*",
     "vendor/{assets,javascript}/**/*",
     "LICENSE",
+    "SECURITY.md",
     "README.md"
   ] - ["lib/alchemy.rb"]
   gem.require_paths = ["lib"]
