@@ -40,7 +40,7 @@
     "eslint": "^10.17.0",
     "jsdom": "^31.2.0",
     "jsdom-testing-mocks": "^1.16.0",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "remixicon": "^4.9.1",
     "rollup": "^4.71.0",
     "sass": "^1.109.0",
