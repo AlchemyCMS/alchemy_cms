@@ -38,8 +38,9 @@ module Alchemy
         can([:show, :download], Alchemy::Attachment) { |a| !a.restricted? }
 
         can :read, Alchemy::Element,
-          Alchemy::Element.published.not_restricted.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
-          e.public? && !e.restricted? && e.page_version.public?
+          Alchemy::Element.from_current_site.merge(Alchemy::Language.published).published.not_restricted.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
+          e.public? && !e.restricted? && e.page_version.public? &&
+            e.language.public? && e.language.site_id == Alchemy::Current.site&.id
         end
 
         can :read, Alchemy::Page, Alchemy::Page.published.not_restricted.from_current_site do |p|
@@ -67,8 +68,9 @@ module Alchemy
         can [:show, :download], Alchemy::Attachment
 
         can :read, Alchemy::Element,
-          Alchemy::Element.published.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
-          e.public? && e.page_version.public?
+          Alchemy::Element.from_current_site.merge(Alchemy::Language.published).published.joins(:page_version).merge(Alchemy::PageVersion.published) do |e|
+          e.public? && e.page_version.public? &&
+            e.language.public? && e.language.site_id == Alchemy::Current.site&.id
         end
 
         can :read, Alchemy::Page,
