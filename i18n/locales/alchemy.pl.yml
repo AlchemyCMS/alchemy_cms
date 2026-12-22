@@ -815,6 +815,8 @@ pl:
       page:
         filters:
           all: Wszystkie
+      form_groups:
+        other: "Inne"
       relation_select:
         blank: "- brak -"
     right: "prawo"

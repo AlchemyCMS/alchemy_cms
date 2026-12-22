@@ -873,6 +873,8 @@ it:
       page:
         filters:
           all: Tutti
+      form_groups:
+        other: "Altro"
       relation_select:
         blank: "- vuoto -"
     right: "destra"

@@ -919,6 +919,8 @@ fr:
       page:
         filters:
           all: "Tous"
+      form_groups:
+        other: "Autres"
       relation_select:
         blank: "- sans -"
     right: "droite"
