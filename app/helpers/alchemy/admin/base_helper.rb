@@ -31,6 +31,7 @@ module Alchemy
       #
       # @option options [String] :size
       #    String with format of "WidthxHeight". I.E. ("420x280")
+      #    Without a height, I.E. ("420"), the dialog fits its content.
       # @option options [String] :title
       #    Text for the dialog title bar.
       # @option options [Boolean] :modal (true)

@@ -45,6 +45,17 @@ dialog.alchemy-dialog-container {
   background-color: var(--dialog-overlay-color);
 }
 
+// While the content loads only the backdrop and a spinner are visible
+.alchemy-dialog-container.loading .alchemy-dialog,
+.alchemy-image-overlay-container.loading .alchemy-image-overlay-dialog {
+  visibility: hidden;
+}
+
+.alchemy-dialog-container > alchemy-spinner,
+.alchemy-image-overlay-container > alchemy-spinner {
+  color: var(--text-color);
+}
+
 .alchemy-dialog,
 .alchemy-image-overlay-dialog {
   position: relative;
@@ -56,7 +67,6 @@ dialog.alchemy-dialog-container {
   @include mixins.border-top-radius(var(--border-radius_medium));
   box-shadow: var(--dialog-box-shadow);
   background-color: var(--dialog-background-color);
-  transition: min-height var(--dialog-transition-duration) ease-in-out;
 
   div#jscropper {
     padding: var(--spacing-2);
@@ -166,6 +176,10 @@ dialog.alchemy-dialog-container {
 
 .alchemy-dialog-body {
   position: relative;
+  min-height: min(
+    var(--dialog-min-height, 0px),
+    calc(100vh - var(--dialog-header-height) - var(--spacing-4))
+  );
   color: var(--text-color);
 
   .message,
@@ -209,4 +223,25 @@ dialog.alchemy-dialog-container {
 
 #overlay_tabs {
   margin: calc(-1 * var(--spacing-4));
+
+  // All panels share one grid cell, so the tallest one sets the height and the
+  // dialog does not change its size on tab change.
+  &::part(body) {
+    display: grid;
+  }
+
+  sl-tab-panel {
+    display: block;
+    grid-area: 1 / 1;
+    min-width: 0;
+
+    &:not([active]) {
+      visibility: hidden;
+
+      // Transitions of `all` would keep the fields visible while they fade out
+      * {
+        transition: none;
+      }
+    }
+  }
 }

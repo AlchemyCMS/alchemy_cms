@@ -13,13 +13,14 @@ export const DIALOG_FRAME_ID = "alchemy_dialog_frame"
 
 const TURBO_STREAM_CONTENT_TYPE = "text/vnd.turbo-stream.html"
 
+// Same delay as the "please wait" overlay
+const SPINNER_DELAY = 300
+
 const DEFAULTS = {
-  header_height: 36,
   size: "400x300",
   padding: true,
   title: "",
   modal: true,
-  overflow: "visible",
   ready: () => {},
   closed: () => {}
 }
@@ -27,23 +28,26 @@ const DEFAULTS = {
 export class Dialog {
   #previousFlashParent = null
   #closing = false
+  #spinnerTimeout = null
 
   // Arguments:
   //  - url: The url to load the content from via ajax
   //  - options: A object holding options
-  //    - size: The maximum size of the Dialog
+  //    - size: The width and the minimum height of the Dialog, like "400x300".
+  //      Without a height, like "400", the Dialog fits its content.
   //    - title: The title of the Dialog
   constructor(url, options = {}) {
     this.url = url
     this.options = { ...DEFAULTS, ...options }
     const size = this.options.size.split("x")
     this.width = parseInt(size[0], 10)
-    this.height = parseInt(size[1], 10)
+    this.height = size[1] ? parseInt(size[1], 10) : undefined
     this.build()
     this.resize()
   }
 
   // Opens the Dialog and loads the content via ajax.
+  // It stays invisible until the content is loaded, so it opens in its final size.
   open() {
     dispatchCustomEvent(this.dialog, "Alchemy.DialogOpen")
     this.bind_close_events()
@@ -53,9 +57,6 @@ export class Dialog {
     } else {
       this.dialog_container.show()
     }
-    window.requestAnimationFrame(() => {
-      this.dialog_container.classList.add("open")
-    })
     document.body.classList.add("prevent-scrolling")
     currentDialogs.push(this)
     this.load()
@@ -71,27 +72,44 @@ export class Dialog {
       return true
     }
     this.#closing = true
+    clearTimeout(this.#spinnerTimeout)
     dispatchCustomEvent(this.dialog, "DialogClose.Alchemy")
+    // An invisible dialog has no transition to wait for.
+    if (!this.dialog_container.classList.contains("open")) {
+      this.#remove()
+      return true
+    }
     this.dialog_container.classList.remove("open")
     this.dialog_container.addEventListener(
       "transitionend",
-      () => {
-        // Move the flash notices back out before removing the container, so
-        // they are not destroyed together with the dialog.
-        this.#releaseFlashNotices()
-        this.dialog_container.close()
-        this.dialog_container.remove()
-        currentDialogs.pop()
-        if (currentDialogs.length === 0) {
-          document.body.classList.remove("prevent-scrolling")
-        }
-        if (this.options.closed != null) {
-          this.options.closed()
-        }
-      },
+      () => this.#remove(),
       { once: true }
     )
     return true
+  }
+
+  #remove() {
+    // Move the flash notices back out before removing the container, so
+    // they are not destroyed together with the dialog.
+    this.#releaseFlashNotices()
+    this.dialog_container.close()
+    this.dialog_container.remove()
+    currentDialogs.pop()
+    if (currentDialogs.length === 0) {
+      document.body.classList.remove("prevent-scrolling")
+    }
+    if (this.options.closed != null) {
+      this.options.closed()
+    }
+  }
+
+  #show() {
+    clearTimeout(this.#spinnerTimeout)
+    this.remove_spinner()
+    this.dialog_container.classList.remove("loading")
+    window.requestAnimationFrame(() => {
+      this.dialog_container.classList.add("open")
+    })
   }
 
   // A modal <dialog> makes everything outside its subtree inert, so flash
@@ -136,7 +154,10 @@ export class Dialog {
   // dialog, so it wraps the response in the dialog frame (see set_layout). The
   // same action requested as a full page is not wrapped.
   load() {
-    this.show_spinner()
+    this.#spinnerTimeout = setTimeout(() => {
+      this.dialog_container.classList.add("loading", "open")
+      this.show_spinner()
+    }, SPINNER_DELAY)
     fetch(this.url, {
       headers: { "Turbo-Frame": DIALOG_FRAME_ID }
     })
@@ -175,7 +196,9 @@ export class Dialog {
 
   // Replaces the dialog body with given content and initializes it.
   replace(data) {
-    this.remove_spinner()
+    if (this.#closing) return
+
+    this.#show()
     this.dialog_body.style.display = "none"
     this.dialog_body.innerHTML = data
     this.init()
@@ -188,15 +211,15 @@ export class Dialog {
     this.dialog_body.style.display = ""
   }
 
-  // Adds a spinner into Dialog body
+  // Adds a spinner into the Dialog container
   show_spinner() {
     this.spinner = new Spinner("medium")
-    this.spinner.spin(this.dialog_body)
+    this.spinner.spin(this.dialog_container)
   }
 
-  // Removes the spinner from Dialog body
+  // Removes the spinner from the Dialog container
   remove_spinner() {
-    this.spinner.stop()
+    this.spinner?.stop()
   }
 
   // Initializes the Dialog body
@@ -221,6 +244,9 @@ export class Dialog {
 
   // Displays an error message
   show_error(xhr, statusText) {
+    if (this.#closing) return
+
+    this.#show()
     if (xhr.status === 422) {
       this.dialog_body.innerHTML = xhr.responseText
       this.init()
@@ -335,41 +361,15 @@ export class Dialog {
     document.body.append(this.dialog_container)
   }
 
-  // Sets the correct size of the dialog
-  // It normalizes the given size, so that it never acceeds the window size.
+  // The stylesheet keeps the dialog inside the window
   resize() {
-    const { width, height } = this.getSize()
-
-    this.dialog.style.width = `${width}px`
-    this.dialog.style.minHeight = `${height}px`
-    this.dialog.style.overflow = this.options.overflow
-
-    if (this.options.overflow === "hidden") {
-      this.dialog_body.style.height = `${height}px`
-      this.dialog_body.style.overflow = "auto"
-    } else {
-      this.dialog_body.style.minHeight = `${height}px`
-      this.dialog_body.style.overflow = "visible"
+    this.dialog.style.width = `${this.width}px`
+    if (this.height) {
+      this.dialog_body.style.setProperty(
+        "--dialog-min-height",
+        `${this.height}px`
+      )
     }
-  }
-
-  getSize() {
-    const padding = this.options.padding ? 16 : 0
-    const doc_width = window.innerWidth
-    const doc_height = window.innerHeight
-
-    let width = this.width
-    let height = this.height
-
-    if (width >= doc_width) {
-      width = doc_width - padding
-    }
-
-    if (height >= doc_height) {
-      height = doc_height - padding - DEFAULTS.header_height
-    }
-
-    return { width, height }
   }
 }
 
