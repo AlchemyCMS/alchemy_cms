@@ -10,3 +10,11 @@
     published: true
   ) %>
 <% end %>
+<% unless @page.layoutpage? %>
+  <%= turbo_stream.replace "visit_page_button" do %>
+    <%= render Alchemy::Admin::VisitPageButton.new(
+      page: @page,
+      published: true
+    ) %>
+  <% end %>
+<% end %>
