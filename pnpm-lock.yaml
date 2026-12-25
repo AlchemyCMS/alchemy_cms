@@ -64,8 +64,8 @@ importers:
         specifier: ^31.3.0
         version: 31.3.0
       jsdom-testing-mocks:
-        specifier: ^1.16.0
-        version: 1.16.0
+        specifier: ^1.17.0
+        version: 1.17.0
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -1216,8 +1216,8 @@ packages:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
-  jsdom-testing-mocks@1.16.0:
-    resolution: {integrity: sha512-wLrulXiLpjmcUYOYGEvz4XARkrmdVpyxzdBl9IAMbQ+ib2/UhUTRCn49McdNfXLff2ysGBUms49ZKX0LR1Q0gg==}
+  jsdom-testing-mocks@1.17.0:
+    resolution: {integrity: sha512-FEmv0oMjE06VB/791l+yus1oxxzuHNfxT55W/zbte2vv/xZ03l11sKqqg9EVEU20ZwVCg9gCWYLvbL5jEJDJzg==}
     engines: {node: '>=14'}
 
   jsdom@31.3.0:
@@ -2809,7 +2809,7 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  jsdom-testing-mocks@1.16.0:
+  jsdom-testing-mocks@1.17.0:
     dependencies:
       bezier-easing: 2.1.0
       css-mediaquery: 0.1.2
