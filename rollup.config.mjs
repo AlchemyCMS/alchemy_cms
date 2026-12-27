@@ -8,6 +8,7 @@ export default [
     output: {
       file: "vendor/javascript/clipboard.min.js"
     },
+    plugins: [commonjs()],
     context: "window"
   },
   {
@@ -31,7 +32,7 @@ export default [
     output: {
       file: "vendor/javascript/keymaster.min.js"
     },
-    plugins: [terser()],
+    plugins: [commonjs(), terser()],
     context: "window"
   },
   {

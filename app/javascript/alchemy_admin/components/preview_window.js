@@ -1,3 +1,4 @@
+import key from "keymaster"
 import { growl } from "alchemy_admin/growler"
 import { translate } from "alchemy_admin/i18n"
 

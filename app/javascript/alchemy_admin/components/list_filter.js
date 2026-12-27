@@ -1,3 +1,5 @@
+import key from "keymaster"
+
 const DEFAULT_DEBOUNCE_TIME = 150
 
 class ListFilter extends HTMLElement {

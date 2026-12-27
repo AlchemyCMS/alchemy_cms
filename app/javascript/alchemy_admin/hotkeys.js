@@ -1,4 +1,4 @@
-import "keymaster"
+import key from "keymaster"
 
 const bindedHotkeys = []
 
