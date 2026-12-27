@@ -1,12 +1,9 @@
+import key from "keymaster"
 import "alchemy_admin/components/list_filter"
 import { renderComponent } from "./component.helper"
 
 describe("alchemy-list-filter", () => {
   beforeAll(() => {
-    // Mock the global key function used for keyboard shortcuts
-    window.key = vi.fn()
-    window.key.setScope = vi.fn()
-    window.key.unbind = vi.fn()
     // Mock scrollIntoView since it's not available in jsdom
     Element.prototype.scrollIntoView = vi.fn()
   })
@@ -310,7 +307,7 @@ describe("alchemy-list-filter", () => {
         </alchemy-list-filter>
       `
       renderComponent("alchemy-list-filter", html)
-      expect(window.key).toHaveBeenCalledWith("alt+f", expect.any(Function))
+      expect(key).toHaveBeenCalledWith("alt+f", expect.any(Function))
     })
 
     it("does not bind hotkey when attribute is missing", () => {
@@ -322,7 +319,7 @@ describe("alchemy-list-filter", () => {
       `
       renderComponent("alchemy-list-filter", html)
       // key is called for "esc" binding, but not for a hotkey
-      const calls = window.key.mock.calls
+      const calls = key.mock.calls
       const hotkeyCall = calls.find(
         (call) => call[0] !== "esc" && call[1] !== "list_filter"
       )
@@ -338,7 +335,7 @@ describe("alchemy-list-filter", () => {
       `
       const component = renderComponent("alchemy-list-filter", html)
       component.remove()
-      expect(window.key.unbind).toHaveBeenCalledWith("alt+f")
+      expect(key.unbind).toHaveBeenCalledWith("alt+f")
     })
 
     it("does not unbind hotkey when no hotkey was set", () => {
@@ -350,7 +347,7 @@ describe("alchemy-list-filter", () => {
       `
       const component = renderComponent("alchemy-list-filter", html)
       component.remove()
-      expect(window.key.unbind).not.toHaveBeenCalledWith("alt+f")
+      expect(key.unbind).not.toHaveBeenCalledWith("alt+f")
     })
 
     it("unbinds esc key on disconnectedCallback", () => {
@@ -362,7 +359,7 @@ describe("alchemy-list-filter", () => {
       `
       const component = renderComponent("alchemy-list-filter", html)
       component.remove()
-      expect(window.key.unbind).toHaveBeenCalledWith("esc", "list_filter")
+      expect(key.unbind).toHaveBeenCalledWith("esc", "list_filter")
     })
   })
 })

@@ -1,3 +1,4 @@
+import key from "keymaster"
 import Hotkeys from "alchemy_admin/hotkeys"
 import pleaseWaitOverlay from "alchemy_admin/please_wait_overlay"
 import { openDialog } from "alchemy_admin/dialog"

@@ -81,8 +81,12 @@ Object.defineProperty(window, "matchMedia", {
 })
 
 // Mock keymaster (key) for keyboard shortcuts
-globalThis.key = vi.fn()
-globalThis.key.unbind = vi.fn()
+vi.mock("keymaster", () => ({
+  default: Object.assign(vi.fn(), {
+    setScope: vi.fn(),
+    unbind: vi.fn()
+  })
+}))
 
 // Translations are read from the DOM at import time, so the script tag has to be
 // in place before any test module loads.

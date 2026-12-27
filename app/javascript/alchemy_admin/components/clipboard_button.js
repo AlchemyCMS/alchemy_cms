@@ -1,4 +1,4 @@
-import "clipboard"
+import ClipboardJS from "clipboard"
 import { growl } from "alchemy_admin/growler"
 
 class ClipboardButton extends HTMLElement {
