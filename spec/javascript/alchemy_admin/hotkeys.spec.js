@@ -1,6 +1,7 @@
 import { vi } from "vitest"
 import key from "keymaster"
 import hotkeys from "alchemy_admin/hotkeys"
+import "alchemy_admin/components/list_filter"
 
 // Use the real library instead of the mock from the setup file.
 vi.unmock("keymaster")
@@ -88,6 +89,50 @@ describe("hotkeys", () => {
       press(88, { altKey: true })
 
       expect(clicks).toEqual(["frame2"])
+    })
+  })
+
+  describe("on a page without search fields but a list filter using alt+f", () => {
+    function renderListFilter() {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `<alchemy-list-filter items-selector=".item" hotkey="alt+f">
+          <input type="text">
+          <button type="button">Clear</button>
+        </alchemy-list-filter>`
+      )
+      return document.querySelector("alchemy-list-filter input")
+    }
+
+    beforeEach(() => {
+      document.body.innerHTML = ""
+      hotkeys()
+    })
+
+    afterEach(() => {
+      document.body.innerHTML = ""
+    })
+
+    it("blurs the filter on esc if the list filter connected before the hotkeys got bound", () => {
+      const filterField = renderListFilter()
+      hotkeys()
+
+      press(70, { altKey: true })
+      expect(document.activeElement).toBe(filterField)
+      press(27)
+
+      expect(document.activeElement).not.toBe(filterField)
+    })
+
+    it("blurs the filter on esc if the list filter connected after the hotkeys got bound", () => {
+      hotkeys()
+      const filterField = renderListFilter()
+
+      press(70, { altKey: true })
+      expect(document.activeElement).toBe(filterField)
+      press(27)
+
+      expect(document.activeElement).not.toBe(filterField)
     })
   })
 })

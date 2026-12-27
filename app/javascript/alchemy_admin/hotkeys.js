@@ -7,6 +7,7 @@ export default function (scope = document) {
   if (scope === document) {
     // Without a scope keymaster only unbinds the keys of the currently active scope.
     bindedHotkeys.forEach(([hotkey, keyScope]) => key.unbind(hotkey, keyScope))
+    bindedHotkeys.length = 0
   }
 
   // Binds keyboard shortcuts to search fields.
@@ -14,12 +15,16 @@ export default function (scope = document) {
   const search_fields_clear = scope.querySelectorAll(
     ".search_field_clear, .js_filter_field_clear"
   )
-  key("alt+f", function () {
-    key.setScope("search")
-    search_fields.forEach((el) => el.focus({ focusVisible: true }))
-    return false
-  })
-  bindedHotkeys.push(["alt+f", "all"])
+  // Without search fields it would only switch the scope away from a list
+  // filter that is bound to alt+f as well, which then ignores esc.
+  if (search_fields.length) {
+    key("alt+f", function () {
+      key.setScope("search")
+      search_fields.forEach((el) => el.focus({ focusVisible: true }))
+      return false
+    })
+    bindedHotkeys.push(["alt+f", "all"])
+  }
   key("esc", "search", function () {
     search_fields_clear.forEach((el) => el.click())
     search_fields.forEach((el) => el.blur())
