@@ -48,6 +48,7 @@ RSpec.describe "TinyMCE Editor", type: :system do
 
     it "is appended to the skin stylesheets Tinymce loads", :js do
       visit admin_styleguide_path
+      scroll_to find("alchemy-tinymce")
       expect(page).to have_css("alchemy-tinymce .tox-tinymce")
       hrefs = page.evaluate_script(
         "Array.from(document.querySelectorAll('link[rel=stylesheet]')).map((l) => l.href)"
