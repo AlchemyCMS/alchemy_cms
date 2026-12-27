@@ -1,3 +1,4 @@
+import key from "keymaster"
 import { reloadPreview } from "alchemy_admin/components/preview_window"
 import * as growler from "alchemy_admin/growler"
 import { setupLanguage } from "./component.helper"
@@ -325,5 +326,10 @@ describe("alchemy-preview-window", () => {
 
       expect(postMessageSpy).not.toHaveBeenCalled()
     })
+  })
+
+  it("unbinds the reload hotkey on disconnect", () => {
+    previewWindow.remove()
+    expect(key.unbind).toHaveBeenCalledWith("alt+r", "all")
   })
 })

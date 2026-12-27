@@ -1,4 +1,5 @@
 import { vi } from "vitest"
+import key from "keymaster"
 import hotkeys from "alchemy_admin/hotkeys"
 
 // Use the real library instead of the mock from the setup file.
@@ -11,6 +12,10 @@ function press(keyCode, modifiers = {}) {
 }
 
 describe("hotkeys", () => {
+  beforeEach(() => {
+    key.setScope("all")
+  })
+
   it("clicks elements with a data-alchemy-hotkey", () => {
     document.body.innerHTML = `<button data-alchemy-hotkey="alt+n"></button>`
     const onClick = vi.fn()
@@ -20,5 +25,29 @@ describe("hotkeys", () => {
     press(78, { altKey: true })
 
     expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("unbinds the hotkeys of the previous page while the search scope is active", () => {
+    const clicks = []
+    const renderPage = (name) => {
+      document.body.innerHTML = `
+        <input class="search_input_field">
+        <button data-alchemy-hotkey="alt+n">${name}</button>
+      `
+      document.body
+        .querySelector("button")
+        .addEventListener("click", () => clicks.push(name))
+    }
+
+    renderPage("page1")
+    hotkeys()
+    press(70, { altKey: true })
+    expect(key.getScope()).toEqual("search")
+
+    renderPage("page2")
+    hotkeys()
+    press(78, { altKey: true })
+
+    expect(clicks).toEqual(["page2"])
   })
 })

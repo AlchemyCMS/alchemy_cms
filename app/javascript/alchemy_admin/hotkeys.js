@@ -5,7 +5,8 @@ const bindedHotkeys = []
 export default function (scope = document) {
   // Unbind all previously registered hotkeys if we are not inside a dialog.
   if (scope === document) {
-    bindedHotkeys.forEach((hotkey) => key.unbind(hotkey))
+    // Without a scope keymaster only unbinds the keys of the currently active scope.
+    bindedHotkeys.forEach(([hotkey, keyScope]) => key.unbind(hotkey, keyScope))
   }
 
   // Binds keyboard shortcuts to search fields.
@@ -18,12 +19,12 @@ export default function (scope = document) {
     search_fields.forEach((el) => el.focus({ focusVisible: true }))
     return false
   })
-  bindedHotkeys.push("alt+f")
+  bindedHotkeys.push(["alt+f", "all"])
   key("esc", "search", function () {
     search_fields_clear.forEach((el) => el.click())
     search_fields.forEach((el) => el.blur())
   })
-  bindedHotkeys.push("esc")
+  bindedHotkeys.push(["esc", "search"])
 
   // Binds click events to buttons with hotkeys.
   //
@@ -33,6 +34,6 @@ export default function (scope = document) {
   scope.querySelectorAll("[data-alchemy-hotkey]").forEach(function (el) {
     const hotkey = el.dataset.alchemyHotkey
     key(hotkey, () => el.click())
-    bindedHotkeys.push(hotkey)
+    bindedHotkeys.push([hotkey, "all"])
   })
 }

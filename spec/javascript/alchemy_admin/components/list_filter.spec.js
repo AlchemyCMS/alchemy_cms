@@ -335,7 +335,7 @@ describe("alchemy-list-filter", () => {
       `
       const component = renderComponent("alchemy-list-filter", html)
       component.remove()
-      expect(key.unbind).toHaveBeenCalledWith("alt+f")
+      expect(key.unbind).toHaveBeenCalledWith("alt+f", "all")
     })
 
     it("does not unbind hotkey when no hotkey was set", () => {
