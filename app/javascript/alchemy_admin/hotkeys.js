@@ -26,14 +26,26 @@ export default function (scope = document) {
   })
   bindedHotkeys.push(["esc", "search"])
 
-  // Binds click events to buttons with hotkeys.
-  //
-  // Simply add a data-alchemy-hotkey attribute to your link.
-  // If a hotkey is triggered by user, the click event of the element gets triggerd.
-  //
+  bindHotkeyButtons(scope)
+}
+
+// Binds click events to buttons with hotkeys.
+//
+// Simply add a data-alchemy-hotkey attribute to your link.
+// If a hotkey is triggered by user, the click event of the element gets triggerd.
+//
+function bindHotkeyButtons(scope) {
   scope.querySelectorAll("[data-alchemy-hotkey]").forEach(function (el) {
     const hotkey = el.dataset.alchemyHotkey
-    key(hotkey, () => el.click())
+    key(hotkey, () => {
+      // A reloaded turbo frame leaves the binding of its replaced button behind.
+      if (el.isConnected) el.click()
+    })
     bindedHotkeys.push([hotkey, "all"])
   })
 }
+
+// Turbo frames with a src load after turbo:load already bound the hotkeys of the page.
+document.addEventListener("turbo:frame-load", (event) => {
+  bindHotkeyButtons(event.target)
+})

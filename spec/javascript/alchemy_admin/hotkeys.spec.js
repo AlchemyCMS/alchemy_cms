@@ -50,4 +50,44 @@ describe("hotkeys", () => {
 
     expect(clicks).toEqual(["page2"])
   })
+
+  describe("in a turbo frame that loads after the page", () => {
+    let clicks
+
+    function loadFrame(name) {
+      let frame = document.querySelector("turbo-frame")
+      if (!frame) {
+        frame = document.createElement("turbo-frame")
+        document.body.append(frame)
+      }
+      frame.innerHTML = `<button data-alchemy-hotkey="alt+x">${name}</button>`
+      frame
+        .querySelector("button")
+        .addEventListener("click", () => clicks.push(name))
+      frame.dispatchEvent(
+        new CustomEvent("turbo:frame-load", { bubbles: true })
+      )
+    }
+
+    beforeEach(() => {
+      clicks = []
+      document.body.innerHTML = ""
+      hotkeys()
+    })
+
+    it("binds the hotkeys of the frame", () => {
+      loadFrame("frame")
+      press(88, { altKey: true })
+
+      expect(clicks).toEqual(["frame"])
+    })
+
+    it("does not click the buttons of a previous frame load", () => {
+      loadFrame("frame1")
+      loadFrame("frame2")
+      press(88, { altKey: true })
+
+      expect(clicks).toEqual(["frame2"])
+    })
+  })
 })
