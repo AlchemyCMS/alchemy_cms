@@ -186,7 +186,7 @@ Use service objects for complex operations rather than bloating models.
 
 ### Build System
 
-- **JavaScript**: Rollup for bundling (see `rollup.config.mjs`)
+- **JavaScript**: Rolldown for bundling (see `rolldown.config.mjs`)
 - **CSS**: Sass with compression
 - **Package Manager**: pnpm
 - **Templates**: Handlebars for client-side rendering

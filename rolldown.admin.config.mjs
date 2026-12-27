@@ -1,12 +1,12 @@
-import resolve from "@rollup/plugin-node-resolve"
-import terser from "@rollup/plugin-terser"
+import { defineConfig } from "rolldown"
 
-export default {
+export default defineConfig({
   input: "app/javascript/alchemy_admin.js",
   output: {
     file: "app/assets/builds/alchemy/alchemy_admin.min.js",
     format: "es",
-    sourcemap: true
+    sourcemap: true,
+    minify: true
   },
   external: [
     "@ungap/custom-elements",
@@ -21,10 +21,7 @@ export default {
     "tom-select",
     "@floating-ui/dom"
   ],
-  plugins: [
-    resolve({
-      modulePaths: ["app/javascript"]
-    }),
-    terser()
-  ].filter(Boolean)
-}
+  resolve: {
+    modules: ["node_modules", "app/javascript"]
+  }
+})
