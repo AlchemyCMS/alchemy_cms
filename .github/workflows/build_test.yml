@@ -151,7 +151,7 @@ jobs:
             database: mysql
             storage: active_storage
           - rails: "8.1"
-            ruby: "4.1.0-preview2"
+            ruby: "4.1"
             database: postgresql
             storage: active_storage
 
