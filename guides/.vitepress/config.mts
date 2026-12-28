@@ -1,11 +1,16 @@
 import { defineConfig } from "vitepress"
 import llmstxtPlugin from "vitepress-plugin-llmstxt"
-import { VERSIONS, CURRENT_VERSION, NEXT_VERSION, folderOf } from "./versions.js"
+import {
+  VERSIONS,
+  CURRENT_VERSION,
+  NEXT_VERSION,
+  folderOf
+} from "./versions.js"
 const VERSION_NAVITEMS = {
   6: [
     {
       text: "Getting Started",
-      link: "/v6/getting_started",
+      link: "/v6/getting_started"
     },
     {
       text: "Basics",
@@ -13,33 +18,33 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "About AlchemyCMS",
-          link: "/v6/about",
+          link: "/v6/about"
         },
         {
           text: "Pages",
-          link: "/v6/pages",
+          link: "/v6/pages"
         },
         {
           text: "Elements",
-          link: "/v6/elements",
+          link: "/v6/elements"
         },
         {
           text: "Ingredients",
-          link: "/v6/ingredients",
+          link: "/v6/ingredients"
         },
         {
           text: "Rendering Images",
-          link: "/v6/render_images",
+          link: "/v6/render_images"
         },
         {
           text: "Configuration",
-          link: "/v6/configuration",
+          link: "/v6/configuration"
         },
         {
           text: "Updating",
-          link: "/v6/upgrading",
-        },
-      ],
+          link: "/v6/upgrading"
+        }
+      ]
     },
     {
       text: "How To",
@@ -47,43 +52,43 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Create a Blog",
-          link: "/v6/how_to_create_a_blog_template",
+          link: "/v6/how_to_create_a_blog_template"
         },
         {
           text: "Create a Contact Form",
-          link: "/v6/how_to_create_a_contact_form",
+          link: "/v6/how_to_create_a_contact_form"
         },
         {
           text: "Customize the Richtext Editor",
-          link: "/v6/how_to_customize_tinymce",
+          link: "/v6/how_to_customize_tinymce"
         },
         {
           text: "Create Custom Ingredients",
-          link: "/v6/how_to_create_custom_ingredients",
+          link: "/v6/how_to_create_custom_ingredients"
         },
         {
           text: "Deploy on Heroku",
-          link: "/v6/how_to_deploy_on_heroku",
+          link: "/v6/how_to_deploy_on_heroku"
         },
         {
           text: "Create Custom Modules",
-          link: "/v6/how_to_create_modules",
+          link: "/v6/how_to_create_modules"
         },
         {
           text: "Add Custom Authentication",
-          link: "/v6/how_to_add_custom_authentication",
+          link: "/v6/how_to_add_custom_authentication"
         },
         {
           text: "Extend Alchemy",
-          link: "/v6/how_to_extend_alchemy",
-        },
-      ],
-    },
+          link: "/v6/how_to_extend_alchemy"
+        }
+      ]
+    }
   ],
   7: [
     {
       text: "Getting Started",
-      link: "/v7/getting_started",
+      link: "/v7/getting_started"
     },
     {
       text: "Basics",
@@ -91,33 +96,33 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "About AlchemyCMS",
-          link: "/v7/about",
+          link: "/v7/about"
         },
         {
           text: "Pages",
-          link: "/v7/pages",
+          link: "/v7/pages"
         },
         {
           text: "Elements",
-          link: "/v7/elements",
+          link: "/v7/elements"
         },
         {
           text: "Ingredients",
-          link: "/v7/ingredients",
+          link: "/v7/ingredients"
         },
         {
           text: "Rendering Images",
-          link: "/v7/render_images",
+          link: "/v7/render_images"
         },
         {
           text: "Configuration",
-          link: "/v7/configuration",
+          link: "/v7/configuration"
         },
         {
           text: "Updating",
-          link: "/v7/upgrading",
-        },
-      ],
+          link: "/v7/upgrading"
+        }
+      ]
     },
     {
       text: "How To",
@@ -125,38 +130,38 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Create a Blog",
-          link: "/v7/how_to_create_a_blog_template",
+          link: "/v7/how_to_create_a_blog_template"
         },
         {
           text: "Create a Contact Form",
-          link: "/v7/how_to_create_a_contact_form",
+          link: "/v7/how_to_create_a_contact_form"
         },
         {
           text: "Customize the Richtext Editor",
-          link: "/v7/how_to_customize_tinymce",
+          link: "/v7/how_to_customize_tinymce"
         },
         {
           text: "Create Custom Ingredients",
-          link: "/v7/how_to_create_custom_ingredients",
+          link: "/v7/how_to_create_custom_ingredients"
         },
         {
           text: "Deploy on Heroku",
-          link: "/v7/how_to_deploy_on_heroku",
+          link: "/v7/how_to_deploy_on_heroku"
         },
         {
           text: "Create Custom Modules",
-          link: "/v7/how_to_create_modules",
+          link: "/v7/how_to_create_modules"
         },
         {
           text: "Add Custom Authentication",
-          link: "/v7/how_to_add_custom_authentication",
+          link: "/v7/how_to_add_custom_authentication"
         },
         {
           text: "Extend Alchemy",
-          link: "/v7/how_to_extend_alchemy",
-        },
-      ],
-    },
+          link: "/v7/how_to_extend_alchemy"
+        }
+      ]
+    }
   ],
   8: [
     {
@@ -165,13 +170,13 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "About AlchemyCMS",
-          link: "/about",
+          link: "/about"
         },
         {
           text: "Getting Started",
-          link: "/getting_started",
-        },
-      ],
+          link: "/getting_started"
+        }
+      ]
     },
     {
       text: "Basics",
@@ -179,45 +184,45 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Elements",
-          link: "/elements",
+          link: "/elements"
         },
         {
           text: "Ingredients",
-          link: "/ingredients",
+          link: "/ingredients"
         },
         {
           text: "Pages",
-          link: "/pages",
+          link: "/pages"
         },
         {
           text: "Menus",
-          link: "/menus",
+          link: "/menus"
         },
         {
           text: "Rendering Images",
-          link: "/render_images",
+          link: "/render_images"
         },
         {
           text: "Configuration",
-          link: "/configuration",
+          link: "/configuration"
         },
         {
           text: "I18n",
-          link: "/i18n",
+          link: "/i18n"
         },
         {
           text: "Seeder",
-          link: "/seeder",
+          link: "/seeder"
         },
         {
           text: "Deployment",
-          link: "/deployment",
+          link: "/deployment"
         },
         {
           text: "Updating",
-          link: "/upgrading",
-        },
-      ],
+          link: "/upgrading"
+        }
+      ]
     },
     {
       text: "Admin Modules",
@@ -225,25 +230,25 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Library",
-          link: "/library",
+          link: "/library"
         },
         {
           text: "Tags",
-          link: "/tags",
+          link: "/tags"
         },
         {
           text: "Languages",
-          link: "/languages",
+          link: "/languages"
         },
         {
           text: "Sites",
-          link: "/sites",
+          link: "/sites"
         },
         {
           text: "Custom Modules",
-          link: "/how_to_create_modules",
-        },
-      ],
+          link: "/how_to_create_modules"
+        }
+      ]
     },
     {
       text: "How To",
@@ -251,38 +256,38 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Create a Blog",
-          link: "/how_to_create_a_blog",
+          link: "/how_to_create_a_blog"
         },
         {
           text: "Create a Contact Form",
-          link: "/how_to_create_a_contact_form",
+          link: "/how_to_create_a_contact_form"
         },
         {
           text: "Customize the Richtext Editor",
-          link: "/how_to_customize_tinymce",
+          link: "/how_to_customize_tinymce"
         },
         {
           text: "Create Custom Ingredients",
-          link: "/how_to_create_custom_ingredients",
+          link: "/how_to_create_custom_ingredients"
         },
         {
           text: "Deploy with Kamal",
-          link: "/how_to_deploy_with_kamal",
+          link: "/how_to_deploy_with_kamal"
         },
         {
           text: "Add Custom Authentication",
-          link: "/how_to_add_custom_authentication",
+          link: "/how_to_add_custom_authentication"
         },
         {
           text: "Integrate Into Existing Rails App",
-          link: "/how_to_integrate_into_existing_rails_app",
+          link: "/how_to_integrate_into_existing_rails_app"
         },
         {
           text: "Extend Alchemy",
-          link: "/how_to_extend_alchemy",
-        },
-      ],
-    },
+          link: "/how_to_extend_alchemy"
+        }
+      ]
+    }
   ],
   9: [
     {
@@ -291,13 +296,13 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "About AlchemyCMS",
-          link: "/next/about",
+          link: "/next/about"
         },
         {
           text: "Getting Started",
-          link: "/next/getting_started",
-        },
-      ],
+          link: "/next/getting_started"
+        }
+      ]
     },
     {
       text: "Basics",
@@ -305,45 +310,45 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Elements",
-          link: "/next/elements",
+          link: "/next/elements"
         },
         {
           text: "Ingredients",
-          link: "/next/ingredients",
+          link: "/next/ingredients"
         },
         {
           text: "Pages",
-          link: "/next/pages",
+          link: "/next/pages"
         },
         {
           text: "Menus",
-          link: "/next/menus",
+          link: "/next/menus"
         },
         {
           text: "Rendering Images",
-          link: "/next/render_images",
+          link: "/next/render_images"
         },
         {
           text: "Configuration",
-          link: "/next/configuration",
+          link: "/next/configuration"
         },
         {
           text: "I18n",
-          link: "/next/i18n",
+          link: "/next/i18n"
         },
         {
           text: "Seeder",
-          link: "/next/seeder",
+          link: "/next/seeder"
         },
         {
           text: "Deployment",
-          link: "/next/deployment",
+          link: "/next/deployment"
         },
         {
           text: "Updating",
-          link: "/next/upgrading",
-        },
-      ],
+          link: "/next/upgrading"
+        }
+      ]
     },
     {
       text: "Admin Modules",
@@ -351,25 +356,25 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Library",
-          link: "/next/library",
+          link: "/next/library"
         },
         {
           text: "Tags",
-          link: "/next/tags",
+          link: "/next/tags"
         },
         {
           text: "Languages",
-          link: "/next/languages",
+          link: "/next/languages"
         },
         {
           text: "Sites",
-          link: "/next/sites",
+          link: "/next/sites"
         },
         {
           text: "Custom Modules",
-          link: "/next/how_to_create_modules",
-        },
-      ],
+          link: "/next/how_to_create_modules"
+        }
+      ]
     },
     {
       text: "How To",
@@ -377,44 +382,44 @@ const VERSION_NAVITEMS = {
       items: [
         {
           text: "Create a Blog",
-          link: "/next/how_to_create_a_blog",
+          link: "/next/how_to_create_a_blog"
         },
         {
           text: "Create a Contact Form",
-          link: "/next/how_to_create_a_contact_form",
+          link: "/next/how_to_create_a_contact_form"
         },
         {
           text: "Customize the Richtext Editor",
-          link: "/next/how_to_customize_tinymce",
+          link: "/next/how_to_customize_tinymce"
         },
         {
           text: "Create Custom Ingredients",
-          link: "/next/how_to_create_custom_ingredients",
+          link: "/next/how_to_create_custom_ingredients"
         },
         {
           text: "Deploy with Kamal",
-          link: "/next/how_to_deploy_with_kamal",
+          link: "/next/how_to_deploy_with_kamal"
         },
         {
           text: "Add Custom Authentication",
-          link: "/next/how_to_add_custom_authentication",
+          link: "/next/how_to_add_custom_authentication"
         },
         {
           text: "Integrate Into Existing Rails App",
-          link: "/next/how_to_integrate_into_existing_rails_app",
+          link: "/next/how_to_integrate_into_existing_rails_app"
         },
         {
           text: "Extend Alchemy",
-          link: "/next/how_to_extend_alchemy",
-        },
-      ],
-    },
-  ],
+          link: "/next/how_to_extend_alchemy"
+        }
+      ]
+    }
+  ]
 }
 
 const VERSION_LABELS = {
   [CURRENT_VERSION]: "latest",
-  [NEXT_VERSION]: "next",
+  [NEXT_VERSION]: "next"
 }
 
 const navItems = VERSIONS.map((version) => {
@@ -423,7 +428,7 @@ const navItems = VERSIONS.map((version) => {
   return {
     text: label ? `v${version} (${label})` : `v${version}`,
     link: folder ? `/${folder}` : "/",
-    activeMatch: folder ? `/${folder}/` : `^\/(?!(v\d+|next))`,
+    activeMatch: folder ? `/${folder}/` : `^\/(?!(v\d+|next))`
   }
 })
 
@@ -431,7 +436,7 @@ const sidebar = VERSIONS.reduce((obj, version) => {
   const folder = folderOf(version)
   return {
     ...obj,
-    [folder ? `/${folder}/` : "/"]: VERSION_NAVITEMS[version],
+    [folder ? `/${folder}/` : "/"]: VERSION_NAVITEMS[version]
   }
 }, {})
 
@@ -445,15 +450,15 @@ export default defineConfig({
       "script",
       {
         async: "",
-        src: "https://analytics.blish.cloud/js/pa-CubCE1Mo6pmiWreeps0Sd.js",
-      },
+        src: "https://analytics.blish.cloud/js/pa-CubCE1Mo6pmiWreeps0Sd.js"
+      }
     ],
     [
       "script",
       {},
       `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()`,
-    ],
+      plausible.init()`
+    ]
   ],
   description:
     "Alchemy is the Open Source Rails CMS framework for the component based web that can be used as classic server side rendered or headless CMS.",
@@ -463,33 +468,33 @@ export default defineConfig({
     nav: [
       {
         text: "Home",
-        link: "https://www.alchemy-cms.com",
+        link: "https://www.alchemy-cms.com"
       },
       {
         text: "Extensions",
-        link: "/extensions",
+        link: "/extensions"
       },
       {
         text: "Version",
-        items: navItems,
-      },
+        items: navItems
+      }
     ],
     socialLinks: [
       { icon: "github", link: "https://github.com/AlchemyCMS/" },
       { icon: "mastodon", link: "https://ruby.social/@alchemy_cms" },
       { icon: "bluesky", link: "https://bsky.app/profile/alchemy-cms.com" },
-      { icon: "slack", link: "https://alchemy-cms.slack.com" },
+      { icon: "slack", link: "https://alchemy-cms.slack.com" }
     ],
     sidebar,
     editLink: {
       pattern:
-        "https://github.com/AlchemyCMS/alchemy_cms/edit/main/guides/:path",
+        "https://github.com/AlchemyCMS/alchemy_cms/edit/main/guides/:path"
     },
     footer: {
       message: `
       BSD-3 Licensed &middot; Hosting sponsored by <a href="https://www.netlify.com" target="_blank">netlify</a>`,
       copyright:
-        'Copyright © 2010 - present <a href="https://blish.cloud" target="_blank">Blish GmbH</a>',
+        'Copyright © 2010 - present <a href="https://blish.cloud" target="_blank">Blish GmbH</a>'
     },
     search: {
       provider: "local",
@@ -498,13 +503,13 @@ export default defineConfig({
           const html = md.render(src, env)
           if (/^(v\d+|next)\//.test(env.relativePath)) return ""
           return html
-        },
-      },
-    },
+        }
+      }
+    }
   },
   lastUpdated: true,
   ignoreDeadLinks: "localhostLinks",
   vite: {
-    plugins: [llmstxtPlugin({ ignore: ["README.md"] })],
-  },
+    plugins: [llmstxtPlugin({ ignore: ["README.md"] })]
+  }
 })
