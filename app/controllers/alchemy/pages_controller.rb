@@ -213,7 +213,9 @@ module Alchemy
 
     # Returns the etag used for response headers.
     #
-    # The etag is composed of:
+    # The generator is configurable via +Alchemy.config.page_cache.etag_generator+.
+    #
+    # By default the etag is composed of:
     # - The page's cache key (includes updated_at timestamp)
     # - Published element IDs (changes when elements enter/leave the published scope)
     # - The current user's cache key (for user-specific content)
@@ -228,7 +230,7 @@ module Alchemy
     # Otherwise all users will see the same cached page, regardless of user's state.
     #
     def page_etag
-      Alchemy::Page::EtagGenerator.new(@page).call(current_alchemy_user)
+      Alchemy.config.page_cache.etag_generator.new(@page).call(self)
     end
 
     # We only render the page if either the cache is disabled for this page

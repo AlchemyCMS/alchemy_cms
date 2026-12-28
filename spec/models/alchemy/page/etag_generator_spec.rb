@@ -16,13 +16,33 @@ RSpec.describe Alchemy::Page::EtagGenerator do
       expect(subject[1]).to eq(expected)
     end
 
-    context "with additional arguments" do
+    context "with a current user" do
       let(:user) { build(:alchemy_dummy_user) }
 
-      subject { generator.call(user) }
+      before { Alchemy::Current.user = user }
+      after { Alchemy::Current.user = nil }
 
-      it "includes the argument" do
+      it "includes the current user" do
         expect(subject).to include(user)
+      end
+    end
+
+    context "with a context" do
+      let(:context) { Alchemy::PagesController.new }
+
+      subject { generator.call(context) }
+
+      it "does not include the context itself" do
+        expect(subject).not_to include(context)
+      end
+
+      it "exposes the context so subclasses can derive state from it" do
+        subclass = Class.new(described_class) do
+          def call(context = nil)
+            super + [self.context.class.name]
+          end
+        end
+        expect(subclass.new(page).call(context).last).to eq("Alchemy::PagesController")
       end
     end
 
