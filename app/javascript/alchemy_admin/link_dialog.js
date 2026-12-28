@@ -144,7 +144,7 @@ export class LinkDialog extends Dialog {
   #showValidationError() {
     const errors = document.getElementById("errors")
     errors.querySelector("ul").innerHTML =
-      `<li>${Alchemy.t("url_validation_failed")}</li>`
+      `<li>${translate("url_validation_failed")}</li>`
     errors.style.display = "block"
   }
 }

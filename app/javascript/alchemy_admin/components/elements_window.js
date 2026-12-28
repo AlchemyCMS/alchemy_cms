@@ -1,4 +1,5 @@
 import { ElementEditor } from "alchemy_admin/components/element_editor"
+import { translate } from "alchemy_admin/i18n"
 
 class ElementsWindow extends HTMLElement {
   #visible = true
@@ -64,7 +65,7 @@ class ElementsWindow extends HTMLElement {
   show() {
     document.body.classList.add("elements-window-visible")
     this.#visible = true
-    this.toggleButton.closest("sl-tooltip").content = Alchemy.t("Hide elements")
+    this.toggleButton.closest("sl-tooltip").content = translate("Hide elements")
     this.toggleButton
       .querySelector("alchemy-icon")
       .setAttribute("name", "menu-unfold")
@@ -75,7 +76,7 @@ class ElementsWindow extends HTMLElement {
     document.body.classList.remove("elements-window-visible")
     document.body.style.removeProperty("--elements-window-width")
     this.#visible = false
-    this.toggleButton.closest("sl-tooltip").content = Alchemy.t("Show elements")
+    this.toggleButton.closest("sl-tooltip").content = translate("Show elements")
     this.toggleButton
       .querySelector("alchemy-icon")
       .setAttribute("name", "menu-fold")

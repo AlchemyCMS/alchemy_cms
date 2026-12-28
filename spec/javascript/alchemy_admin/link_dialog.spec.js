@@ -85,10 +85,6 @@ describe("LinkDialog", () => {
   }
 
   describe("submitting an external link", () => {
-    beforeEach(() => {
-      Alchemy.t = vi.fn((key) => key)
-    })
-
     it("creates the link if the url matches", async () => {
       const result = await submitExternalForm("https://example.com")
       expect(result.url).toBe("https://example.com")

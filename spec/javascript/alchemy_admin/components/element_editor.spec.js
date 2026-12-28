@@ -16,6 +16,8 @@ vi.mock("alchemy_admin/routes", () => {
   }
 })
 
+vi.mock("alchemy_admin/spinner")
+
 vi.mock("alchemy_admin/growler", () => {
   return {
     growl: vi.fn()
@@ -102,10 +104,6 @@ describe("alchemy-element-editor", () => {
   beforeEach(() => {
     editor = getComponent(html)
     Alchemy = {
-      Spinner: vi.fn(function () {
-        this.spin = vi.fn()
-        this.stop = vi.fn()
-      }),
       growl: vi.fn(),
       PreviewWindow: {
         postMessage: vi.fn(),

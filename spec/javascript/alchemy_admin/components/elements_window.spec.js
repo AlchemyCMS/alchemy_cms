@@ -11,8 +11,13 @@ vi.mock("alchemy_admin/components/element_editor", () => {
   }
 })
 
+vi.mock("alchemy_admin/i18n", () => ({
+  translate: vi.fn((key) => key)
+}))
+
 import "alchemy_admin/components/elements_window"
 import { ElementEditor } from "alchemy_admin/components/element_editor"
+import { translate } from "alchemy_admin/i18n"
 
 // Register the mocked ElementEditor
 customElements.define("alchemy-element-editor", ElementEditor)
@@ -43,9 +48,6 @@ describe("alchemy-elements-window", () => {
   beforeEach(() => {
     document.body.innerHTML = baseHtml
     document.body.classList.add("elements-window-visible")
-    Alchemy = {
-      t: vi.fn((key) => key)
-    }
     // Clear cookies
     document.cookie =
       "alchemy-elements-window-width=; expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/;"
@@ -147,7 +149,7 @@ describe("alchemy-elements-window", () => {
 
     it("updates toggle button tooltip", () => {
       elementsWindow.show()
-      expect(Alchemy.t).toHaveBeenCalledWith("Hide elements")
+      expect(translate).toHaveBeenCalledWith("Hide elements")
     })
 
     it("updates toggle button icon to menu-unfold", () => {
@@ -181,7 +183,7 @@ describe("alchemy-elements-window", () => {
 
     it("updates toggle button tooltip", () => {
       elementsWindow.hide()
-      expect(Alchemy.t).toHaveBeenCalledWith("Show elements")
+      expect(translate).toHaveBeenCalledWith("Show elements")
     })
 
     it("updates toggle button icon to menu-fold", () => {
