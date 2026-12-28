@@ -47,7 +47,7 @@ class PreviewWindow extends HTMLIFrameElement {
 
   disconnectedCallback() {
     this.removeEventListener("load", this)
-    key.unbind("alt+r")
+    key.unbind("alt+r", "all")
     window.removeEventListener("message", this.#onPreviewReady)
   }
 

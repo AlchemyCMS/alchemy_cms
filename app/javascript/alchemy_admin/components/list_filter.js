@@ -29,7 +29,7 @@ class ListFilter extends HTMLElement {
     this.#clearButton?.removeEventListener("click", this.#onClearClick)
     this.#clearButton = null
     if (this.hotkey) {
-      key.unbind(this.hotkey)
+      key.unbind(this.hotkey, "all")
     }
     key.unbind("esc", "list_filter")
   }
