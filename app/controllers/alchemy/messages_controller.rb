@@ -66,6 +66,9 @@ module Alchemy
         MessagesMailer.contact_form_mail(@message, mail_to, mail_from, subject).deliver
         redirect_to_success_page
       else
+        not_found_error! unless @page.public?
+        authorize! :show, @page
+
         Current.page = @page
         render template: "alchemy/pages/show"
       end
