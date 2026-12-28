@@ -292,7 +292,7 @@ Useful for contact form follow up pages or other use cases where you want to ref
 
 ## Rendering ingredients within your element
 
-Similar to [rendering elements within layouts](elements.html#render_elements_in_your_layout), ingredients are rendered on an element.
+Similar to [rendering elements within layouts](elements.html#render-elements-in-your-layout), ingredients are rendered on an element.
 
 Page layouts use the `<%= render_elements %>` helper to load an elements partial, elements use the `<%= element_view_for %>` helper to expose a block that makes it easy to access the ingredients (instances of `Alchemy::Ingredient` subclasses) of the element.
 

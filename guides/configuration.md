@@ -196,7 +196,7 @@ The viewport sizes available in the preview size selector.
 ### show_page_searchable_checkbox
 `Boolean` (Default: `false`)
 
-Show a searchable checkbox in the page form. Useful with search plugins like [alchemy-pg_search](extensions#alchemy-pg_search).
+Show a searchable checkbox in the page form. Useful with search plugins like [alchemy-pg_search](extensions#alchemy-pg-search).
 
 ### auto_logout_time
 `Integer` (Default: `30`)
@@ -263,7 +263,7 @@ Available user roles. Each role inherits the permissions of the previous one. Se
 - **editor** - Can create, delete, publish and reorder pages, manage pictures, attachments and tags
 - **admin** - Can manage languages, sites and system settings
 
-You can also restrict which roles can edit specific page layouts with [`editable_by`](pages#editable_by). Alchemy uses [CanCanCan](https://github.com/CanCanCommunity/cancancan) for authorization. You can register custom abilities.
+You can also restrict which roles can edit specific page layouts with [`editable_by`](pages#editable-by). Alchemy uses [CanCanCan](https://github.com/CanCanCommunity/cancancan) for authorization. You can register custom abilities.
 
 ~~~ ruby
 config.abilities << "MyCustom::Ability"
@@ -286,7 +286,7 @@ Alchemy offers two ways to customize the admin's page preview.
 
 ### Preview Sources
 
-When multiple preview sources are configured, a select menu appears in the admin preview frame. This is useful when you want to preview content across different frontends, for example if you use Alchemy as a headless CMS via [alchemy-json_api](extensions#alchemy-json_api):
+When multiple preview sources are configured, a select menu appears in the admin preview frame. This is useful when you want to preview content across different frontends, for example if you use Alchemy as a headless CMS via [alchemy-json_api](extensions#alchemy-json-api):
 
 ~~~ ruby
 config.preview_sources << "MyCustom::PreviewSource"
