@@ -105,6 +105,38 @@ end
 When `stale_while_revalidate` is not set, Alchemy sends `must-revalidate` in the `Cache-Control` header instead.
 :::
 
+### page_cache.etag_generator
+`String` (Default: `"Alchemy::Page::EtagGenerator"`)
+
+The class generating the `ETag` Alchemy sends for a cached page. The default generator derives the ETag from the page, its published element ids and the current user record.
+
+If your pages show user specific content, the ETag has to change whenever that content does. Otherwise the browser revalidates into a `304 Not Modified` and the visitor keeps seeing the stale page. Provide your own generator to add that state:
+
+~~~ ruby
+# app/models/my_app/etag_generator.rb
+module MyApp
+  class EtagGenerator < Alchemy::Page::EtagGenerator
+    def call(context = nil)
+      super + [
+        Alchemy::Current.user&.subscription_level,
+        context.params[:variant]
+      ]
+    end
+  end
+end
+
+# config/initializers/alchemy.rb
+Alchemy.config.page_cache.etag_generator = "MyApp::EtagGenerator"
+~~~
+
+The generator is instantiated with the page and called with the controller rendering it. It must return something `stale?(etag:)` accepts.
+
+The controller is also available as `context`, so you can key the ETag on `params`, `request`, `session` or `current_ability`. It is `nil` when you use the generator outside of a controller. The acting user is `Alchemy::Current.user`.
+
+:::warning Do not use `context.helpers`
+`helpers` memoizes a view context built from the assigns as they are *before* the action ran. Touching it while generating the ETag leaves every later `helpers` call in that request looking at stale state.
+:::
+
 ## Uploads
 
 Configure upload limits and allowed file types.
