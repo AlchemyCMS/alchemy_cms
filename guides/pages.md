@@ -60,9 +60,27 @@ A list of element names that are created automatically when a new page of this t
 When `true`, this page layout can only be used once per language tree.
 
 ### cache
-`Boolean` (Default: `true`)
+`Boolean|Integer|Hash` (Default: `true`)
 
-Set to `false` to disable cache headers for pages of this type. Recommended for pages with forms.
+Controls the `Cache-Control` header of pages of this type. Set to `false` to disable caching (`no-store`), which is recommended for pages with forms. An Integer sets the `max-age` in seconds, overriding the global [page_cache.max_age](configuration#page-cache).
+
+<Badge type="tip" text="8.4+" /> A Hash accepts `max_age`, `visibility` (`public` or `private`), `no_cache` (`true` to make caches revalidate on every request), and `no_store`. `no_store` cannot be combined with other keys, and `no_cache` cannot be combined with `max_age`.
+
+~~~ yaml
+- name: news
+  cache: 60
+
+- name: account
+  cache:
+    visibility: private
+    max_age: 300
+~~~
+
+Restricted pages are not cached with the default setting. Since 8.4, restricted pages whose layout sets `cache` explicitly use that setting, but are never cached as `public`.
+
+::: tip
+Elements on the page can influence caching as well with their [page_cache](elements#page-cache) setting.
+:::
 
 ### layoutpage
 `Boolean` (Default: `false`)
@@ -195,6 +213,8 @@ Setting `public_on` to a future date schedules the page for publication. Setting
 ## Caching
 
 Page caching is enabled by default. When active, page requests deliver `Cache-Control` headers that browsers, CDNs, and proxies use to cache the page. See the [Configuration guide](configuration#caching) for global cache settings.
+
+Use the [cache](#cache) setting of a page layout to control the caching of its pages, for example to shorten the `max-age` or to cache pages privately.
 
 ::: tip
 Set `cache: false` on individual page layouts to disable caching for pages with forms or personalized content.
