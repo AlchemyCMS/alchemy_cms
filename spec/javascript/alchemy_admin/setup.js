@@ -1,15 +1,17 @@
 import { vi } from "vitest"
 
 // Mock TinyMCE to avoid network requests in jsdom environment
-globalThis.tinymce = {
-  init: vi.fn().mockResolvedValue([]),
-  get: vi.fn().mockReturnValue({
-    remove: vi.fn(),
-    show: vi.fn(),
-    on: vi.fn()
-  }),
-  remove: vi.fn()
-}
+vi.mock("tinymce", () => ({
+  default: {
+    init: vi.fn().mockResolvedValue([]),
+    get: vi.fn().mockReturnValue({
+      remove: vi.fn(),
+      show: vi.fn(),
+      on: vi.fn()
+    }),
+    remove: vi.fn()
+  }
+}))
 
 // Mock dynamic imports to avoid network requests
 vi.mock("flatpickr/en.js", () => ({}))

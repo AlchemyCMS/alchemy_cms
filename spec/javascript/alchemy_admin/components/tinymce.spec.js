@@ -1,9 +1,12 @@
 import { renderComponent, setupLanguage } from "./component.helper"
 import "../mocks/matchMedia.js"
 import "alchemy_admin/components/tinymce"
-import "vendor/tinymce.min"
 import { mockIntersectionObserver } from "jsdom-testing-mocks"
 import { vi } from "vitest"
+
+// Render with the vendored bundle the import map serves, which has the theme
+// and plugins registered, instead of the mock from the setup file.
+vi.mock("tinymce", () => import("vendor/tinymce.min"))
 
 let tinymceConfig
 
