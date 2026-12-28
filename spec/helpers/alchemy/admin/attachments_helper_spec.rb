@@ -27,31 +27,31 @@ describe Alchemy::Admin::AttachmentsHelper do
     context "for an audio attachment" do
       let(:mime_type) { "audio/mpeg" }
 
-      it { is_expected.to eq("850x190") }
+      it { is_expected.to eq("850") }
     end
 
     context "for an image attachment" do
       let(:mime_type) { "image/png" }
 
-      it { is_expected.to eq("850x280") }
+      it { is_expected.to eq("850") }
     end
 
     context "for an pdf attachment" do
       let(:mime_type) { "application/pdf" }
 
-      it { is_expected.to eq("850x600") }
+      it { is_expected.to eq("850") }
     end
 
     context "for an video attachment" do
       let(:mime_type) { "video/mp4" }
 
-      it { is_expected.to eq("850x240") }
+      it { is_expected.to eq("850") }
     end
 
     context "for any other file" do
       let(:mime_type) { "foo/bar" }
 
-      it { is_expected.to eq("500x165") }
+      it { is_expected.to eq("500") }
     end
   end
 end

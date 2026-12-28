@@ -1,6 +1,7 @@
 .help-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  column-gap: var(--spacing-4);
 }
 
 .help-resource-links {

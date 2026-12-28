@@ -122,14 +122,14 @@ module Alchemy
           end
         end
 
-        def edit_button(tooltip: Alchemy.t("Edit"), dialog_title: tooltip, dialog_size: "480")
+        def edit_button(tooltip: Alchemy.t("Edit"), dialog_title: tooltip, dialog_size: nil)
           with_action(:edit, tooltip) do |row|
             helpers.link_to_dialog render_icon(:edit),
               edit_resource_path(row, search_filter_params),
               {
                 size: dialog_size,
                 title: dialog_title
-              },
+              }.compact,
               class: "icon_button"
           end
         end

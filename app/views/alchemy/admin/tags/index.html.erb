@@ -8,8 +8,7 @@
       hotkey: 'alt+n',
       tooltip_placement: "top-start",
       dialog_options: {
-        title: Alchemy.t('New Tag'),
-        size: '310x180'
+        title: Alchemy.t('New Tag')
       },
       if_permitted_to: [:create, Alchemy::Tag]
     ) %>
@@ -35,7 +34,7 @@
         <% table.column :taggings_count, sortable: true, class_name: "count" %>
 
         <% table.delete_button tooltip: Alchemy.t(:delete_tag), confirm_message: Alchemy.t(:do_you_really_want_to_delete_this_tag?) %>
-        <% table.edit_button tooltip: Alchemy.t(:edit_tag), dialog_size: "360x410" %>
+        <% table.edit_button tooltip: Alchemy.t(:edit_tag) %>
       <% end %>
       <%= render "alchemy/admin/resources/pagination", resources: @tags %>
     </div>

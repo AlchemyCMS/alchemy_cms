@@ -13,7 +13,7 @@ module Alchemy
 
     def resource_window_size
       Alchemy::Deprecation.warn(
-        "`resource_window_size` is deprecated. Pass a dialog size without a height, like \"480\", to let the dialog fit its content."
+        "`resource_window_size` is deprecated. Leave out the dialog size to let the dialog fit its content."
       )
       "480x244"
     end

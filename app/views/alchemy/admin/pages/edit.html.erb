@@ -23,7 +23,7 @@
         alchemy.info_admin_page_path(@page),
         {
           title: Alchemy.t(:page_infos),
-          size: '520x320'
+          size: '520'
         },
         {
           class: 'icon_button',
@@ -39,8 +39,7 @@
           render_icon("settings-3"),
           alchemy.edit_admin_layoutpage_path(@page),
           {
-            title: Alchemy.t(:page_properties),
-            size: '500x170'
+            title: Alchemy.t(:page_properties)
           },
           class: :icon_button,
           'data-alchemy-hotkey' => 'alt+e'

@@ -199,6 +199,11 @@ describe("Dialog", () => {
       expect(minHeight()).toBe("200px")
     })
 
+    it("is 480px wide and fits its content by default", () => {
+      expect(dialog.dialog.style.width).toBe("480px")
+      expect(minHeight()).toBe("")
+    })
+
     it("has no minimum height if no height is given", () => {
       dialog = new Dialog("/admin/some/path", { size: "480" })
       expect(dialog.dialog.style.width).toBe("480px")

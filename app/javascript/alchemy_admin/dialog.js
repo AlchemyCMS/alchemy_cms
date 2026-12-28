@@ -17,7 +17,7 @@ const TURBO_STREAM_CONTENT_TYPE = "text/vnd.turbo-stream.html"
 const SPINNER_DELAY = 300
 
 const DEFAULTS = {
-  size: "400x300",
+  size: "480",
   padding: true,
   title: "",
   modal: true,
@@ -33,8 +33,8 @@ export class Dialog {
   // Arguments:
   //  - url: The url to load the content from via ajax
   //  - options: A object holding options
-  //    - size: The width and the minimum height of the Dialog, like "400x300".
-  //      Without a height, like "400", the Dialog fits its content.
+  //    - size: The width and the minimum height of the Dialog, like "600x400".
+  //      Without a height, like "600", the Dialog fits its content.
   //    - title: The title of the Dialog
   constructor(url, options = {}) {
     this.url = url

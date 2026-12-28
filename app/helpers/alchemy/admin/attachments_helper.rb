@@ -12,12 +12,10 @@ module Alchemy
 
       def attachment_preview_size(attachment)
         case attachment.file_mime_type
-        when "application/pdf" then "850x600"
-        when *IMAGE_FILE_TYPES then "850x280"
-        when *AUDIO_FILE_TYPES then "850x190"
-        when *VIDEO_FILE_TYPES then "850x240"
+        when "application/pdf", *IMAGE_FILE_TYPES, *AUDIO_FILE_TYPES, *VIDEO_FILE_TYPES
+          "850"
         else
-          "500x165"
+          "500"
         end
       end
     end
