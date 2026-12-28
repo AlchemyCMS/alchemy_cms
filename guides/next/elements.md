@@ -132,6 +132,31 @@ Renders the element in a compact UI in the admin editor. Useful for elements tha
 
 Include this element's ingredients in the fulltext search index. Set to `false` for elements that contain sensitive data or purely controlling values like CSS class names, accordion titles, or slider timing configurations.
 
+### page_cache <Badge type="tip" text="8.4+" />
+`Boolean|Integer|Hash` (Default: `true`)
+
+Controls the HTTP caching of every page this element is published on. Use it for elements that render forms or personalized content, instead of disabling caching for the whole [page layout](pages#cache).
+
+Alchemy combines this setting with the page layout's `cache` setting: `no_store` beats `no_cache`, `private` beats `public`, and the lower `max_age` wins. Only visible elements on the published page version are taken into account, nested elements included.
+
+- `true` does not restrict caching.
+- `false` disables caching (`Cache-Control: no-store`).
+- An Integer sets the `max-age` in seconds. If the page layout also sets one, the lower value wins. Otherwise it replaces the global [page_cache.max_age](configuration#page-cache).
+- A Hash accepts `max_age`, `visibility` (`public` or `private`), `no_cache` (`true` to make caches revalidate on every request), and `no_store`. `no_store` cannot be combined with other keys, and `no_cache` cannot be combined with `max_age`.
+
+~~~ yaml
+- name: contact_form
+  page_cache: false
+
+- name: latest_news
+  page_cache: 60
+
+- name: user_greeting
+  page_cache:
+    visibility: private
+    max_age: 300
+~~~
+
 ### deprecated
 `Boolean|String` (Default: `false`)
 
