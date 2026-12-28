@@ -309,11 +309,40 @@ module Alchemy
 
         context "with user logged in" do
           before do
-            authorize_user(mock_model(Alchemy.config.user_class, cache_key_with_version: "bbb"))
+            Alchemy::Current.user = mock_model(Alchemy.config.user_class, cache_key_with_version: "bbb")
           end
+
+          after { Alchemy::Current.user = nil }
 
           it "returns another etag for response headers" do
             expect(subject).to include(an_instance_of(Alchemy.config.user_class))
+          end
+        end
+
+        it "uses the default etag generator" do
+          expect(Alchemy::Page::EtagGenerator).to receive(:new).with(page).and_call_original
+          subject
+        end
+
+        context "with a custom etag generator configured" do
+          let(:custom_generator_class) do
+            Class.new do
+              def initialize(page)
+                @page = page
+              end
+
+              def call(context = nil)
+                ["custom", @page, context]
+              end
+            end
+          end
+
+          before do
+            stub_alchemy_config(page_cache: {etag_generator: custom_generator_class})
+          end
+
+          it "calls the configured generator with the controller" do
+            expect(subject).to eq(["custom", page, controller])
           end
         end
       end

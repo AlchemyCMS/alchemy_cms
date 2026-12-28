@@ -42,9 +42,7 @@ RSpec.describe "Page request caching" do
 
         context "when stale_while_revalidate is enabled" do
           before do
-            allow(Alchemy.config).to receive(:page_cache) do
-              double(stale_while_revalidate: 3600, max_age: 600)
-            end
+            stub_alchemy_config(page_cache: {stale_while_revalidate: 3600})
           end
 
           it "sets cache-control header stale-while-revalidate" do
@@ -95,6 +93,16 @@ RSpec.describe "Page request caching" do
       it "sets etag header" do
         get "/#{page.urlname}"
         expect(response.headers).to have_key("ETag")
+      end
+
+      it "sets a different etag for a signed in user than for an anonymous one" do
+        get "/#{page.urlname}"
+        anonymous_etag = response.headers["ETag"]
+
+        authorize_user(create(:alchemy_dummy_user))
+        get "/#{page.urlname}"
+
+        expect(response.headers["ETag"]).not_to eq(anonymous_etag)
       end
 
       context "with scheduled element becoming visible" do
