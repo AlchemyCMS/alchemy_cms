@@ -1,6 +1,6 @@
 .help-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   column-gap: var(--spacing-4);
 }
 
