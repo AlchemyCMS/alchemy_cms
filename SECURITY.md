@@ -38,6 +38,10 @@ Sites and languages do scope what public visitors see. Content of one site or of
 
 A restricted page can only be read by logged-in members, but its name and URL are not secret. The default menus link to published restricted pages for every visitor, so that members can find them and log in. Reports that only reveal the name or URL of a published restricted page are not vulnerabilities. Reading the content of a restricted page without permission, or seeing anything of an unpublished page, is.
 
+### Attachments and pictures are not access controlled
+
+Files and pictures in the library are served to anyone who knows their URL. Alchemy hides an attachment from guests while it is only attached to restricted pages, but this is a convenience, not a protection. It does not apply to files that are only linked from text, to direct storage or CDN URLs (as used with remote storage like S3), or to responses that a cache in front of your application has stored. Pictures are never restricted. Do not upload confidential files. If you need to protect files, serve them from your own application with your own authorization. Reports about downloading attachments or pictures without permission are not vulnerabilities.
+
 ## Securing Your Installation
 
 Alchemy is a Rails engine that runs inside your application, so the owner of the site is responsible for configuring it securely. Reports that only apply to an installation that skipped one of the following are not vulnerabilities in Alchemy.
