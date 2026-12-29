@@ -59,6 +59,14 @@ RSpec.describe "TinyMCE Editor", type: :system do
     end
   end
 
+  it "opens the Alchemy link dialog from the link toolbar button", :js do
+    create(:alchemy_language)
+    visit admin_styleguide_path
+    scroll_to find("alchemy-tinymce")
+    find("alchemy-tinymce .tox-tinymce button[aria-label='Insert/edit link']").click
+    expect(page).to have_css(".alchemy-dialog #overlay_tabs")
+  end
+
   describe "assets preloading" do
     it "should preload assets" do
       visit admin_dashboard_path

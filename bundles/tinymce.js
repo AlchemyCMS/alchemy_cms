@@ -17,6 +17,5 @@ import "tinymce/plugins/directionality"
 import "tinymce/plugins/fullscreen"
 import "tinymce/plugins/link"
 import "tinymce/plugins/lists"
-import "tinymce/plugins/alchemy_link"
 
 export default tinymce
