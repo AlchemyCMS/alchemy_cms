@@ -43,14 +43,13 @@ pnpm run test
 ### Building Frontend Assets
 
 ```bash
-# Build all assets (JavaScript, CSS, Handlebars templates, icons)
+# Build all assets (JavaScript, CSS, icons)
 pnpm run build
 
 # Build individual components
 pnpm run build:admin      # Bundle admin JavaScript (app/javascript/alchemy_admin/**)
 pnpm run build:js         # Bundle vendored dependencies (sortablejs, shoelace, tinymce, etc.)
 pnpm run build:css        # Sass compilation
-pnpm run handlebars:compile  # Compile Handlebars templates
 pnpm run build:icons      # Generate icon sprite
 ```
 
@@ -189,7 +188,6 @@ Use service objects for complex operations rather than bloating models.
 - **JavaScript**: Rolldown for bundling (see `rolldown.config.mjs`)
 - **CSS**: Sass with compression
 - **Package Manager**: pnpm
-- **Templates**: Handlebars for client-side rendering
 
 ### JavaScript Patterns
 
