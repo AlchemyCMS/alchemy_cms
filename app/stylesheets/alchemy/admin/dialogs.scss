@@ -64,7 +64,8 @@ dialog.alchemy-dialog-container {
 
 .alchemy-dialog {
   margin: var(--spacing-2);
-  @include mixins.border-top-radius(var(--border-radius_medium));
+  border: var(--border-default);
+  border-radius: var(--border-radius_large);
   box-shadow: var(--dialog-box-shadow);
   background-color: var(--dialog-background-color);
 
@@ -134,13 +135,14 @@ dialog.alchemy-dialog-container {
   color: var(--dialog-header-text-color);
   font-weight: var(--font-weight_normal);
   font-size: var(--dialog-header-font-size);
-  @include mixins.border-top-radius(var(--border-radius_medium));
+  @include mixins.border-top-radius(
+    calc(var(--border-radius_large) - var(--border-width_small))
+  );
 }
 
 .alchemy-dialog-title {
   flex-grow: 1;
   font-weight: var(--font-weight_semibold);
-  padding: 0 var(--spacing-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -164,13 +166,16 @@ dialog.alchemy-dialog-container {
   justify-content: center;
   align-items: center;
   background-color: transparent;
-  border-color: transparent;
-  border-radius: var(--border-radius_medium);
-  color: var(--color-white);
+  border: 0 none;
+  border-radius: var(--border-radius_small);
+  box-shadow: none;
+  color: var(--dialog-header-text-color);
   padding: 0;
 
-  &:hover {
-    background-color: var(--color-blue_medium);
+  &:hover,
+  &:active {
+    background-color: var(--icon-button-hover-bg-color);
+    box-shadow: none;
   }
 }
 
@@ -188,7 +193,7 @@ dialog.alchemy-dialog-container {
   }
 
   &.padded {
-    padding: var(--spacing-4);
+    padding: var(--dialog-padding);
 
     .message,
     alchemy-message {
@@ -222,7 +227,16 @@ dialog.alchemy-dialog-container {
 }
 
 #overlay_tabs {
-  margin: calc(-1 * var(--spacing-4));
+  margin: calc(-1 * var(--dialog-padding));
+
+  &::part(nav) {
+    padding: 0 var(--spacing-2);
+  }
+
+  sl-tab::part(base) {
+    padding: var(--spacing-3) var(--spacing-4);
+    font-weight: var(--font-weight_semibold);
+  }
 
   // All panels share one grid cell, so the tallest one sets the height and the
   // dialog does not change its size on tab change.
@@ -231,6 +245,7 @@ dialog.alchemy-dialog-container {
   }
 
   sl-tab-panel {
+    --padding: var(--dialog-padding);
     display: block;
     grid-area: 1 / 1;
     min-width: 0;

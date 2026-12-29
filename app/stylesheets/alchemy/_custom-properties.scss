@@ -112,9 +112,10 @@
   --datepicker-font-size: var(--font-size_medium);
 
   /* Dialog */
-  --dialog-header-height: 36px;
+  --dialog-header-height: calc(var(--spacing-6) + 2 * var(--spacing-3));
   --dialog-header-font-size: var(--font-size_medium);
-  --dialog-header-padding: 0 var(--spacing-2);
+  --dialog-header-padding: 0 var(--spacing-5) 0 var(--spacing-6);
+  --dialog-padding: var(--spacing-6);
   --dialog-transition-duration: 150ms;
 
   /* Elements */
