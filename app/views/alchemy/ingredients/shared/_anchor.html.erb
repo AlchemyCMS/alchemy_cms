@@ -4,8 +4,7 @@
     <%= link_to_dialog render_icon(:bookmark, { style: ingredient.dom_id.present? ? "fill" : "line" }),
       disabled ? nil : alchemy.edit_admin_ingredient_path(id: ingredient.id),
       {
-        title: Alchemy.t(:edit_anchor),
-        size: "380x125"
+        title: Alchemy.t(:edit_anchor)
       } %>
   <% end %>
 </span>

@@ -186,6 +186,37 @@ RSpec.describe Alchemy::Admin::Resource::Table, type: :component do
     end
   end
 
+  context "with an edit button" do
+    let(:collection) { [create(:event)] }
+    let(:edit_button_options) { {} }
+
+    let(:dialog_options) do
+      JSON.parse(page.find("a[is='alchemy-dialog-link']")["data-dialog-options"])
+    end
+
+    before do
+      allow_any_instance_of(Alchemy::Admin::Resource::Action).to receive(:can?) { true }
+      with_controller_class(Admin::EventsController) do
+        render_inline(component) do |table|
+          table.column(:name)
+          table.edit_button(**edit_button_options)
+        end
+      end
+    end
+
+    it "opens the dialog in its default size" do
+      expect(dialog_options).to_not have_key("size")
+    end
+
+    context "with a dialog size" do
+      let(:edit_button_options) { {dialog_size: "600"} }
+
+      it "opens the dialog in that size" do
+        expect(dialog_options["size"]).to eq("600")
+      end
+    end
+  end
+
   context "without any data" do
     before do
       render

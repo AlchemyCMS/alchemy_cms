@@ -8,8 +8,7 @@
       hotkey: 'alt+n',
       tooltip_placement: "top-start",
       dialog_options: {
-        title: create_resource_label,
-        size: resource_window_size
+        title: create_resource_label
       },
       if_permitted_to: [:create, resource_model]
     ) %>
@@ -42,8 +41,7 @@
       render_icon(:add) + create_resource_label,
       new_resource_path,
       {
-        title: create_resource_label,
-        size: resource_window_size
+        title: create_resource_label
       },
       class: "button with_icon"
     ) %>

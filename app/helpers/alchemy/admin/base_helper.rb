@@ -30,7 +30,9 @@ module Alchemy
       #   HTML options passed to the <tt>link_to</tt> helper
       #
       # @option options [String] :size
-      #    String with format of "WidthxHeight". I.E. ("420x280")
+      #    String with format of "WidthxHeight". I.E. ("600x400")
+      #    Without a height, I.E. ("600"), the dialog fits its content.
+      #    Without a size, the dialog is 480px wide and fits its content.
       # @option options [String] :title
       #    Text for the dialog title bar.
       # @option options [Boolean] :modal (true)

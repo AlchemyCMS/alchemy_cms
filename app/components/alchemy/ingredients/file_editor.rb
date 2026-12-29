@@ -32,8 +32,7 @@ module Alchemy
                 render_icon(:edit),
                 editable? ? alchemy.edit_admin_ingredient_path(ingredient) : nil,
                 {
-                  title: Alchemy.t(:edit_file_properties),
-                  size: "400x215"
+                  title: Alchemy.t(:edit_file_properties)
                 },
                 title: editable? ? Alchemy.t(:edit_file_properties) : nil
               )

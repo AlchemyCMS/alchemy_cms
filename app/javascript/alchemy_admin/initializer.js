@@ -11,7 +11,7 @@ function showHelp(evt) {
   ) {
     openDialog("/admin/help", {
       title: Alchemy.t("help"),
-      size: "500x400"
+      size: "760"
     })
     return false
   } else {

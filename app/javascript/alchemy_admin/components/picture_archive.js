@@ -56,8 +56,7 @@ export class PictureArchive extends HTMLElement {
     event.preventDefault()
 
     openDialog(this.#editMultiplePicturesUrl(link.href), {
-      title: link.title,
-      size: "500x242"
+      title: link.title
     })
   }
 

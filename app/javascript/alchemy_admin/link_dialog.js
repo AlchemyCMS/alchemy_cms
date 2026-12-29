@@ -42,7 +42,7 @@ export class LinkDialog extends Dialog {
     })
 
     super(url.href, {
-      size: "600x320",
+      size: "600",
       title: translate("Link")
     })
   }

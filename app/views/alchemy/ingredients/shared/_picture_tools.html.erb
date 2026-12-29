@@ -45,8 +45,7 @@
   <%= link_to_dialog render_icon(:edit),
     disabled ? nil : alchemy.edit_admin_ingredient_path(id: picture_editor.id, language_id: @page.language_id),
     {
-      title: Alchemy.t(:edit_image_properties),
-      size: "380x255"
+      title: Alchemy.t(:edit_image_properties)
     },
     class: "icon_button" %>
 <% end %>
