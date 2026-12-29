@@ -67,68 +67,8 @@ RSpec.describe "TinyMCE Editor", type: :system do
     expect(page).to have_css(".alchemy-dialog #overlay_tabs")
   end
 
-  describe "assets preloading" do
-    it "should preload assets" do
-      visit admin_dashboard_path
-      expect(page)
-        .to have_css(%(link[rel="preload"][href="/assets/tinymce/skins/ui/alchemy/skin.min.css?#{cache_suffix}"]))
-    end
-
-    context "with asset host" do
-      around do |example|
-        host = ActionController::Base.config.asset_host
-        ActionController::Base.config.asset_host = "https://myhost.com"
-        example.run
-        ActionController::Base.config.asset_host = host
-      end
-
-      it "should preload assets from host" do
-        visit admin_dashboard_path
-        expect(page)
-          .to have_css(%(link[rel="preload"][href="https://myhost.com/assets/tinymce/skins/ui/alchemy/skin.min.css?#{cache_suffix}"]))
-      end
-    end
-
-    context "with an asset host proc that asks for the request" do
-      around do |example|
-        host = ActionController::Base.asset_host
-        ActionController::Base.asset_host = ->(_source, request) { "https://#{request.host}" }
-        example.run
-        ActionController::Base.asset_host = host
-      end
-
-      it "should preload assets from the host the proc builds" do
-        visit admin_dashboard_path
-        expect(page)
-          .to have_css(%(link[rel="preload"][href^="https://www.example.com/assets/tinymce/skins/ui/alchemy/skin.min.css?"]))
-      end
-    end
-
-    context "when content_css is configured" do
-      before do
-        Alchemy::Tinymce.init = {content_css: "/assets/custom-stylesheet.css"}
-      end
-
-      it "should preload it" do
-        visit admin_dashboard_path
-        expect(page)
-          .to have_css(%(link[rel="preload"][href="/assets/custom-stylesheet.css?#{cache_suffix}"]))
-      end
-
-      context "with asset host" do
-        around do |example|
-          host = ActionController::Base.config.asset_host
-          ActionController::Base.config.asset_host = "https://myhost.com"
-          example.run
-          ActionController::Base.config.asset_host = host
-        end
-
-        it "should preload it from host" do
-          visit admin_dashboard_path
-          expect(page)
-            .to have_css(%(link[rel="preload"][href="https://myhost.com/assets/custom-stylesheet.css?#{cache_suffix}"]))
-        end
-      end
-    end
+  it "does not preload Tinymce assets" do
+    visit admin_dashboard_path
+    expect(page).to_not have_css(%(link[rel="preload"][href*="/tinymce/"]), visible: false)
   end
 end
