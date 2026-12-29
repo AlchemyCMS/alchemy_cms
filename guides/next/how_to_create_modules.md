@@ -237,7 +237,9 @@ app/views/admin/events/
   edit.html.erb      # Rendered in the Alchemy dialog
 ~~~
 
-The default form auto-generates fields from your model's database columns. To customize it, create a `_form.html.erb` partial:
+The default form auto-generates fields from your model's database columns. It shows `name` and `title` first, followed by texts, selects, numbers, dates, booleans and tags. The start and end of a date range, like `starts_at` and `ends_at`, share a row. To change the order or to show fields under headings, [group the form fields](#grouping-form-fields) in your model.
+
+To customize the form any further, create a `_form.html.erb` partial:
 
 ::: tip
 `alchemy_form_for` is a wrapper around [Simple Form](https://github.com/heartcombo/simple_form). You can use all Simple Form input types and options.
@@ -316,7 +318,7 @@ Alchemy uses its own admin views for pages, pictures, and attachments. You can b
 
 ## Customizing Attributes
 
-By default, Alchemy skips `id`, `created_at`, and `creator_id` from the table and form views. You can customize this behavior by defining class methods on your model.
+By default, Alchemy skips `id`, `created_at`, and `creator_id` from the table and form views, and shows `updated_at` in the table only. You can customize this behavior by defining class methods on your model.
 
 ### Skipping Attributes
 
@@ -340,6 +342,38 @@ class Event < ApplicationRecord
     %w[synced_at external_id]
   end
 end
+~~~
+
+### Grouping Form Fields <Badge type="tip" text="9.0+" />
+
+Show related fields together under a heading:
+
+~~~ ruby
+class Event < ApplicationRecord
+  def self.alchemy_resource_form_groups
+    {
+      details: %w[name description event_type location_id],
+      schedule: %w[starts_at ends_at lunch_starts_at lunch_ends_at]
+    }
+  end
+end
+~~~
+
+Groups and their fields are shown in the given order. Use the column names, so `location_id` instead of `location` for a relation. All other fields, including the tags, are shown in the default order in a last group called "Other". To show the tags in one of your groups, list `tag_list`. To move the "Other" group, define a group named `other`. Skipped and restricted attributes stay hidden, even if a group lists them.
+
+The timestamps `created_at` and `updated_at` are only editable if a group lists them. As `created_at` is skipped by default, you also need to [skip a different set of attributes](#skipping-attributes) to edit it.
+
+Forms of models that do not define any groups have no headings.
+
+The heading is the humanized name of the group. Translate it in your locale file:
+
+~~~ yaml
+# config/locales/alchemy.en.yml
+en:
+  alchemy:
+    resource_form_groups:
+      event:
+        schedule: "Date and time"
 ~~~
 
 ### Searchable Attributes

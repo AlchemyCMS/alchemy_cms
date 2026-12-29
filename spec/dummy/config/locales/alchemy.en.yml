@@ -54,6 +54,9 @@ en:
     resource_help_texts:
       party:
         name: Party
+    resource_form_groups:
+      party:
+        details: Party details
     ingredient_deprecation_notices:
       all_you_can_eat:
         html: Old ingredient is deprecated

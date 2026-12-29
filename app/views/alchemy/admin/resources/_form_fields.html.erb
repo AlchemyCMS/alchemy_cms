@@ -1,0 +1,13 @@
+<% resource_handler.form_rows(attributes).each do |row| %>
+  <% if row.many? %>
+    <div class="input-row resource-form-row">
+      <% row.each do |attribute| %>
+        <div class="input-column">
+          <%= render "alchemy/admin/resources/form_field", f: f, attribute: attribute %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "alchemy/admin/resources/form_field", f: f, attribute: row.first %>
+  <% end %>
+<% end %>

@@ -924,6 +924,8 @@ de:
       picture:
         filters:
           all: Alle
+      form_groups:
+        other: "Sonstiges"
       relation_select:
         blank: "- ohne -"
     right: "rechts"
