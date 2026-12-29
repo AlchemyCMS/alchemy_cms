@@ -1,15 +1,7 @@
 import "@ungap/custom-elements"
 import { Turbo } from "@hotwired/turbo-rails"
 
-import { translate } from "alchemy_admin/i18n"
-import { currentDialog, closeCurrentDialog } from "alchemy_admin/dialog"
-import * as FixedElements from "alchemy_admin/fixed_elements"
-import { growl } from "alchemy_admin/growler"
 import Initializer from "alchemy_admin/initializer"
-import { LinkDialog } from "alchemy_admin/link_dialog"
-import pleaseWaitOverlay from "alchemy_admin/please_wait_overlay"
-import Spinner from "alchemy_admin/spinner"
-import { reloadPreview } from "alchemy_admin/components/preview_window"
 import { openConfirmDialog } from "alchemy_admin/confirm_dialog"
 import "alchemy_admin/tinymce/alchemy_link_plugin"
 
@@ -21,23 +13,6 @@ import "alchemy_admin/components"
 // Shoelace Setup
 import "alchemy_admin/shoelace_theme"
 
-// Global Alchemy object
-if (typeof window.Alchemy === "undefined") {
-  window.Alchemy = {}
-}
-
-// Enhance the global Alchemy object with imported features
-Object.assign(Alchemy, {
-  closeCurrentDialog,
-  currentDialog,
-  t: translate, // Global utility method for translating a given string
-  FixedElements,
-  growl,
-  LinkDialog,
-  pleaseWaitOverlay,
-  Spinner,
-  reloadPreview
-})
 Turbo.config.forms.confirm = openConfirmDialog
 document.addEventListener("turbo:load", Initializer)
 
@@ -49,3 +24,11 @@ export { ElementSelect } from "alchemy_admin/components/element_select"
 export { TagsAutocomplete } from "alchemy_admin/components/tags_autocomplete"
 export { Tinymce } from "alchemy_admin/components/tinymce"
 export { on } from "alchemy_admin/utils/events"
+export { translate } from "alchemy_admin/i18n"
+export { currentDialog, closeCurrentDialog } from "alchemy_admin/dialog"
+export * as FixedElements from "alchemy_admin/fixed_elements"
+export { growl } from "alchemy_admin/growler"
+export { LinkDialog } from "alchemy_admin/link_dialog"
+export { default as pleaseWaitOverlay } from "alchemy_admin/please_wait_overlay"
+export { default as Spinner } from "alchemy_admin/spinner"
+export { reloadPreview } from "alchemy_admin/components/preview_window"

@@ -69,9 +69,6 @@ describe("alchemy-uploader", () => {
   })
 
   beforeEach(() => {
-    Alchemy = {
-      growl: vi.fn()
-    }
     uploaderConfig = {
       file_size_limit: 100,
       upload_limit: 50,

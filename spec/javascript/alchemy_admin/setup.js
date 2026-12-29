@@ -103,17 +103,3 @@ document.head.insertAdjacentHTML(
     }
   <\/script>`
 )
-
-// Set up global Alchemy object that many tests expect
-globalThis.Alchemy = {
-  locale: "en",
-  growl: vi.fn(),
-  LinkDialog: vi.fn(function () {
-    this.open = vi.fn()
-  }),
-  currentDialog: vi.fn(),
-  PreviewWindow: {
-    postMessage: vi.fn(),
-    refresh: vi.fn()
-  }
-}

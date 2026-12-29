@@ -140,6 +140,25 @@ de:
 
 Keys missing from a locale fall back to English. The admin no longer defines a global `Alchemy` object, so scripts that read `Alchemy.translations` or expect `window.Alchemy` to exist need to be changed.
 
+#### Admin JavaScript Globals
+
+The admin no longer assigns its JavaScript utilities to `window.Alchemy`. Import them from the `alchemy_admin` module instead, for example in a script added to `Alchemy.config.admin_js_imports`:
+
+~~~ js
+import { growl, translate } from "alchemy_admin"
+~~~
+
+| Removed | Use instead |
+| ------- | ----------- |
+| `Alchemy.t()` | `translate()` |
+| `Alchemy.growl()` | `growl()` |
+| `Alchemy.LinkDialog` | `LinkDialog` |
+| `Alchemy.currentDialog()`, `Alchemy.closeCurrentDialog()` | `currentDialog()`, `closeCurrentDialog()` |
+| `Alchemy.pleaseWaitOverlay()` | `pleaseWaitOverlay()` |
+| `Alchemy.Spinner` | `Spinner` |
+| `Alchemy.FixedElements` | `FixedElements` |
+| `Alchemy.reloadPreview()` | `reloadPreview()` |
+
 #### Sitemap Template
 
 The sitemap template moved from `alchemy/pages/sitemap` to `alchemy/sitemap/show`. An override at the old path keeps working with a deprecation warning until Alchemy 10.0. Move it to `app/views/alchemy/sitemap/show.xml.erb`. Routes pointing `/sitemap.xml` to `Alchemy::PagesController#sitemap` have to point to `alchemy/sitemap#show` instead.

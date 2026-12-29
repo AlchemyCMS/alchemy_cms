@@ -207,15 +207,12 @@ The admin interface uses a **hybrid architecture**:
 - Custom events: `Alchemy.${name}` namespace
 - View Component: Used to populate Ruby values into custom JS elements.
 
-**Global Object**: `window.Alchemy` provides legacy utilities:
+**No globals**: there is no `window.Alchemy` object. Admin modules import
+what they use from its module (e.g. `alchemy_admin/growler`); extensions and
+host app scripts import the public API from the `alchemy_admin` bundle:
 ```javascript
-Alchemy.t()          // i18n translation
-Alchemy.growl()      // Notifications
-Alchemy.LinkDialog   // Link picker
-Alchemy.closeCurrentDialog()
+import { translate, growl, LinkDialog, closeCurrentDialog } from "alchemy_admin"
 ```
-
-Always prefer local imports for global usage where possible.
 
 ### ViewComponents
 

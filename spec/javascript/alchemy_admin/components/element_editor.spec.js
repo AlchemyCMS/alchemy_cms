@@ -103,15 +103,6 @@ describe("alchemy-element-editor", () => {
 
   beforeEach(() => {
     editor = getComponent(html)
-    Alchemy = {
-      growl: vi.fn(),
-      PreviewWindow: {
-        postMessage: vi.fn(),
-        refresh: vi.fn()
-      }
-    }
-    Alchemy.PreviewWindow.postMessage.mockClear()
-    Alchemy.PreviewWindow.refresh.mockClear()
     growl.mockClear()
   })
 
