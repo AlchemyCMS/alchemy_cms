@@ -1,13 +1,4 @@
 <%= alchemy_form_for resource, url: resource_path(resource, search_filter_params) do |f| %>
-  <% resource_handler.form_groups.each do |group| %>
-    <% if group[:heading] %>
-      <fieldset class="resource-form-group">
-        <legend><%= group[:heading] %></legend>
-        <%= render "alchemy/admin/resources/form_fields", f: f, attributes: group[:attributes] %>
-      </fieldset>
-    <% else %>
-      <%= render "alchemy/admin/resources/form_fields", f: f, attributes: group[:attributes] %>
-    <% end %>
-  <% end %>
+  <%= render Alchemy::Admin::Resource::FormGroup.with_collection(resource_handler.form_groups, form: f) %>
   <%= f.submit Alchemy.t(:save) %>
 <% end %>
