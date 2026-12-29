@@ -51,6 +51,8 @@ module Alchemy
         context "failed" do
           before do
             allow_any_instance_of(Message).to receive(:valid?).and_return(false)
+            allow(page).to receive(:public?).and_return(true)
+            allow(controller).to receive(:authorize!).with(:show, page)
           end
 
           it "should render 'alchemy/pages/show' template" do
