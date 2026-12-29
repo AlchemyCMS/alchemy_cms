@@ -1,3 +1,5 @@
+import { LinkDialog } from "alchemy_admin/link_dialog"
+
 class LinkButton extends HTMLButtonElement {
   connectedCallback() {
     this.addEventListener("click", this)
@@ -8,7 +10,7 @@ class LinkButton extends HTMLButtonElement {
   }
 
   handleEvent(event) {
-    const dialog = new Alchemy.LinkDialog({
+    const dialog = new LinkDialog({
       url: this.linkUrl,
       title: this.linkTitle,
       target: this.linkTarget,

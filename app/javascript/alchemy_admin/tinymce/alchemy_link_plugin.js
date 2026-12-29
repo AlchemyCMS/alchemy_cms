@@ -1,10 +1,14 @@
+import tinymce from "tinymce"
+import { currentDialog } from "alchemy_admin/dialog"
+import { LinkDialog } from "alchemy_admin/link_dialog"
+
 tinymce.PluginManager.add("alchemy_link", function (editor) {
   const getAnchor = (selectedElm) => {
     return editor.dom.getParent(selectedElm, "a[href]")
   }
 
   const openLinkDialog = () => {
-    if (Alchemy.currentDialog()) return
+    if (currentDialog()) return
 
     let link = {}
     const anchor = getAnchor(editor.selection.getNode())
@@ -16,7 +20,7 @@ tinymce.PluginManager.add("alchemy_link", function (editor) {
         type: anchor.className
       }
     }
-    const linkDialog = new Alchemy.LinkDialog(link)
+    const linkDialog = new LinkDialog(link)
     editor.focus()
     linkDialog.open().then((link) => {
       editor.execCommand("mceInsertLink", false, {

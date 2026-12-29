@@ -1,12 +1,13 @@
 import { vi } from "vitest"
 import "alchemy_admin/components/link_buttons/link_button"
+import { LinkDialog } from "alchemy_admin/link_dialog"
 import { renderComponent } from "../component.helper"
 
-beforeEach(() => {
-  Alchemy.LinkDialog = vi.fn(function () {
+vi.mock("alchemy_admin/link_dialog", () => ({
+  LinkDialog: vi.fn(function () {
     this.open = vi.fn(() => Promise.resolve({ data: {} }))
   })
-})
+}))
 
 describe("alchemy-link-button", () => {
   it("adds icon_button class", () => {
@@ -54,7 +55,7 @@ describe("alchemy-link-button", () => {
     button.linkButtons.linkClassField = { value: "external" }
 
     button.dispatchEvent(click)
-    expect(Alchemy.LinkDialog).toHaveBeenCalledWith({
+    expect(LinkDialog).toHaveBeenCalledWith({
       url: "http://example.com",
       title: "Example",
       target: "_blank",

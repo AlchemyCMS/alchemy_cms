@@ -18,9 +18,6 @@ export default defineConfig({
     projects: [
       {
         resolve,
-        define: {
-          "global.Alchemy": {}
-        },
         test: {
           name: "admin",
           environment: "jsdom",

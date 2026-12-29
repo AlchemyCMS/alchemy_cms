@@ -2,6 +2,7 @@ import key from "keymaster"
 import Hotkeys from "alchemy_admin/hotkeys"
 import pleaseWaitOverlay from "alchemy_admin/please_wait_overlay"
 import { openDialog } from "alchemy_admin/dialog"
+import { translate } from "alchemy_admin/i18n"
 
 // Opens the help dialog when the user presses the "?" key outside of a field.
 function showHelp(evt) {
@@ -10,7 +11,7 @@ function showHelp(evt) {
     String.fromCharCode(evt.which) === "?"
   ) {
     openDialog("/admin/help", {
-      title: Alchemy.t("help"),
+      title: translate("help"),
       size: "760"
     })
     return false

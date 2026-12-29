@@ -1,5 +1,6 @@
 import { post } from "alchemy_admin/utils/ajax"
 import { growl } from "alchemy_admin/growler"
+import Spinner from "alchemy_admin/spinner"
 
 import "alchemy_admin/components/element_editor/publish_element_button"
 import "alchemy_admin/components/element_editor/delete_element_button"
@@ -253,7 +254,7 @@ export class ElementEditor extends HTMLElement {
       return Promise.resolve("Element is already collapsed.")
     }
 
-    const spinner = new Alchemy.Spinner("small")
+    const spinner = new Spinner("small")
     spinner.spin(this.toggleButton)
     this.toggleIcon?.classList?.add("hidden")
     return post(routes.collapse_admin_element_path(this.elementId))
@@ -296,7 +297,7 @@ export class ElementEditor extends HTMLElement {
     if (this.compact && this.parentElementEditor) {
       return this.parentElementEditor.expand()
     } else {
-      const spinner = new Alchemy.Spinner("small")
+      const spinner = new Spinner("small")
       spinner.spin(this.toggleButton)
       this.toggleIcon?.classList.add("hidden")
 
