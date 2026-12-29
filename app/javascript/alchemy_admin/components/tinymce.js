@@ -1,4 +1,4 @@
-import "tinymce"
+import tinymce from "tinymce"
 import { currentLocale } from "alchemy_admin/i18n"
 import { readJSONScript } from "alchemy_admin/utils/json_script"
 
