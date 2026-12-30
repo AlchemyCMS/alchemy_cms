@@ -6,6 +6,7 @@ if defined?(::Dragonfly)
   require "alchemy/dragonfly/processors/crop_resize"
   require "alchemy/dragonfly/processors/auto_orient"
   require "alchemy/dragonfly/processors/thumbnail"
+  require "alchemy/dragonfly/processors/sanitize_svg"
 
   # Logger
   Dragonfly.logger = Rails.logger
@@ -24,5 +25,16 @@ if defined?(::Dragonfly)
     Dragonfly.app(:alchemy_pictures).add_processor(:crop_resize, Alchemy::Dragonfly::Processors::CropResize.new)
     Dragonfly.app(:alchemy_pictures).add_processor(:auto_orient, Alchemy::Dragonfly::Processors::AutoOrient.new)
     Dragonfly.app(:alchemy_pictures).add_processor(:thumbnail, Alchemy::Dragonfly::Processors::Thumbnail.new)
+    Dragonfly.app(:alchemy_pictures).add_processor(:sanitize_svg, Alchemy::Dragonfly::Processors::SanitizeSvg.new)
+    Dragonfly.app(:alchemy_attachments).add_processor(:sanitize_svg, Alchemy::Dragonfly::Processors::SanitizeSvg.new)
+
+    # An SVG opened as a top-level document executes its embedded scripts.
+    Dragonfly.app(:alchemy_pictures).response_header("content-disposition") do |job, _request, headers|
+      if job.mime_type == Alchemy::StorageAdapter::Dragonfly::SVG_MIME_TYPE
+        ["attachment", headers["content-disposition"]].compact.join("; ")
+      else
+        headers["content-disposition"]
+      end
+    end
   end
 end

@@ -8,6 +8,7 @@ module Alchemy
               # Preprocess after uploading the picture
               after_assign do |image|
                 if Alchemy::StorageAdapter::Dragonfly.svg?(image)
+                  image.process!(:sanitize_svg)
                   write_attribute(:image_file_format, "svg")
                 end
 
@@ -36,6 +37,7 @@ module Alchemy
             dragonfly_accessor :file, app: :alchemy_attachments do
               after_assign { |file|
                 write_attribute(:file_mime_type, file.mime_type)
+                file.process!(:sanitize_svg) if Alchemy::StorageAdapter::Dragonfly.svg?(file)
               }
             end
 
