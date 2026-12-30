@@ -1,5 +1,5 @@
 <%= turbo_frame_tag(@legacy_page_url, class: "row") do %>
-  <div class="col p-0">
+  <div class="col">
     <%= form_for [:admin, @legacy_page_url] do |f| %>
       <%= content_tag :div, class: @legacy_page_url.errors.any? ? "field_with_errors" : nil do %>
         <%= f.text_field :urlname, placeholder: Alchemy::LegacyPageUrl.human_attribute_name(:urlname), autofocus: true %>
