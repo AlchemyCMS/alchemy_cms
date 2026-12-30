@@ -296,10 +296,15 @@ module Alchemy
       end
 
       def secure_attributes
-        if can?(:create, Alchemy::Page)
+        attributes = if can?(:create, Alchemy::Page)
           Page::PERMITTED_ATTRIBUTES + [:language_root, :parent_id, :language_id, :language_code]
         else
           Page::PERMITTED_ATTRIBUTES
+        end
+        return attributes if can?(:publish, Alchemy::Page)
+
+        attributes.excluding(:public_on, :public_until, :restricted).map do |attribute|
+          attribute.is_a?(Hash) ? attribute.except(:permitted_roles) : attribute
         end
       end
 
