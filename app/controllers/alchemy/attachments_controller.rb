@@ -43,7 +43,7 @@ module Alchemy
         {
           filename: @attachment.file_name,
           type: @attachment.file_mime_type,
-          disposition: disposition
+          disposition: @attachment.svg? ? :attachment : disposition
         }
       )
     end

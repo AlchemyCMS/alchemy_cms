@@ -29,7 +29,7 @@ module Alchemy
         expect(response.headers["Content-Disposition"]).to match(/inline/)
       end
 
-      context "with an SVG attachment", if: Alchemy.storage_adapter.active_storage? do
+      context "with an SVG attachment" do
         let(:attachment) do
           create(:alchemy_attachment, file: fixture_file_upload("icon.svg", "image/svg+xml"))
         end
