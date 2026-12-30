@@ -350,22 +350,29 @@ sl-button {
 }
 
 sl-dialog {
+  --header-spacing: var(--spacing-3) var(--spacing-6);
+  --body-spacing: var(--dialog-padding);
+  --footer-spacing: 0 var(--dialog-padding) var(--dialog-padding);
+
   &::part(panel) {
     background-color: var(--dialog-background-color);
-    --body-spacing: var(--spacing-4) var(--spacing-3);
-    --footer-spacing: var(--spacing-4) var(--spacing-3);
+    border: var(--border-default);
+    border-radius: var(--border-radius_large);
     --sl-shadow-x-large: var(--dialog-box-shadow);
   }
 
   &::part(header) {
-    --header-spacing: 9.5px var(--spacing-3);
     background-color: var(--dialog-header-color);
-    border-top-left-radius: var(--border-radius_medium);
-    border-top-right-radius: var(--border-radius_medium);
+    border-top-left-radius: calc(
+      var(--border-radius_large) - var(--border-width_small)
+    );
+    border-top-right-radius: calc(
+      var(--border-radius_large) - var(--border-width_small)
+    );
   }
 
   &::part(header-actions) {
-    --header-spacing: var(--spacing-1);
+    padding: 0 var(--spacing-5) 0 0;
   }
 
   &::part(title) {

@@ -112,12 +112,16 @@ textarea {
 fieldset {
   border: none;
   padding: 0;
-  margin: 1em 0;
+  margin: 0 0 var(--form-row-gap);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   legend {
     font-weight: var(--font-weight_semibold);
     text-decoration: none;
-    margin-bottom: 0.5em;
+    margin-bottom: var(--form-label-gap);
   }
 }
 
@@ -146,9 +150,9 @@ fieldset {
   }
 }
 
-::-webkit-input-placeholder {
+::placeholder {
   line-height: 1.5;
-  color: var(--border-color);
+  color: var(--text-color-muted);
 }
 
 form .input .page-publication-date-fields.input-row {

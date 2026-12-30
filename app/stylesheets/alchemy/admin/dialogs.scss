@@ -64,7 +64,8 @@ dialog.alchemy-dialog-container {
 
 .alchemy-dialog {
   margin: var(--spacing-2);
-  @include mixins.border-top-radius(var(--border-radius_medium));
+  border: var(--border-default);
+  border-radius: var(--border-radius_large);
   box-shadow: var(--dialog-box-shadow);
   background-color: var(--dialog-background-color);
 
@@ -134,13 +135,14 @@ dialog.alchemy-dialog-container {
   color: var(--dialog-header-text-color);
   font-weight: var(--font-weight_normal);
   font-size: var(--dialog-header-font-size);
-  @include mixins.border-top-radius(var(--border-radius_medium));
+  @include mixins.border-top-radius(
+    calc(var(--border-radius_large) - var(--border-width_small))
+  );
 }
 
 .alchemy-dialog-title {
   flex-grow: 1;
   font-weight: var(--font-weight_semibold);
-  padding: 0 var(--spacing-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -164,13 +166,16 @@ dialog.alchemy-dialog-container {
   justify-content: center;
   align-items: center;
   background-color: transparent;
-  border-color: transparent;
-  border-radius: var(--border-radius_medium);
-  color: var(--color-white);
+  border: 0 none;
+  border-radius: var(--border-radius_small);
+  box-shadow: none;
+  color: var(--dialog-header-text-color);
   padding: 0;
 
-  &:hover {
-    background-color: var(--color-blue_medium);
+  &:hover,
+  &:active {
+    background-color: var(--icon-button-hover-bg-color);
+    box-shadow: none;
   }
 }
 
@@ -187,12 +192,69 @@ dialog.alchemy-dialog-container {
     margin: var(--spacing-2);
   }
 
+  // Rows carry the whole gap below them instead of half on each side, so the
+  // form sits flush with the dialog padding at both ends.
+  form .input,
+  .form-fields .input {
+    padding-top: 0;
+    padding-bottom: var(--form-row-gap);
+  }
+
+  // A fieldset brings padding of its own, so its rows go back to splitting the
+  // gap and sit balanced inside it rather than against its legend.
+  form fieldset .input,
+  .form-fields fieldset .input {
+    padding-top: calc(var(--form-row-gap) / 2);
+    padding-bottom: calc(var(--form-row-gap) / 2);
+  }
+
+  form .submit,
+  .form-fields .submit {
+    margin-top: calc(var(--form-row-gap) / 2);
+    margin-bottom: 0;
+  }
+
+  // Resource tables get this frame from a wrapper that the dialog partials
+  // render without. `ul.list` is a list, not a table, so it stays out.
+  table.list,
+  .table {
+    border: var(--border-default);
+    border-radius: var(--border-radius_large);
+    overflow: hidden;
+  }
+
   &.padded {
-    padding: var(--spacing-4);
+    padding: var(--dialog-padding);
 
     .message,
     alchemy-message {
-      margin: 0 0 var(--spacing-2) 0;
+      margin: 0;
+    }
+
+    // A turbo frame is inline by default, so one wrapping a block carries no
+    // spacing of its own. Only the frames a partial wraps its blocks in, never
+    // a table row, which is a frame of its own and lays itself out.
+    > turbo-frame,
+    sl-tab-panel > turbo-frame {
+      display: block;
+    }
+
+    // Every block down a dialog sits on the form's row gap, so an alert, a
+    // table and a form keep the one rhythm, and whichever comes last leaves
+    // nothing trailing above the dialog padding.
+    > turbo-frame,
+    sl-tab-panel > turbo-frame,
+    .message,
+    alchemy-message,
+    table.list,
+    .table,
+    fieldset,
+    form {
+      margin-bottom: var(--form-row-gap);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
     }
   }
 
@@ -222,7 +284,29 @@ dialog.alchemy-dialog-container {
 }
 
 #overlay_tabs {
-  margin: calc(-1 * var(--spacing-4));
+  margin: calc(-1 * var(--dialog-padding));
+
+  // Shoelace draws the track as a border on the tab row, so the row has to
+  // span the dialog and the outer tabs carry the padding instead of the nav.
+  // It sizes the active indicator from --track-width too, hence the 2px back.
+  --track-width: var(--border-width_small);
+
+  &::part(active-tab-indicator) {
+    border-bottom-width: 2px;
+  }
+
+  sl-tab::part(base) {
+    padding: var(--spacing-3) var(--spacing-4);
+    font-weight: var(--font-weight_semibold);
+  }
+
+  sl-tab:first-of-type::part(base) {
+    padding-inline-start: var(--dialog-padding);
+  }
+
+  sl-tab:last-of-type::part(base) {
+    padding-inline-end: var(--dialog-padding);
+  }
 
   // All panels share one grid cell, so the tallest one sets the height and the
   // dialog does not change its size on tab change.
@@ -231,6 +315,7 @@ dialog.alchemy-dialog-container {
   }
 
   sl-tab-panel {
+    --padding: var(--dialog-padding);
     display: block;
     grid-area: 1 / 1;
     min-width: 0;
