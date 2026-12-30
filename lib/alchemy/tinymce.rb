@@ -51,6 +51,7 @@ module Alchemy
       def preloadable_plugins
         @@plugins - DEFAULT_PLUGINS
       end
+      deprecate preloadable_plugins: "The admin no longer preloads custom TinyMCE plugins", deprecator: Alchemy::Deprecation
 
       # Query string TinyMCE appends to every asset it loads at runtime.
       #
@@ -72,7 +73,7 @@ module Alchemy
             "tinymce/skins/ui/#{skin}/content.min.css",
             "tinymce/skins/content/#{skin}/content.min.css"
           ]
-        end + preloadable_plugins.map { |plugin| "tinymce/plugins/#{plugin}/plugin.min.js" }
+        end + (@@plugins - DEFAULT_PLUGINS).map { |plugin| "tinymce/plugins/#{plugin}/plugin.min.js" }
       end
     end
   end
