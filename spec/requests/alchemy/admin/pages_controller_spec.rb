@@ -252,6 +252,13 @@ module Alchemy
             expect(response.body).to match(/value="foobar"/)
           end
         end
+
+        it "renders the publication and restriction fields" do
+          get configure_admin_page_path(create(:alchemy_page)), xhr: true
+          expect(response.body).to include('name="page[public_on]"')
+          expect(response.body).to include('name="page[restricted]"')
+          expect(response.body).to include('name="page[permitted_roles][]"')
+        end
       end
 
       describe "#update" do
@@ -712,6 +719,65 @@ module Alchemy
           it "is not acceptable" do
             expect { subject }.to raise_error(ActionController::UnknownFormat)
           end
+        end
+      end
+    end
+
+    context "with logged in author user" do
+      let(:user) { build(:alchemy_dummy_user, :as_author) }
+      let(:page) { create(:alchemy_page, :public, restricted: true, permitted_roles: %w[member]) }
+
+      before { authorize_user(user) }
+
+      describe "#configure" do
+        it "does not render the publication and restriction fields" do
+          get configure_admin_page_path(page), xhr: true
+          expect(response).to have_http_status(:ok)
+          expect(response.body).not_to include('name="page[public_on]"')
+          expect(response.body).not_to include('name="page[restricted]"')
+          expect(response.body).not_to include('name="page[permitted_roles][]"')
+          expect(response.body).not_to include(Alchemy.t(:page_status))
+        end
+      end
+
+      describe "#update" do
+        let!(:child) { create(:alchemy_page, parent: page) }
+
+        before do
+          allow_any_instance_of(ActionDispatch::Request).to receive(:referer) do
+            "/admin/pages/edit/#{page.id}"
+          end
+        end
+
+        it "updates the other attributes" do
+          patch admin_page_path(page, format: :turbo_stream), params: {page: {name: "New Name"}}
+          expect(page.reload.name).to eq("New Name")
+        end
+
+        it "does not remove the restriction of the page and its descendants" do
+          patch admin_page_path(page, format: :turbo_stream),
+            params: {page: {restricted: false, permitted_roles: ["", "author"]}}
+          expect(page.reload).to be_restricted
+          expect(page.permitted_roles).to eq(%w[member])
+          expect(child.reload).to be_restricted
+        end
+
+        it "does not unpublish the page" do
+          patch admin_page_path(page, format: :turbo_stream), params: {page: {public_on: ""}}
+          expect(page.reload).to be_public
+        end
+
+        it "does not expire the page" do
+          patch admin_page_path(page, format: :turbo_stream),
+            params: {page: {public_until: 1.day.ago.iso8601}}
+          expect(page.reload.public_until).to be_nil
+        end
+
+        it "does not publish an unpublished page" do
+          unpublished = create(:alchemy_page)
+          patch admin_page_path(unpublished, format: :turbo_stream),
+            params: {page: {public_on: 1.day.ago.iso8601}}
+          expect(unpublished.reload.public_version).to be_nil
         end
       end
     end
