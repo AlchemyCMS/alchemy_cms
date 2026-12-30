@@ -135,10 +135,6 @@ Alchemy::Tinymce.init = {
 }
 ~~~
 
-::: info NOTE
-Plugins added to `Alchemy::Tinymce.plugins` beyond the built-in set are automatically preloaded in the admin interface.
-:::
-
 ## Custom Stylesheet
 
 You can apply a stylesheet to the TinyMCE editor area so the editing experience matches your site's typography:
