@@ -183,7 +183,7 @@ module Alchemy
         end
 
         def placeholder
-          render_icon(@icon || "image", size: "xl")
+          render_icon(@icon || "image")
         end
 
         def field_for(attribute, resource)
