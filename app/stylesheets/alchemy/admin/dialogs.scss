@@ -253,13 +253,26 @@ dialog.alchemy-dialog-container {
 #overlay_tabs {
   margin: calc(-1 * var(--dialog-padding));
 
-  &::part(nav) {
-    padding: 0 var(--spacing-2);
+  // Shoelace draws the track as a border on the tab row, so the row has to
+  // span the dialog and the outer tabs carry the padding instead of the nav.
+  // It sizes the active indicator from --track-width too, hence the 2px back.
+  --track-width: var(--border-width_small);
+
+  &::part(active-tab-indicator) {
+    border-bottom-width: 2px;
   }
 
   sl-tab::part(base) {
     padding: var(--spacing-3) var(--spacing-4);
     font-weight: var(--font-weight_semibold);
+  }
+
+  sl-tab:first-of-type::part(base) {
+    padding-inline-start: var(--dialog-padding);
+  }
+
+  sl-tab:last-of-type::part(base) {
+    padding-inline-end: var(--dialog-padding);
   }
 
   // All panels share one grid cell, so the tallest one sets the height and the
