@@ -206,6 +206,15 @@ dialog.alchemy-dialog-container {
     margin-bottom: 0;
   }
 
+  // Resource tables get this frame from a wrapper that the dialog partials
+  // render without. `ul.list` is a list, not a table, so it stays out.
+  table.list,
+  .table {
+    border: var(--border-default);
+    border-radius: var(--border-radius_large);
+    overflow: hidden;
+  }
+
   &.padded {
     padding: var(--dialog-padding);
 
