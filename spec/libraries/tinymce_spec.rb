@@ -34,32 +34,26 @@ module Alchemy
         expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
       end
 
-      it "changes when a custom plugin changes" do
-        suffix = Tinymce.cache_suffix(view_context)
-        allow(Tinymce).to receive(:preloadable_plugins).and_return(%w[foo])
-        allow(view_context).to receive(:asset_path).and_call_original
-        allow(view_context).to receive(:asset_path)
-          .with("tinymce/plugins/foo/plugin.min.js")
-          .and_return("/assets/tinymce/plugins/foo/plugin.min-1234abcd.js")
-        expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
-      end
-    end
+      context "with a custom plugin" do
+        before do
+          Tinymce.plugins += ["foo"]
+        end
 
-    describe ".preloadable_plugins" do
-      subject { Tinymce.preloadable_plugins }
+        after do
+          Tinymce.plugins = Tinymce::DEFAULT_PLUGINS
+        end
 
-      before do
-        Tinymce.plugins += ["foo"]
-      end
-
-      after do
-        Tinymce.plugins = Tinymce::DEFAULT_PLUGINS
-      end
-
-      it "returns all plugins without default plugins" do
-        is_expected.to eq %w[
-          foo
-        ]
+        it "changes when the plugin changes" do
+          allow(view_context).to receive(:asset_path).and_call_original
+          allow(view_context).to receive(:asset_path)
+            .with("tinymce/plugins/foo/plugin.min.js")
+            .and_return("/assets/tinymce/plugins/foo/plugin.min-0000abcd.js")
+          suffix = Tinymce.cache_suffix(view_context)
+          allow(view_context).to receive(:asset_path)
+            .with("tinymce/plugins/foo/plugin.min.js")
+            .and_return("/assets/tinymce/plugins/foo/plugin.min-1234abcd.js")
+          expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
+        end
       end
     end
   end

@@ -48,10 +48,6 @@ module Alchemy
         @@init
       end
 
-      def preloadable_plugins
-        @@plugins - DEFAULT_PLUGINS
-      end
-
       # Query string TinyMCE appends to every asset it loads at runtime.
       #
       # TinyMCE loads these from undigested asset paths that are served with a
@@ -72,7 +68,7 @@ module Alchemy
             "tinymce/skins/ui/#{skin}/content.min.css",
             "tinymce/skins/content/#{skin}/content.min.css"
           ]
-        end + preloadable_plugins.map { |plugin| "tinymce/plugins/#{plugin}/plugin.min.js" }
+        end + (@@plugins - DEFAULT_PLUGINS).map { |plugin| "tinymce/plugins/#{plugin}/plugin.min.js" }
       end
     end
   end
