@@ -34,14 +34,31 @@ module Alchemy
         expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
       end
 
-      it "changes when a custom plugin changes" do
-        suffix = Tinymce.cache_suffix(view_context)
-        allow(Tinymce).to receive(:preloadable_plugins).and_return(%w[foo])
-        allow(view_context).to receive(:asset_path).and_call_original
-        allow(view_context).to receive(:asset_path)
-          .with("tinymce/plugins/foo/plugin.min.js")
-          .and_return("/assets/tinymce/plugins/foo/plugin.min-1234abcd.js")
-        expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
+      context "with a custom plugin" do
+        before do
+          Tinymce.plugins += ["foo"]
+          allow(view_context).to receive(:asset_path).and_call_original
+          allow(view_context).to receive(:asset_path)
+            .with("tinymce/plugins/foo/plugin.min.js")
+            .and_return("/assets/tinymce/plugins/foo/plugin.min-0000abcd.js")
+        end
+
+        after do
+          Tinymce.plugins = Tinymce::DEFAULT_PLUGINS
+        end
+
+        it "changes when the plugin changes" do
+          suffix = Tinymce.cache_suffix(view_context)
+          allow(view_context).to receive(:asset_path)
+            .with("tinymce/plugins/foo/plugin.min.js")
+            .and_return("/assets/tinymce/plugins/foo/plugin.min-1234abcd.js")
+          expect(Tinymce.cache_suffix(view_context)).to_not eq(suffix)
+        end
+
+        it "does not warn about the deprecated preloadable_plugins" do
+          expect(Alchemy::Deprecation).to_not receive(:warn)
+          Tinymce.cache_suffix(view_context)
+        end
       end
     end
 
@@ -57,9 +74,15 @@ module Alchemy
       end
 
       it "returns all plugins without default plugins" do
+        allow(Alchemy::Deprecation).to receive(:warn)
         is_expected.to eq %w[
           foo
         ]
+      end
+
+      it "is deprecated" do
+        expect(Alchemy::Deprecation).to receive(:warn).with(/preloadable_plugins is deprecated/, any_args)
+        subject
       end
     end
   end
