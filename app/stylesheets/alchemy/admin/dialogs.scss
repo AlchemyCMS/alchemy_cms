@@ -220,16 +220,32 @@ dialog.alchemy-dialog-container {
 
     .message,
     alchemy-message {
-      margin: 0 0 var(--spacing-2) 0;
+      margin: 0;
     }
 
-    // A message sitting among the form rows is one of them, so it keeps the
-    // row rhythm instead of the tighter standalone spacing.
-    form,
-    .form-fields {
-      .message,
-      alchemy-message {
-        margin-bottom: var(--form-row-gap);
+    // A turbo frame is inline by default, so one wrapping a block carries no
+    // spacing of its own. Only the frames a partial wraps its blocks in, never
+    // a table row, which is a frame of its own and lays itself out.
+    > turbo-frame,
+    sl-tab-panel > turbo-frame {
+      display: block;
+    }
+
+    // Every block down a dialog sits on the form's row gap, so an alert, a
+    // table and a form keep the one rhythm, and whichever comes last leaves
+    // nothing trailing above the dialog padding.
+    > turbo-frame,
+    sl-tab-panel > turbo-frame,
+    .message,
+    alchemy-message,
+    table.list,
+    .table,
+    fieldset,
+    form {
+      margin-bottom: var(--form-row-gap);
+
+      &:last-child {
+        margin-bottom: 0;
       }
     }
   }
