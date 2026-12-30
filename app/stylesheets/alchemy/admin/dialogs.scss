@@ -200,6 +200,14 @@ dialog.alchemy-dialog-container {
     padding-bottom: var(--form-row-gap);
   }
 
+  // A fieldset brings padding of its own, so its rows go back to splitting the
+  // gap and sit balanced inside it rather than against its legend.
+  form fieldset .input,
+  .form-fields fieldset .input {
+    padding-top: calc(var(--form-row-gap) / 2);
+    padding-bottom: calc(var(--form-row-gap) / 2);
+  }
+
   form .submit,
   .form-fields .submit {
     margin-top: calc(var(--form-row-gap) / 2);
