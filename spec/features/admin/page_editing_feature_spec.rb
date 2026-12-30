@@ -507,7 +507,7 @@ RSpec.describe "Page editing feature", type: :system do
   end
 
   describe "fixed attributes" do
-    before { authorize_user(:as_author) }
+    before { authorize_user(:as_editor) }
 
     context "when page has fixed attributes" do
       let!(:readonly_page) do
