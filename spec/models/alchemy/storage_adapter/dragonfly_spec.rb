@@ -81,6 +81,56 @@ RSpec.describe Alchemy::StorageAdapter::Dragonfly, if: Alchemy.storage_adapter.d
     end
   end
 
+  describe "SVG sanitization" do
+    let(:bad_svg) { fixture_file_upload("bad.svg", "image/svg+xml") }
+
+    shared_examples "a sanitized SVG" do
+      it "removes scripts from the stored file" do
+        expect(stored_data).to include("<rect")
+        expect(stored_data).not_to include("<script")
+        expect(stored_data).not_to include("onload=")
+        expect(stored_data).not_to include("javascript:")
+      end
+    end
+
+    context "for an uploaded picture" do
+      let(:stored_data) { create(:alchemy_picture, image_file: bad_svg).reload.image_file.data }
+
+      it_behaves_like "a sanitized SVG"
+    end
+
+    context "for a replaced picture file" do
+      let(:stored_data) do
+        picture = create(:alchemy_picture)
+        picture.update!(image_file: bad_svg)
+        picture.reload.image_file.data
+      end
+
+      it_behaves_like "a sanitized SVG"
+    end
+
+    context "for an uploaded attachment" do
+      let(:attachment) { create(:alchemy_attachment, file: bad_svg).reload }
+      let(:stored_data) { attachment.file.data }
+
+      it_behaves_like "a sanitized SVG"
+
+      it "keeps the file name" do
+        expect(attachment.file_name).to eq("bad.svg")
+      end
+    end
+
+    context "for a replaced attachment file" do
+      let(:stored_data) do
+        attachment = create(:alchemy_attachment)
+        attachment.update!(file: bad_svg)
+        attachment.reload.file.data
+      end
+
+      it_behaves_like "a sanitized SVG"
+    end
+  end
+
   describe "Picture preprocessing" do
     context "with enabled preprocess_image_resize config option" do
       let(:image_file) do

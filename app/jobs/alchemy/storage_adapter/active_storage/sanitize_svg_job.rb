@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "alchemy/svg_scrubber"
+require "alchemy/svg_sanitizer"
 
 module Alchemy
   class StorageAdapter
@@ -13,7 +13,7 @@ module Alchemy
         blob = attachable.send(file_accessor).blob
         return if blob.metadata[:sanitized]
 
-        sanitized = sanitize(blob.download)
+        sanitized = SvgSanitizer.call(blob.download)
 
         Tempfile.create([blob.filename.base, blob.filename.extension]) do |file|
           file.puts(sanitized)
@@ -23,23 +23,6 @@ module Alchemy
 
         blob.metadata[:sanitized] = true
         blob.save!
-      end
-
-      private
-
-      def sanitize(unsafe_xml)
-        unsafe_xml = unsafe_xml.to_s
-        unsafe_xml.force_encoding("UTF-8")
-        scrubber = SvgScrubber.new
-        if document?(unsafe_xml)
-          ::Loofah.xml_document(unsafe_xml).scrub!(scrubber).to_s
-        else
-          ::Loofah.xml_fragment(unsafe_xml).scrub!(scrubber).to_s
-        end
-      end
-
-      def document?(unsafe)
-        unsafe.include?("<?xml") || unsafe.include?("<!DOCTYPE")
       end
     end
   end
