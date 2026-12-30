@@ -94,6 +94,14 @@ tr.odd td,
   @extend .disable-user-select;
 }
 
+// A td centers its content through vertical-align, a flex column cell cannot.
+// The gap replaces the whitespace between the inline buttons it stops collapsing.
+.table .row .col.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
 .list tr .tools {
   width: 1%; // keep it small and let the content decide the width
 
