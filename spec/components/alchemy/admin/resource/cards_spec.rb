@@ -101,6 +101,45 @@ RSpec.describe Alchemy::Admin::Resource::Cards, type: :component do
         expect(page).to_not have_selector(".resource-card-tools", text: "Foo")
       end
     end
+
+    context "sorting" do
+      let(:query) { Event.ransack }
+      let(:search_filter_params) { {} }
+      let(:component) { described_class.new(collection, query:, search_filter_params:) }
+
+      it "renders a sort select for sortable fields" do
+        render_cards do |cards|
+          cards.title(:name, sortable: true)
+          cards.attribute(:description)
+        end
+        expect(page).to have_select("q[s]", options: ["Name ascending", "Name descending"])
+        expect(page).to have_selector("select[name='q[s]'][form='resource_search'] option[value='name asc']")
+        expect(page).to have_selector("select[name='q[s]'] option[value='name desc']")
+      end
+
+      context "with a sort param" do
+        let(:search_filter_params) { {q: {s: "name desc"}} }
+
+        it "selects the current sort order" do
+          render_cards { |cards| cards.title(:name, sortable: true) }
+          expect(page).to have_select("q[s]", selected: "Name descending")
+        end
+      end
+
+      it "renders no sort select without sortable fields" do
+        render_cards { |cards| cards.title(:name) }
+        expect(page).to_not have_selector("select[name='q[s]']")
+      end
+
+      context "without a query" do
+        let(:component) { described_class.new(collection) }
+
+        it "renders no sort select" do
+          render_cards { |cards| cards.title(:name, sortable: true) }
+          expect(page).to_not have_selector("select[name='q[s]']")
+        end
+      end
+    end
   end
 
   context "without a block" do

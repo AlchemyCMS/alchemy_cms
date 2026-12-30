@@ -48,6 +48,14 @@ module Alchemy
 
         erb_template <<~ERB
           <% if collection.any? %>
+            <% if sort_options.any? %>
+              <div class="resource-cards-toolbar">
+                <alchemy-auto-submit>
+                  <%= label_tag "resource_cards_sort", Alchemy.t(:sorting, scope: [:resources, :cards]) %>
+                  <%= select_tag "q[s]", options_for_select(sort_options, current_sort), id: "resource_cards_sort", form: "resource_search" %>
+                </alchemy-auto-submit>
+              </div>
+            <% end %>
             <div class="resource-cards">
               <% collection.each do |resource| %>
                 <article class="resource-card">
@@ -145,6 +153,21 @@ module Alchemy
 
         def add_sortable_field(name, label = resource_handler.model.human_attribute_name(name))
           @sortable_fields << [name.to_s, label]
+        end
+
+        def sort_options
+          return [] unless @query
+
+          sortable_fields.flat_map do |name, label|
+            [
+              [Alchemy.t(:ascending, scope: [:resources, :cards], attribute: label), "#{name} asc"],
+              [Alchemy.t(:descending, scope: [:resources, :cards], attribute: label), "#{name} desc"]
+            ]
+          end
+        end
+
+        def current_sort
+          search_filter_params.dig(:q, :s) || @query.sorts.first&.then { |sort| "#{sort.name} #{sort.dir}" }
         end
 
         def render_image(resource)
