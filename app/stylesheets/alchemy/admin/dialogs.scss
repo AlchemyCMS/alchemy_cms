@@ -192,12 +192,36 @@ dialog.alchemy-dialog-container {
     margin: var(--spacing-2);
   }
 
+  // Rows carry the whole gap below them instead of half on each side, so the
+  // form sits flush with the dialog padding at both ends.
+  form .input,
+  .form-fields .input {
+    padding-top: 0;
+    padding-bottom: var(--form-row-gap);
+  }
+
+  form .submit,
+  .form-fields .submit {
+    margin-top: calc(var(--form-row-gap) / 2);
+    margin-bottom: 0;
+  }
+
   &.padded {
     padding: var(--dialog-padding);
 
     .message,
     alchemy-message {
       margin: 0 0 var(--spacing-2) 0;
+    }
+
+    // A message sitting among the form rows is one of them, so it keeps the
+    // row rhythm instead of the tighter standalone spacing.
+    form,
+    .form-fields {
+      .message,
+      alchemy-message {
+        margin-bottom: var(--form-row-gap);
+      }
     }
   }
 
