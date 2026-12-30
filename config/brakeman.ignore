@@ -3,13 +3,13 @@
     {
       "warning_type": "File Access",
       "warning_code": 16,
-      "fingerprint": "457ad4fe86dba31aef8b4668f98487fbd40df70b2dd0036a594c3bcb37415ab8",
+      "fingerprint": "5dfc13ef52b0f089f2ca23254ec70deeaae448296ba08409ec101832ac223a71",
       "check_name": "SendFile",
       "message": "Parameter value used in file name",
       "file": "app/controllers/alchemy/attachments_controller.rb",
       "line": 42,
       "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
-      "code": "send_file(Attachment.find(params[:id]).file.path, :filename => Attachment.find(params[:id]).file_name, :type => Attachment.find(params[:id]).file_mime_type, :disposition => disposition)",
+      "code": "send_file(Attachment.find(params[:id]).file.path, :filename => Attachment.find(params[:id]).file_name, :type => Attachment.find(params[:id]).file_mime_type, :disposition => (Attachment.find(params[:id]).svg? ? (:attachment) : (disposition)))",
       "render_path": null,
       "location": {
         "type": "method",
