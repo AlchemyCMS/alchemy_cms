@@ -78,4 +78,22 @@ describe Alchemy::PageVersion do
       expect(page_version.element_repository).to be(page_version.element_repository)
     end
   end
+
+  describe "#draft?" do
+    it "is true without a public_on date" do
+      expect(build(:alchemy_page_version)).to be_draft
+    end
+
+    it "is false for a published version" do
+      expect(build(:alchemy_page_version, :published)).not_to be_draft
+    end
+
+    it "is false for a scheduled version" do
+      expect(build(:alchemy_page_version, public_on: 1.day.from_now)).not_to be_draft
+    end
+
+    it "is false for an expired version" do
+      expect(build(:alchemy_page_version, public_on: 2.days.ago, public_until: 1.day.ago)).not_to be_draft
+    end
+  end
 end

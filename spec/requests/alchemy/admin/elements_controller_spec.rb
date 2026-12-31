@@ -144,4 +144,57 @@ RSpec.describe Alchemy::Admin::ElementsController do
       end
     end
   end
+
+  context "as an author on a published page" do
+    let(:page) { create(:alchemy_page, :public) }
+    let(:public_version) { page.public_version }
+    let!(:public_element) { create(:alchemy_element, :with_ingredients, page_version: public_version) }
+    let!(:draft_element) { create(:alchemy_element, :with_ingredients, page_version: page.draft_version) }
+
+    before { authorize_user(:as_author) }
+
+    it "cannot add an element to the public version" do
+      expect {
+        post admin_page_elements_path(page_id: page.id, format: :turbo_stream),
+          params: {element: {name: "article", page_version_id: public_version.id}}
+      }.not_to change { public_version.elements.count }
+    end
+
+    it "can add an element to the draft version" do
+      expect {
+        post admin_page_elements_path(page_id: page.id, format: :turbo_stream),
+          params: {element: {name: "article", page_version_id: page.draft_version.id}}
+      }.to change { page.draft_version.elements.count }.by(1)
+    end
+
+    it "cannot change the ingredients of a published element" do
+      ingredient = public_element.ingredient_by_role(:headline)
+      patch admin_element_path(id: public_element.id, format: :turbo_stream), params: {
+        element: {ingredients_attributes: {"0" => {id: ingredient.id, value: "Changed"}}}
+      }
+      expect(ingredient.reload.value).not_to eq("Changed")
+    end
+
+    it "cannot delete a published element" do
+      delete admin_element_path(id: public_element.id, format: :json)
+      expect(Alchemy::Element.exists?(public_element.id)).to be(true)
+    end
+
+    it "cannot hide a published element" do
+      patch publish_admin_element_path(id: public_element.id, format: :turbo_stream)
+      expect(public_element.reload).to be_public
+    end
+
+    it "cannot move a published element" do
+      expect {
+        post order_admin_elements_path(format: :json), params: {element_id: public_element.id, position: 5}
+      }.not_to change { public_element.reload.position }
+    end
+
+    it "cannot nest a draft element below a published element" do
+      post order_admin_elements_path(format: :json),
+        params: {element_id: draft_element.id, parent_element_id: public_element.id, position: 1}
+      expect(draft_element.reload.parent_element_id).to be_nil
+    end
+  end
 end
