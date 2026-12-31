@@ -56,6 +56,10 @@ module Alchemy
       @element_repository ||= ElementsRepository.new(elements)
     end
 
+    def draft?
+      public_on.nil?
+    end
+
     private
 
     def delete_elements
