@@ -16,11 +16,13 @@ module Alchemy
       end
 
       def edit
-        @page = Page.find(params[:id])
+        @page = Page.layoutpages.find(params[:id])
+        authorize! :edit_content, @page
       end
 
       def update
-        @page = Page.find(params[:id])
+        @page = Page.layoutpages.find(params[:id])
+        authorize! :edit_content, @page
         if @page.update(page_params)
           @notice = Alchemy.t("Page saved", name: @page.name)
           @while_page_edit = request.referer.include?("edit")
