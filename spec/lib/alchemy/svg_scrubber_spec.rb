@@ -35,6 +35,29 @@ RSpec.describe Alchemy::SvgScrubber do
       expect(result).not_to include("<set")
     end
 
+    [
+      "xlink:href",
+      "xlink:href:x",
+      "foo:href",
+      "href:x",
+      " href ",
+      "&#10;xlink:href&#9;",
+      " XLink:HREF "
+    ].each do |target|
+      it "removes animations targeting #{target.inspect}" do
+        result = scrub(%(<svg><a><set attributeName="#{target}" to="javascript:alert(1)"/></a></svg>))
+        expect(result).not_to include("<set")
+        expect(result).to include("<a")
+      end
+    end
+
+    %w[animate animateMotion animateTransform set].each do |element|
+      it "removes #{element} elements targeting a prefixed href" do
+        result = scrub(%(<svg><#{element} attributeName="xlink:href:x" to="javascript:alert(1)"/></svg>))
+        expect(result).not_to include("<#{element}")
+      end
+    end
+
     it "keeps safe animations" do
       result = scrub('<svg><animate attributeName="opacity" from="0" to="1"/></svg>')
       expect(result).to include("<animate")
