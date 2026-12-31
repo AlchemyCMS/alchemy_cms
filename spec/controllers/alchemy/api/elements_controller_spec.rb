@@ -211,6 +211,46 @@ module Alchemy
         end
       end
 
+      context "as author" do
+        before { authorize_user(build(:alchemy_dummy_user, :as_author)) }
+
+        context "requesting an element of a page the user may not edit" do
+          before do
+            allow_any_instance_of(Alchemy::Page).to receive(:editable_by?).and_return(false)
+          end
+
+          it "returns elements of a published page version" do
+            get :show, params: {id: element.id, format: :json}
+
+            expect(response.status).to eq(200)
+          end
+
+          it "responds with 403 for elements of the draft version" do
+            draft_element = create(:alchemy_element, page_version: page.draft_version)
+
+            get :show, params: {id: draft_element.id, format: :json}
+
+            expect(response.status).to eq(403)
+          end
+
+          it "responds with 403 for elements of a scheduled page version" do
+            page_version.update!(public_on: 1.day.from_now)
+
+            get :show, params: {id: element.id, format: :json}
+
+            expect(response.status).to eq(403)
+          end
+        end
+
+        it "returns draft elements of a page the user may edit" do
+          draft_element = create(:alchemy_element, page_version: page.draft_version)
+
+          get :show, params: {id: draft_element.id, format: :json}
+
+          expect(response.status).to eq(200)
+        end
+      end
+
       context "with multiple sites and languages" do
         let!(:site_1) { create(:alchemy_site, :public, host: "site-one.example.com") }
         let!(:site_1_language) { create(:alchemy_language, site: site_1) }
