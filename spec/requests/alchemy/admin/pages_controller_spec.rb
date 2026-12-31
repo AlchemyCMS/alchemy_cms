@@ -337,6 +337,50 @@ module Alchemy
             expect(page.reload.public_on).to eq(Time.utc(2026, 6, 15, 20, 0))
           end
         end
+
+        context "with parent_id" do
+          let(:new_parent) { create(:alchemy_page) }
+
+          it "moves the page below the new parent" do
+            patch admin_page_path(page, format: :turbo_stream),
+              params: {page: {parent_id: new_parent.id}}
+
+            expect(page.reload.parent_id).to eq(new_parent.id)
+          end
+
+          context "of a page the user may not edit" do
+            before do
+              allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+                p.id != new_parent.id
+              end
+            end
+
+            it "does not move the page" do
+              expect {
+                patch admin_page_path(page, format: :turbo_stream),
+                  params: {page: {parent_id: new_parent.id}}
+              }.to_not change { page.reload.parent_id }
+
+              expect(response).to redirect_to(admin_dashboard_path)
+            end
+          end
+
+          context "of the current parent the user may not edit" do
+            before do
+              parent_id = page.parent_id
+              allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+                p.id != parent_id
+              end
+            end
+
+            it "updates the other attributes" do
+              patch admin_page_path(page, format: :turbo_stream),
+                params: {page: {parent_id: page.parent_id, name: "New Name"}}
+
+              expect(page.reload.name).to eq("New Name")
+            end
+          end
+        end
       end
 
       describe "#create" do
@@ -402,7 +446,9 @@ module Alchemy
           context "if page is scoped" do
             context "user role does not match" do
               before do
-                allow_any_instance_of(Page).to receive(:editable_by?).with(user).and_return(false)
+                allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+                  p.id == parent.id
+                end
               end
 
               it "redirects to admin pages path" do
@@ -426,6 +472,40 @@ module Alchemy
               page: page_params,
               paste_from_clipboard: page_in_clipboard.id
             ), xhr: true
+          end
+
+          it "pastes the page below the given parent" do
+            post admin_pages_path(
+              page: page_params,
+              paste_from_clipboard: page_in_clipboard.id
+            )
+            expect(parent.reload.children.map(&:name)).to eq(["new Page"])
+          end
+        end
+
+        context "with a parent the user may not edit" do
+          let!(:parent) { create(:alchemy_page) }
+          let!(:page_in_clipboard) { create(:alchemy_page) }
+
+          before do
+            allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+              p.id != parent.id
+            end
+          end
+
+          it "does not create a page" do
+            expect { subject }.to_not change(Page, :count)
+            expect(response).to redirect_to(admin_dashboard_path)
+          end
+
+          it "does not paste a page from the clipboard" do
+            expect {
+              post admin_pages_path(
+                page: page_params,
+                paste_from_clipboard: page_in_clipboard.id
+              )
+            }.to_not change(Page, :count)
+            expect(response).to redirect_to(admin_dashboard_path)
           end
         end
       end

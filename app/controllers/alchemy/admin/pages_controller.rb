@@ -13,6 +13,8 @@ module Alchemy
 
       authorize_resource class: Alchemy::Page, except: [:index]
 
+      before_action :authorize_parent, only: [:create, :update]
+
       before_action only: [:index, :flush, :new, :create, :copy_language_tree] do
         authorize! :index, :alchemy_admin_pages
       end
@@ -268,6 +270,11 @@ module Alchemy
 
       def load_resource
         @page = Page.includes(page_includes).find(params[:id])
+      end
+
+      def authorize_parent
+        parent = Page.find_by(id: page_params[:parent_id])
+        authorize! :update, parent if parent && parent.id != @page&.parent_id
       end
 
       def pages_from_raw_request
