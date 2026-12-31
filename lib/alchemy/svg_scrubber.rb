@@ -26,12 +26,6 @@ module Alchemy
       set
     ].freeze
 
-    # Attributes that animations should not be allowed to target
-    DANGEROUS_ANIMATION_TARGETS = %w[
-      href
-      xlink:href
-    ].freeze
-
     # Attributes that can contain javascript: URLs
     URL_ATTRIBUTES = %w[
       href
@@ -68,7 +62,7 @@ module Alchemy
       # Remove animation elements only if they target dangerous attributes
       if ANIMATION_ELEMENTS.include?(node.name)
         target = node["attributeName"]&.downcase
-        if DANGEROUS_ANIMATION_TARGETS.include?(target)
+        if target&.include?("href")
           node.remove
           return
         end
