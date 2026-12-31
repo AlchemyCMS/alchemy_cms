@@ -110,6 +110,15 @@ module Alchemy
             is_expected.to match(/<title>C64 - Road Runner - Platform game<\/title>/)
           end
         end
+
+        context "with a title containing HTML" do
+          before { page.draft_version.title = "</title><script>alert(1)</script><title>" }
+
+          it "renders the escaped title" do
+            is_expected.to include("<title>&lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;title&gt;</title>")
+            is_expected.not_to include("<script>")
+          end
+        end
       end
 
       describe "meta robots" do
