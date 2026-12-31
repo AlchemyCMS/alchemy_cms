@@ -331,6 +331,42 @@ module Alchemy
           is_expected.to eq "404"
         end
       end
+
+      context "when the title contains HTML" do
+        before { public_page.public_version.title = "</title><script>alert(1)</script>" }
+
+        it "escapes the title" do
+          is_expected.to eq "&lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt;"
+        end
+
+        it { is_expected.to be_html_safe }
+      end
+
+      context "with plain string options containing HTML" do
+        subject { helper.page_title(prefix: "<b>A</b>", suffix: "<i>B</i>", separator: " &raquo; ") }
+
+        before { public_page.public_version.title = "My Public Page" }
+
+        it "escapes them" do
+          is_expected.to eq "&lt;b&gt;A&lt;/b&gt; &amp;raquo; My Public Page &amp;raquo; &lt;i&gt;B&lt;/i&gt;"
+        end
+      end
+
+      context "with html_safe options" do
+        subject do
+          helper.page_title(
+            prefix: "A &amp; B".html_safe,
+            suffix: "C &amp; D".html_safe,
+            separator: " &raquo; ".html_safe
+          )
+        end
+
+        before { public_page.public_version.title = "Q & A" }
+
+        it "only escapes the title" do
+          is_expected.to eq "A &amp; B &raquo; Q &amp; A &raquo; C &amp; D"
+        end
+      end
     end
 
     describe "meta data" do

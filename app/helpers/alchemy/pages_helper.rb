@@ -151,7 +151,7 @@ module Alchemy
         response.status
       end
       title_parts << options[:suffix]
-      title_parts.reject(&:blank?).join(options[:separator]).html_safe
+      safe_join(title_parts.reject(&:blank?), options[:separator])
     end
 
     def meta_description
