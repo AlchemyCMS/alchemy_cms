@@ -126,6 +126,9 @@ module Alchemy
         can :edit_content, Alchemy::Page, Alchemy::Page.all do |page|
           page.editable_by?(@user)
         end
+        can :update, Alchemy::PageVersion do |version|
+          version.draft? && version.page.editable_by?(@user)
+        end
       end
     end
 

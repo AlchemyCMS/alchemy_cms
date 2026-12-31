@@ -12,7 +12,7 @@ module Alchemy
       before_action :load_element, only: [:update, :destroy, :collapse, :expand, :publish]
       authorize_resource class: Alchemy::Element, except: [:index]
       before_action(only: [:update, :destroy, :collapse, :expand, :publish]) do
-        authorize! :edit_content, @element.page
+        authorize! :update, @element.page_version
       end
 
       def index
@@ -38,7 +38,7 @@ module Alchemy
       def create
         @page_version = PageVersion.find(params[:element][:page_version_id])
         @page = @page_version.page
-        authorize! :edit_content, @page
+        authorize! :update, @page_version
         Element.transaction do
           @paste_from_clipboard = params[:paste_from_clipboard].present?
           @element = if @paste_from_clipboard
@@ -102,10 +102,10 @@ module Alchemy
       end
 
       def order
-        @element = Element.find(params[:element_id])
-        authorize! :edit_content, @element.page
+        @element = Element.eager_load(page_version: :page).find(params[:element_id])
+        authorize! :update, @element.page_version
         if params[:parent_element_id].present?
-          authorize! :edit_content, Element.find(params[:parent_element_id]).page
+          authorize! :update, Element.find(params[:parent_element_id]).page_version
         end
 
         # Update position
@@ -188,7 +188,7 @@ module Alchemy
       end
 
       def load_element
-        @element = Element.find(params[:id])
+        @element = Element.eager_load(page_version: :page).find(params[:id])
       end
 
       def clipboard_items

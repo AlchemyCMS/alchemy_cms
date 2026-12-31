@@ -325,10 +325,6 @@ module Alchemy
       end
 
       describe "#update" do
-        before do
-          expect(Element).to receive(:find).at_least(:once).and_return(element)
-        end
-
         context "with element having ingredients" do
           subject do
             put :update, params: {id: element.id, element: element_params}, format: :turbo_stream
@@ -340,16 +336,16 @@ module Alchemy
           let(:element_params) { {tag_list: "Tag 1", public: false, ingredients_attributes: ingredients_attributes} }
 
           it "updates all ingredients in element" do
-            expect { subject }.to change { ingredient.value }.to("Title")
+            expect { subject }.to change { ingredient.reload.value }.to("Title")
           end
 
           it "updates the element" do
-            expect { subject }.to change { element.tag_list }.to(["Tag 1"])
+            expect { subject }.to change { element.reload.tag_list }.to(["Tag 1"])
           end
 
           context "failed validations" do
             it "displays validation failed notice" do
-              expect(element).to receive(:update).and_return(false)
+              expect_any_instance_of(Element).to receive(:update).and_return(false)
               subject
               expect(assigns(:element_validated)).to be_falsey
             end
