@@ -108,6 +108,10 @@ describe Alchemy::Permissions do
       is_expected.to be_able_to(:download, restricted_attachment)
     end
 
+    it "can not update page versions" do
+      is_expected.to_not be_able_to(:update, create(:alchemy_page).draft_version)
+    end
+
     it "can see all attachments" do
       is_expected.to be_able_to(:show, attachment)
       is_expected.to be_able_to(:show, restricted_attachment)
@@ -253,6 +257,27 @@ describe Alchemy::Permissions do
     it "can index layoutpages" do
       is_expected.to be_able_to(:index, :alchemy_admin_layoutpages)
     end
+
+    describe "page versions" do
+      let(:page) { create(:alchemy_page, :public) }
+
+      it "can update the draft version" do
+        is_expected.to be_able_to(:update, page.draft_version)
+        is_expected.to be_able_to(:edit, page.draft_version)
+      end
+
+      it "can not update the public version" do
+        is_expected.to_not be_able_to(:update, page.public_version)
+      end
+
+      context "of a page reserved for other roles" do
+        before { allow_any_instance_of(Alchemy::Page).to receive(:editable_by?).and_return(false) }
+
+        it "can not update the draft version" do
+          is_expected.to_not be_able_to(:update, page.draft_version)
+        end
+      end
+    end
   end
 
   context "An editor" do
@@ -317,6 +342,10 @@ describe Alchemy::Permissions do
 
     it "can manage sites" do
       is_expected.to be_able_to(:manage, Alchemy::Site)
+    end
+
+    it "can not update the public version of a page" do
+      is_expected.to_not be_able_to(:update, create(:alchemy_page, :public).public_version)
     end
   end
 

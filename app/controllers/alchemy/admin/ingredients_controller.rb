@@ -4,7 +4,7 @@ module Alchemy
   module Admin
     class IngredientsController < Alchemy::Admin::BaseController
       load_and_authorize_resource class: Alchemy::Ingredient
-      before_action { authorize! :edit_content, @ingredient.page }
+      before_action { authorize! :update, @ingredient.page_version }
 
       include CropAction
 
