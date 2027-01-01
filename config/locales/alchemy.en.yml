@@ -751,6 +751,10 @@ en:
         created: "created"
         updated: "updated"
         removed: "removed"
+      cards:
+        sorting: "Sorting"
+        ascending: "%{attribute} ascending"
+        descending: "%{attribute} descending"
       form_groups:
         other: "Other"
       relation_select:

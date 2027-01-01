@@ -316,6 +316,54 @@ Adds a delete button with a confirmation prompt.
 Alchemy uses its own admin views for pages, pictures, and attachments. You can browse them on [GitHub](https://github.com/AlchemyCMS/alchemy_cms/tree/main/app/views/alchemy/admin/resources) as a reference.
 :::
 
+## Resource Cards <Badge type="tip" text="9.0+" />
+
+Resources that are recognized by an image, like products, real estate, books or locations, can be shown as a grid of cards instead of a table. Each card shows an image, a title, a list of attributes and buttons.
+
+To show cards, override the `_resource_table.html.erb` partial and render the `Alchemy::Admin::Resource::Cards` component:
+
+~~~ erb
+<%= render Alchemy::Admin::Resource::Cards.new(
+  resources_instance_variable,
+  query: @query,
+  search_filter_params: search_filter_params,
+  icon: "shopping-cart"
+) do |cards| %>
+  <% cards.image { |product| product.picture } %>
+  <% cards.title :name, sortable: true %>
+  <% cards.attribute :price, sortable: true %>
+  <% cards.attribute :category do |product| %>
+    <%= product.category&.name %>
+  <% end %>
+  <% cards.edit_button %>
+  <% cards.delete_button %>
+<% end %>
+~~~
+
+Without a block, the cards use the first attribute of your model (usually `name`) as the title and show the other attributes below it, like the auto-generated table.
+
+### Cards Component Methods
+
+`image(&block)`
+
+Adds an image to each card. The block can return an `Alchemy::Picture`, an image URL (for example from Active Storage), or `nil`. Without an image, the card shows the `icon` passed to the component, or an image icon.
+
+`title(name = nil, sortable: false, &block)`
+
+Sets the title of each card. Pass an attribute name, or use a block to render the title yourself.
+
+`attribute(name, label: nil, sortable: false, type: nil, &block)`
+
+Adds a labeled attribute. Without a block, the value is rendered like in the table. The label defaults to the translated attribute name.
+
+`edit_button`, `delete_button` and `with_action`
+
+Add buttons to each card. They take the same options as in the table.
+
+::: tip
+Cards have no column headers to sort by. Instead, the cards show a sorting select with all attributes you mark as `sortable: true`.
+:::
+
 ## Customizing Attributes
 
 By default, Alchemy skips `id`, `created_at`, and `creator_id` from the table and form views, and shows `updated_at` in the table only. You can customize this behavior by defining class methods on your model.
