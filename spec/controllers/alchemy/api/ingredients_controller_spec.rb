@@ -61,6 +61,57 @@ RSpec.describe Alchemy::Api::IngredientsController do
           expect(result["ingredients"][0]["element_id"]).to eq(other_draft_element.id)
         end
       end
+
+      context "with a page layout reserved for other roles" do
+        let(:reserved_page) { create(:alchemy_page, :public, page_layout: "reserved") }
+        let(:draft_element) { create(:alchemy_element, page_version: reserved_page.draft_version) }
+        let(:public_element) { create(:alchemy_element, page_version: reserved_page.public_version) }
+
+        let(:result) { JSON.parse(response.body) }
+
+        before do
+          allow(Alchemy::PageDefinition).to receive(:all).and_wrap_original do |original|
+            original.call + [Alchemy::PageDefinition.new(name: "reserved", editable_by: ["admin"])]
+          end
+          create(:alchemy_ingredient_text, element: draft_element, value: "Draft text")
+          create(:alchemy_ingredient_text, element: public_element, value: "Public text")
+        end
+
+        it "does not return ingredients of the reserved page" do
+          get :index, params: {format: :json}
+
+          expect(result["ingredients"].map { _1["id"] }).to eq([ingredient.id])
+        end
+
+        it "returns no ingredients with page_id" do
+          get :index, params: {page_id: reserved_page.id, format: :json}
+
+          expect(response.status).to eq(200)
+          expect(result["ingredients"]).to be_empty
+        end
+
+        it "returns no ingredients of the reserved page with multiple page_ids" do
+          get :index, params: {page_id: [page.id, reserved_page.id], format: :json}
+
+          expect(result["ingredients"].map { _1["id"] }).to eq([ingredient.id])
+        end
+
+        context "as a user with one of the roles" do
+          before { authorize_user(build(:alchemy_dummy_user, :as_admin)) }
+
+          it "returns all ingredients" do
+            get :index, params: {format: :json}
+
+            expect(result["ingredients"].size).to eq(Alchemy::Ingredient.count)
+          end
+
+          it "returns the draft ingredients with page_id" do
+            get :index, params: {page_id: reserved_page.id, format: :json}
+
+            expect(result["ingredients"].map { _1["value"] }).to eq(["Draft text"])
+          end
+        end
+      end
     end
   end
 end

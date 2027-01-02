@@ -68,6 +68,18 @@ module Alchemy
             not_restricted.or(restricted.where(conditions, *patterns))
           }
 
+        # All pages editable by the given user. Mirrors the +editable_by?+
+        # predicate for a whole relation.
+        #
+        scope :editable_by,
+          ->(user) {
+            roles = Array(user&.alchemy_roles)
+            reserved_layouts = PageDefinition.all.select do |definition|
+              definition.editable_by.present? && (definition.editable_by & roles).none?
+            end
+            where.not(page_layout: reserved_layouts.map(&:name))
+          }
+
         # All public pages
         #
         scope :published,
