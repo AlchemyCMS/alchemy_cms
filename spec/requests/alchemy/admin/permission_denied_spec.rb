@@ -62,6 +62,17 @@ RSpec.describe "Permission denied in the admin" do
       expect(response).to be_forbidden
       expect(response.body).to include(Alchemy.t("You are not authorized"))
     end
+
+    # Not a DELETE, because without a CSRF token that gets a null session,
+    # which never carries a flash over.
+    it "does not keep the flash for the next request" do
+      get alchemy.edit_admin_picture_path(picture), headers: {
+        "Turbo-Frame" => "alchemy_dialog_frame"
+      }
+      expect(response).to be_forbidden
+      get alchemy.admin_dashboard_path
+      expect(response.body).to_not include(Alchemy.t("You are not authorized"))
+    end
   end
 
   context "with a regular request" do
@@ -69,6 +80,20 @@ RSpec.describe "Permission denied in the admin" do
 
     it "redirects to the dashboard" do
       expect(response).to redirect_to(alchemy.admin_dashboard_path)
+    end
+
+    it "carries a flash over, so the dashboard says why" do
+      expect(flash[:warning]).to eq(Alchemy.t("You are not authorized"))
+    end
+  end
+
+  context "as a user who may not access the dashboard" do
+    before { authorize_user(build(:alchemy_dummy_user)) }
+
+    it "redirects to the unauthorized path with a flash", :aggregate_failures do
+      delete alchemy.admin_picture_path(picture)
+      expect(response).to redirect_to(Alchemy.config.unauthorized_path)
+      expect(flash[:warning]).to eq(Alchemy.t("You are not authorized"))
     end
   end
 

@@ -69,6 +69,7 @@ module Alchemy
 
     def redirect_or_render_notice
       if turbo_frame_request?
+        flash.discard(:warning)
         render "403", status: 403
       else
         redirect_to(alchemy.admin_dashboard_path)
