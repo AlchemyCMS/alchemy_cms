@@ -149,10 +149,6 @@ module Alchemy
         @_app_assets_path ||= app_root.join("app", "assets")
       end
 
-      def app_vendor_assets_path
-        @_app_vendor_assets_path ||= app_root.join("vendor", "assets")
-      end
-
       def app_root
         @_app_root ||= Rails.root
       end

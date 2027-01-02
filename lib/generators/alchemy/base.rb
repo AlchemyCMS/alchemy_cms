@@ -32,16 +32,6 @@ module Alchemy
         # but we'll default it to erb anyway, just in case.
         options[:template_engine] || "erb"
       end
-
-      def load_alchemy_yaml(name)
-        YAML.safe_load(
-          ERB.new(File.read(Rails.root.join("config", "alchemy", name))).result,
-          permitted_classes: YAML_PERMITTED_CLASSES,
-          aliases: true
-        )
-      rescue Errno::ENOENT
-        puts "\nERROR: Could not read config/alchemy/#{name} file. Please run: `rails generate alchemy:install`"
-      end
     end
   end
 end

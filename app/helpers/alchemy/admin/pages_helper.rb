@@ -15,21 +15,6 @@ module Alchemy
         end
       end
 
-      # Renders a label for page's page layout
-      #
-      # If the page layout definition of the page is missing, it displays a warning.
-      #
-      def page_layout_label(page)
-        if page.persisted? && page.definition.blank?
-          [
-            page_layout_missing_warning,
-            Alchemy.t(:page_type)
-          ].join("&nbsp;").html_safe
-        else
-          Alchemy.t(:page_type)
-        end
-      end
-
       def page_status_checkbox(page, attribute, form: nil)
         label = page.class.human_attribute_name(attribute)
         checkbox = if page.attribute_fixed?(attribute)
