@@ -70,3 +70,6 @@ gem "rails_live_reload", "~> 0.4.0"
 gem "dartsass-rails", "~> 0.5.0"
 
 gem "gem-release", "~> 2.2"
+
+# Rails is not ready yet
+gem "json", "< 3", require: false

@@ -130,7 +130,7 @@ RSpec.describe Alchemy::Admin::ToolbarButton, type: :component do
   end
 
   context "with disabled permission check" do
-    before { expect(component).not_to receive(:can?) { false } }
+    before { expect(component).not_to receive(:can?) }
 
     let(:component) do
       described_class.new(
