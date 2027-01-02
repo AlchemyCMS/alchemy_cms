@@ -10,7 +10,6 @@ module Alchemy
 
     protect_from_forgery prepend: true
 
-    before_action :mailer_set_url_options
     before_action :set_locale
 
     helper "alchemy/admin/form"
@@ -37,10 +36,6 @@ module Alchemy
     # so we can later redirect to it.
     def store_location
       session[:redirect_path] = request.path
-    end
-
-    def mailer_set_url_options
-      ActionMailer::Base.default_url_options[:host] = request.host_with_port
     end
 
     protected

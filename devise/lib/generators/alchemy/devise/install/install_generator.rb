@@ -16,6 +16,17 @@ module Alchemy
         def run_migrations
           run "bundle exec rake db:migrate"
         end
+
+        def mention_mailer_host
+          say <<~TEXT
+
+            Password reset mails link to the host configured for Action Mailer.
+            Please set your host in config/environments/production.rb:
+
+              config.action_mailer.default_url_options = {host: "www.your-site.com", protocol: "https"}
+
+          TEXT
+        end
       end
     end
   end

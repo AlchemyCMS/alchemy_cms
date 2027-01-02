@@ -27,6 +27,7 @@ Before deploying, make sure you have:
 - An image processing library installed (ImageMagick or libvips)
 - Remote storage configured for pictures and attachments (on ephemeral filesystems)
 - A database (PostgreSQL, MySQL, or SQLite)
+- The [mailer host](#mailer-host) set to your domain
 
 ## Image Processing
 
@@ -94,6 +95,18 @@ Alchemy::Seeder.seed!
 
 :::tip NOTE
 This is optional. Even without it, Alchemy bootstraps the default site, language, and root page on first sign-in.
+:::
+
+## Mailer Host
+
+Links in emails, like the password reset link of [alchemy-devise](extensions#alchemy-devise), need to know the host of your site. Set it in `config/environments/production.rb`:
+
+~~~ruby
+config.action_mailer.default_url_options = {host: "www.your-site.com", protocol: "https"}
+~~~
+
+::: warning
+Apps generated with Rails 8.0 or newer have this set to `example.com`. Change it, or the links in your emails point to the wrong site. Without a host, sending these emails fails.
 :::
 
 ## Caching
