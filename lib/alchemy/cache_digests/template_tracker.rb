@@ -22,15 +22,6 @@ module Alchemy
           ActionView::DependencyTracker::ERBTracker.call(@name, @template)
         end
       end
-
-      private
-
-      def ingredient_types(name)
-        element = Element.definitions.detect { _1.name == name }
-        return [] unless element
-
-        element.ingredients.map(&:type)
-      end
     end
   end
 end
