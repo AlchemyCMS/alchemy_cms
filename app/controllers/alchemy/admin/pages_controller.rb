@@ -253,21 +253,6 @@ module Alchemy
         Page.language_root_for(params[:languages][:old_lang_id])
       end
 
-      # Returns a pair, the path that a given tree node should take, and the path its children should take
-      #
-      # This function will add a node's own slug into their ancestor's path
-      # in order to create the full URL of a node
-      #
-      # @param [String]
-      #   The node's ancestors path
-      # @param [Hash]
-      #   A children node
-      #
-      def process_url(ancestors_path, item)
-        default_urlname = (ancestors_path.blank? ? "" : "#{ancestors_path}/") + item["slug"].to_s
-        {my_urlname: default_urlname, children_path: default_urlname}
-      end
-
       def load_resource
         @page = Page.includes(page_includes).find(params[:id])
       end
@@ -275,15 +260,6 @@ module Alchemy
       def authorize_parent
         parent = Page.find_by(id: page_params[:parent_id])
         authorize! :update, parent if parent && parent.id != @page&.parent_id
-      end
-
-      def pages_from_raw_request
-        request.raw_post.split("&").map do |i|
-          parts = i.split("=")
-          {
-            parts[0].gsub(/[^0-9]/, "") => parts[1]
-          }
-        end
       end
 
       def redirect_path_after_create_page
