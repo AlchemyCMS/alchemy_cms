@@ -481,6 +481,50 @@ module Alchemy
             )
             expect(parent.reload.children.map(&:name)).to eq(["new Page"])
           end
+
+          context "of a page the user may not edit" do
+            let!(:parent) { create(:alchemy_page) }
+            let!(:page_in_clipboard) { create(:alchemy_page) }
+
+            before do
+              allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+                p.id != page_in_clipboard.id
+              end
+            end
+
+            it "does not paste the page" do
+              expect {
+                post admin_pages_path(
+                  page: page_params,
+                  paste_from_clipboard: page_in_clipboard.id
+                )
+              }.to_not change(Page, :count)
+              expect(response).to redirect_to(admin_dashboard_path)
+            end
+          end
+
+          context "of a page with a descendant the user may not edit" do
+            let!(:parent) { create(:alchemy_page) }
+            let!(:page_in_clipboard) { create(:alchemy_page) }
+            let!(:child) { create(:alchemy_page, parent: page_in_clipboard) }
+            let!(:grandchild) { create(:alchemy_page, parent: child) }
+
+            before do
+              allow_any_instance_of(Page).to receive(:editable_by?) do |p, _user|
+                p.id != grandchild.id
+              end
+            end
+
+            it "does not paste the page" do
+              expect {
+                post admin_pages_path(
+                  page: page_params,
+                  paste_from_clipboard: page_in_clipboard.id
+                )
+              }.to_not change(Page, :count)
+              expect(response).to redirect_to(admin_dashboard_path)
+            end
+          end
         end
 
         context "with a parent the user may not edit" do
