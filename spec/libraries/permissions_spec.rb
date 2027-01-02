@@ -294,6 +294,36 @@ describe Alchemy::Permissions do
       is_expected.to be_able_to(:switch, Alchemy::Language)
     end
 
+    context "with a page reserved for other roles" do
+      let(:page) { build(:alchemy_page, page_layout: "reserved") }
+
+      before do
+        allow(Alchemy::PageDefinition).to receive(:all).and_wrap_original do |original|
+          original.call + [Alchemy::PageDefinition.new(name: "reserved", editable_by: %w[freelancer admin])]
+        end
+      end
+
+      it "can not copy the page" do
+        is_expected.to_not be_able_to(:copy, page)
+      end
+
+      context "if the user also has one of the roles" do
+        let(:user) { build(:alchemy_dummy_user, alchemy_roles: %w[editor freelancer]) }
+
+        it "can copy the page" do
+          is_expected.to be_able_to(:copy, page)
+        end
+      end
+
+      context "if the user is an admin" do
+        let(:user) { build(:alchemy_dummy_user, :as_admin) }
+
+        it "can copy the page" do
+          is_expected.to be_able_to(:copy, page)
+        end
+      end
+    end
+
     it "can update layoutpages" do
       is_expected.to be_able_to(:update, :alchemy_admin_layoutpages)
     end
