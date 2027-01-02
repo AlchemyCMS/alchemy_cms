@@ -90,6 +90,18 @@ Most of the time the upgrader does all the work for you. But sometimes the upgra
 
 Please follow them carefully.
 
+### Mailer host
+
+Since 7.4.17, Alchemy does not take the host for links in emails, like the password reset link, from the current request anymore. Before you update, set the host of your site in `config/environments/production.rb`:
+
+~~~ruby
+config.action_mailer.default_url_options = {host: "www.your-site.com", protocol: "https"}
+~~~
+
+Apps generated with Rails 8.0 or newer have this set to `example.com`. Change it, or the links in your emails point to the wrong site. Without a host, sending these emails fails. This also applies to links in your own mailers, if they relied on Alchemy setting the host.
+
+If one of your controllers calls `skip_before_action :mailer_set_url_options`, remove that line. The callback does not exist anymore and Rails raises an error for it.
+
 ## Major version upgrades
 
 Major version upgrades follow the same upgrade process as minor versions, but they will have breaking changes.
