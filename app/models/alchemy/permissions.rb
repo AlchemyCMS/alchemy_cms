@@ -150,7 +150,6 @@ module Alchemy
 
         # Resources
         can [
-          :copy,
           :copy_language_tree,
           :flush,
           :order,
@@ -166,6 +165,7 @@ module Alchemy
         #         - admin
         #
         can([
+          :copy,
           :create,
           :destroy
         ], Alchemy::Page) { |p| p.editable_by?(@user) }

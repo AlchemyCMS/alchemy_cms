@@ -3,6 +3,36 @@
 require "rails_helper"
 
 RSpec.describe Alchemy::Admin::LayoutpagesController do
+  context "as an editor" do
+    before { authorize_user(:as_editor) }
+
+    context "with a layout page reserved for other roles" do
+      let!(:open_page) { create(:alchemy_page, :layoutpage) }
+      let!(:reserved_page) { create(:alchemy_page, :layoutpage, page_layout: "reserved") }
+
+      before do
+        allow(Alchemy::PageDefinition).to receive(:all).and_wrap_original do |original|
+          original.call + [
+            Alchemy::PageDefinition.new(name: "reserved", layoutpage: true, editable_by: ["admin"])
+          ]
+        end
+      end
+
+      def copy_button_for(page)
+        ERB::Util.html_escape(
+          insert_admin_clipboard_path(remarkable_type: :pages, remarkable_id: page.id)
+        )
+      end
+
+      it "only shows copy buttons for editable pages", :aggregate_failures do
+        get admin_layoutpages_path
+        expect(response.body).to include(reserved_page.name)
+        expect(response.body).to include(copy_button_for(open_page))
+        expect(response.body).to_not include(copy_button_for(reserved_page))
+      end
+    end
+  end
+
   context "as an author" do
     before { authorize_user(:as_author) }
 
