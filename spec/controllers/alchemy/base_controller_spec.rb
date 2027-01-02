@@ -4,6 +4,19 @@ require "rails_helper"
 
 module Alchemy
   describe BaseController do
+    context "with a request from any host" do
+      controller do
+        def index
+          head :ok
+        end
+      end
+
+      it "does not change the host for links in mails" do
+        request.host = "attacker.example"
+        expect { get :index }.not_to change { ActionMailer::Base.default_url_options[:host] }
+      end
+    end
+
     describe "#set_locale" do
       context "with Current.language set" do
         let(:language) { create(:alchemy_language, :klingon) }
