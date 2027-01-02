@@ -102,6 +102,38 @@ module Alchemy
         end
       end
 
+      describe "copy buttons" do
+        let!(:language_root) { create(:alchemy_page, :language_root) }
+        let!(:open_page) { create(:alchemy_page, parent: language_root) }
+        let!(:reserved_page) { create(:alchemy_page, parent: language_root, page_layout: "reserved") }
+
+        before do
+          allow(PageDefinition).to receive(:all).and_wrap_original do |original|
+            original.call + [PageDefinition.new(name: "reserved", editable_by: ["admin"])]
+          end
+        end
+
+        def copy_button_for(page)
+          ERB::Util.html_escape(
+            insert_admin_clipboard_path(remarkable_type: :pages, remarkable_id: page.id)
+          )
+        end
+
+        it "are only active for editable pages in the page tree", :aggregate_failures do
+          get tree_admin_pages_path
+          expect(response.body).to include(reserved_page.name)
+          expect(response.body).to include(copy_button_for(open_page))
+          expect(response.body).to_not include(copy_button_for(reserved_page))
+        end
+
+        it "are only shown for editable pages in the list view", :aggregate_failures do
+          get admin_pages_path(view: "list")
+          expect(response.body).to include(reserved_page.name)
+          expect(response.body).to include(copy_button_for(open_page))
+          expect(response.body).to_not include(copy_button_for(reserved_page))
+        end
+      end
+
       describe "#flush" do
         let(:content_page_1) do
           time = Time.current - 5.days
