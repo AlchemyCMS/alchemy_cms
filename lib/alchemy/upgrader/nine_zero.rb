@@ -195,6 +195,22 @@ module Alchemy
         TODO
       end
 
+      def notify_mailer_host
+        todo(<<~TODO.strip, "Links in mails use the configured Action Mailer host")
+          Alchemy does not take the host for links in mails, e.g. for password
+          resets, from the current request anymore. Please make sure that your
+          host is set in `config/environments/production.rb`:
+
+            config.action_mailer.default_url_options = {host: "www.your-site.com", protocol: "https"}
+
+          Without a host these mails can not be sent. Apps generated with Rails
+          8.0 or newer have it set to `example.com`, which needs to be changed.
+
+          Remove `skip_before_action :mailer_set_url_options` from your
+          controllers, because this callback does not exist anymore.
+        TODO
+      end
+
       def remove_deprecated_columns
         connection = ActiveRecord::Base.connection
         deprecated_columns_exist = Alchemy::Tidy::DEPRECATED_COLUMNS.any? do |table, columns|

@@ -105,8 +105,15 @@ Besides updating the configuration and running the migrations, `bin/rails alchem
 | `alchemy:upgrade:9.0:upgrade_menu_positions` | Rewrites menu entries with a `position` into `config.menu.insert` calls |
 | `alchemy:upgrade:9.0:migrate_ingredient_editor_partials` | Moves ingredient editor partials into editor components |
 | `alchemy:upgrade:9.0:remove_deprecated_columns` | Asks whether to remove database columns Alchemy ignores |
+| `alchemy:upgrade:9.0:notify_mailer_host` | Reminds you to set the host for links in emails |
 
 Each task lists what it could not do automatically as a TODO. The following sections explain the changes behind them and what is left for you to do.
+
+#### Mailer Host
+
+Alchemy does not take the host for links in emails, like the password reset link, from the current request anymore. Set the [mailer host](deployment#mailer-host) in your production configuration before you deploy. This also applies to links in your own mailers, if they relied on Alchemy setting the host.
+
+If one of your controllers calls `skip_before_action :mailer_set_url_options`, remove that line. The callback does not exist anymore and Rails raises an error for it.
 
 #### Menu Entry Positions
 

@@ -72,6 +72,12 @@ bin/rails -T alchemy:upgrade
 
 Most of the time the upgrader handles everything. But some upgrades require manual steps — these are listed as TODOs at the end of the upgrade output. Follow them carefully.
 
+### Mailer Host
+
+Since 8.4.10, 8.3.15, 8.2.13, 8.1.18 and 8.0.18, Alchemy does not take the host for links in emails, like the password reset link, from the current request anymore. Set the [mailer host](deployment#mailer-host) in your production configuration before you update. This also applies to links in your own mailers, if they relied on Alchemy setting the host.
+
+If one of your controllers calls `skip_before_action :mailer_set_url_options`, remove that line. The callback does not exist anymore and Rails raises an error for it.
+
 ## Major Version Upgrades
 
 Major versions follow the same upgrade process, but include breaking changes. They remove deprecated features and old upgrade tasks.
