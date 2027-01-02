@@ -8,6 +8,8 @@ module Alchemy
     #
     def index
       @ingredients = Alchemy::Ingredient.accessible_by(current_ability, :index)
+        .joins(:page)
+        .merge(Alchemy::Page.editable_by(current_alchemy_user))
 
       if params[:page_id].present?
         @ingredients = @ingredients

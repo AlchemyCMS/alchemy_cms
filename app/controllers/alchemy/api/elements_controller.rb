@@ -37,6 +37,7 @@ module Alchemy
     def show
       @element = Element.where(id: params[:id]).includes(*element_includes).first
       authorize! :show, @element
+      authorize! :edit_content, @element.page unless @element.page_version.public?
       render json: @element, serializer: ElementSerializer
     end
 

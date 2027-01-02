@@ -851,6 +851,34 @@ module Alchemy
       end
     end
 
+    describe ".editable_by" do
+      let!(:open_page) { create(:alchemy_page) }
+      let!(:reserved_page) { create(:alchemy_page, page_layout: "reserved") }
+      let!(:undefined_page) { create(:alchemy_page, page_layout: "undefined") }
+
+      before do
+        allow(PageDefinition).to receive(:all).and_wrap_original do |original|
+          original.call + [PageDefinition.new(name: "reserved", editable_by: %w[freelancer admin])]
+        end
+      end
+
+      it "returns all pages for a user with one of the roles" do
+        user = build(:alchemy_dummy_user, alchemy_roles: %w[member freelancer])
+        expect(Page.editable_by(user)).to include(open_page, reserved_page, undefined_page)
+      end
+
+      it "does not return reserved pages for a user with other roles" do
+        user = build(:alchemy_dummy_user, :as_author)
+        expect(Page.editable_by(user)).to include(open_page, undefined_page)
+        expect(Page.editable_by(user)).to_not include(reserved_page)
+      end
+
+      it "does not return reserved pages for no user at all" do
+        expect(Page.editable_by(nil)).to include(open_page)
+        expect(Page.editable_by(nil)).to_not include(reserved_page)
+      end
+    end
+
     # InstanceMethods (a-z)
 
     describe "#available_element_definitions" do
