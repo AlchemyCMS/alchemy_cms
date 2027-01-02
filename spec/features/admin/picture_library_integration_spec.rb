@@ -65,7 +65,7 @@ RSpec.describe "Picture Library", type: :system do
   end
 
   describe "Picture descriptions", :js do
-    let!(:picture) { create(:alchemy_picture) }
+    let!(:picture) { create(:alchemy_picture, image_file: File.new(Alchemy::Engine.root.join("spec/fixtures/80x60.png"))) }
 
     scenario "allows to add a picture description" do
       visit alchemy.admin_pictures_path
@@ -106,7 +106,7 @@ RSpec.describe "Picture Library", type: :system do
   end
 
   describe "Updating Pictures", :js do
-    let!(:picture) { create(:alchemy_picture) }
+    let!(:picture) { create(:alchemy_picture, image_file: File.new(Alchemy::Engine.root.join("spec/fixtures/80x60.png"))) }
 
     scenario "allows to update a pictures name" do
       visit alchemy.admin_pictures_path
