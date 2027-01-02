@@ -64,7 +64,8 @@ namespace :alchemy do
         "alchemy:upgrade:8.4:notify_attachment_filetypes_default",
         "alchemy:upgrade:8.4:notify_admin_content_security_policy",
         "alchemy:upgrade:8.4:notify_picture_format_setting",
-        "alchemy:upgrade:8.4:upgrade_menu_config"
+        "alchemy:upgrade:8.4:upgrade_menu_config",
+        "alchemy:upgrade:8.4:notify_mailer_host"
       ]
 
       desc "Add dragonfly gem to the Gemfile if the app uses the dragonfly storage adapter"
@@ -95,6 +96,11 @@ namespace :alchemy do
       desc "Rewrite register_module calls to the new menu configuration"
       task upgrade_menu_config: [:environment] do
         Alchemy::Upgrader["8.4"].upgrade_menu_config
+      end
+
+      desc "Notify about the host for links in mails"
+      task notify_mailer_host: [:environment] do
+        Alchemy::Upgrader["8.4"].notify_mailer_host
       end
     end
   end

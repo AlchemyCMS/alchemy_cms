@@ -293,4 +293,13 @@ RSpec.describe Alchemy::Upgrader::EightFour do
       end
     end
   end
+
+  describe "#notify_mailer_host" do
+    it "adds a todo to configure the host for links in mails" do
+      expect(upgrader).to receive(:todo).with(
+        /config\.action_mailer\.default_url_options.*example\.com/m, kind_of(String)
+      )
+      upgrader.notify_mailer_host
+    end
+  end
 end
